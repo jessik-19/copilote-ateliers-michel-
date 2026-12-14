@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+psycopg[binary]
+neo4j
+pandas
+openpyxl
+pytest
+httpx

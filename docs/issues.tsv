@@ -1,0 +1,21 @@
+titre	rôle	jour
+Créer les comptes Render, Vercel, Supabase et inviter l'équipe	A	lun
+Schéma relationnel (devis, client, chantier, produit, compta)	B	lun
+Nettoyer le suivi des devis 2026 (dates, montants, statuts, doublons)	B	lun-mar
+Nettoyer l'export compta (latin-1, ;, virgules)	B	mar
+Charger les données propres dans Supabase	B	mar
+Requêtes KPI : devis en cours, taux de signature, CA par mois	B	mar
+Dessiner l'ontologie (concepts et relations)	C	lun
+Script load_graph.py depuis le référentiel Excel	C	mar
+Expliciter les règles RGE/TVA dans le graphe	C	mar
+10 questions de Bruno testées (graphe vs tableur)	C	mer
+API FastAPI /health déployée sur Render	D	lun
+Route GET /dashboard	D	mar
+Route POST /referentiel/ask (GraphRAG, réponse sourcée)	D	mar-mer
+Pré-devis : notes -> fiche structurée -> prix -> validation	D	mer
+Squelette React déployé sur Vercel	E	lun
+Page Tableau de bord	E	mar
+Page Question au référentiel	E	mar
+Page Pré-devis avec bouton Valider	E	mer
+Alertes SQL : accord qui expire, devis sans réponse > 10 jours	A	mar
+README final, preuves et vidéo	A	jeu
