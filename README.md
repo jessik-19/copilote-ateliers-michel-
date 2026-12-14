@@ -12,8 +12,8 @@ Application web qui aide Bruno, menuisier RGE près d'Angers, à piloter son ate
 
 | Pôle | Membre | Responsabilité principale | Second rôle |
 | --- | --- | --- | --- |
-| P1 Data | Ange Muriel (cheffe de projet) | PostgreSQL, nettoyage des données de Bruno, KPI, règles de calcul | Valide les montants du pré-devis et les alertes ; chronomètre le gain de temps |
-| P2 Graphe | Thanael | Neo4j, ontologie, script de chargement, sources, requêtes Cypher | Fournit les règles métier au pré-devis et au GraphRAG |
+| P1 Data | Ange Muriel Kamguem Mande (cheffe de projet) | PostgreSQL, nettoyage des données de Bruno, KPI, règles de calcul | Valide les montants du pré-devis et les alertes ; chronomètre le gain de temps |
+| P2 Graphe | Thanael Barthelemy| Neo4j, ontologie, script de chargement, sources, requêtes Cypher | Fournit les règles métier au pré-devis et au GraphRAG |
 | P3 IA | Fride Audrey Mobou | GraphRAG, agent (LLM qui appelle des outils), extraction des notes de chantier, brief du matin | Teste les 10 questions et les cas sans source |
 | P4 Backend | Sandrine Yao | FastAPI, endpoints, pré-devis, alertes, déploiement | Intégration et tests API |
 | P5 Front / QA | Destiné Behanzin | React : dashboard, chat, formulaires ; tests E2E | Recette, README et vidéo |
