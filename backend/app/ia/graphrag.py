@@ -1,4 +1,4 @@
-"""P3 : GraphRAG sur le schéma Neo4j de P2 (HTTPS 443) avec Mistral.
+"""P3 : GraphRAG sur le schéma Neo4j de P2 (HTTPS 443) avec Groq.
 Cypher fixe et paramétré ; les sources viennent des propriétés source_* du graphe.
 """
 import logging
@@ -6,7 +6,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-from .llm import MistralLLM
+from .llm import GroqLLM
 from .neo4j_https import Neo4jHTTPS
 
 log = logging.getLogger(__name__)
@@ -14,6 +14,8 @@ log = logging.getLogger(__name__)
 REFUS = "Je n'ai pas de source vérifiable dans le référentiel pour répondre à cette question."
 INDISPONIBLE = "Le service de recherche est indisponible. Réessayez plus tard."
 MAX_PASSAGES = 5
+RELATIVE_MIN = 0.5  # un passage doit atteindre 50 % du meilleur score
+CITATION = re.compile(r"[\[【]\s*(\d+(?:\s*[,;]\s*\d+)*)\s*[\]】]")
 
 STOP = {"quel", "quelle", "quels", "quelles", "pour", "dans", "chez", "avec", "est", "sont",
         "des", "les", "une", "sur", "bruno", "comment", "avoir", "existe"}
@@ -81,18 +83,37 @@ class Neo4jSearch:
         words = _mots(question)
         if not words:
             return []
-        scored = []
+        q = _normaliser(question)
+        docs = []
         for row in self.client.run(CYPHER):
             hay = _normaliser(" ".join(str(row.get(k) or "") for k in ("code", "libelle", "contenu")))
-            score = sum(1 for w in words if w in hay)
+            docs.append((row, hay))
+        # Mots rares = plus de poids (« accord » présent partout compte peu, « millet » beaucoup)
+        df = {w: sum(1 for _, h in docs if w in h) for w in words}
+        scored = []
+        for row, hay in docs:
+            score = sum(1 / df[w] for w in words if df[w] and w in hay)
+            code = _normaliser(row.get("code") or "")
+            if len(code) >= 3 and code in q:  # code exact cité dans la question
+                score += 5
             if score:
                 ref = f"{row['fichier']} | {row['onglet']} | ligne {row['ligne']}"
                 if row.get("reference"):
                     ref += f" | {row['reference']}"
                 scored.append((score, Passage(str(row["code"]), str(row["libelle"]),
                                               ref, str(row["contenu"]))))
+        if not scored:
+            return []
         scored.sort(key=lambda x: -x[0])
-        return [p for _, p in scored[:MAX_PASSAGES]]
+        top = scored[0][0]
+        return [p for sc, p in scored if sc >= top * RELATIVE_MIN][:MAX_PASSAGES]
+
+
+def _cites(answer, passages):
+    """Passages réellement cités par le LLM ([1], [1, 2], 【1】). Sans citation valide : tous."""
+    idx = {int(n) for grp in CITATION.findall(answer) for n in re.findall(r"\d+", grp)}
+    cited = [p for i, p in enumerate(passages, 1) if i in idx]
+    return cited or passages
 
 
 class GraphRAG:
@@ -115,10 +136,11 @@ class GraphRAG:
             answer = self.llm.answer(question, passages)
             if not answer or answer.upper().startswith("INSUFFISANT"):
                 return resp(False, REFUS)
-            return resp(True, answer, [schemas.Source(**p.source()) for p in passages])
+            return resp(True, answer, [schemas.Source(**p.source()) for p in _cites(answer, passages)])
         except (RuntimeError, OSError, ValueError, KeyError) as e:
             # Pas de clé ni de détail interne exposés au front.
-            log.warning("GraphRAG indisponible : %s", type(e).__name__)
+            log.warning("GraphRAG indisponible : %s %s", type(e).__name__,
+                    e if isinstance(e, RuntimeError) else getattr(e, "code", ""))
             return resp(False, INDISPONIBLE)
 
 
@@ -128,5 +150,5 @@ _engine = None
 def get_engine():
     global _engine
     if _engine is None:
-        _engine = GraphRAG(Neo4jSearch(Neo4jHTTPS.from_env()), MistralLLM())
+        _engine = GraphRAG(Neo4jSearch(Neo4jHTTPS.from_env()), GroqLLM())
     return _engine
