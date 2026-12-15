@@ -1,7 +1,7 @@
 """Tests P3 GraphRAG.
 - Tests hors ligne : faux client Neo4j et faux LLM (toujours exécutés).
 - Tests live : exécutés seulement si NEO4J_URI et NEO4J_PASSWORD sont définis
-  (et MISTRAL_API_KEY / LLM_API_KEY pour le test de bout en bout).
+  (et GROQ_API_KEY / LLM_API_KEY pour le test de bout en bout).
 """
 import json
 import os
@@ -10,7 +10,7 @@ import pytest
 
 from app.ia import graphrag as g
 from app.ia import neo4j_https as nh
-from app.ia.llm import LLMError, MistralLLM
+from app.ia.llm import LLMError, GroqLLM
 from app.ia.neo4j_https import Neo4jHTTPS
 
 ROWS = [
@@ -109,6 +109,53 @@ def test_max_passages():
     assert len(g.Neo4jSearch(FakeClient(rows)).search("millet")) == g.MAX_PASSAGES
 
 
+def _passages(n):
+    return [g.Passage(f"C{i}", "l", "r", "c") for i in range(1, n + 1)]
+
+
+@pytest.mark.parametrize("texte,attendu", [
+    ("ok [1]", ["C1"]),
+    ("ok 【2】", ["C2"]),
+    ("ok [1, 3]", ["C1", "C3"]),
+    ("ok [1] et [3]", ["C1", "C3"]),
+    ("sans citation", ["C1", "C2", "C3"]),
+    ("hors plage [9]", ["C1", "C2", "C3"]),
+])
+def test_cites(texte, attendu):
+    assert [p.code for p in g._cites(texte, _passages(3))] == attendu
+
+
+def _accords():
+    return [dict(ROWS[1], code="ACC-Millet", libelle="Accord fournisseur Millet")] + [
+        dict(ROWS[1], code=f"ACC-{n}", libelle=f"Accord fournisseur {n}",
+             contenu=f"Fournisseur {n} ; accord actif=True") for n in ("K-Line", "Somfy", "Deceuninck")]
+
+
+def test_sources_limitees_aux_passages_cites():
+    rows = _accords()
+    rows[0]["contenu"] = "Fournisseur Millet ; accord actif=False"
+    r = engine(rows, FakeLLM("Millet est inactif [1]")).repondre("Quel est l'accord de Millet ?")
+    assert [s.code for s in r.sources] == ["ACC-Millet"]
+
+
+def test_mot_generique_ne_noie_pas_le_resultat():
+    rows = _accords()
+    rows[0]["contenu"] = "Fournisseur Millet ; accord actif=False"
+    ps = g.Neo4jSearch(FakeClient(rows)).search("accord Millet")
+    assert [p.code for p in ps] == ["ACC-Millet"]
+
+
+def test_question_generale_garde_plusieurs_fiches():
+    rows = [dict(ROWS[1], code=f"ACC-{n}", libelle=f"Accord fournisseur {n}")
+            for n in ("A", "B", "C")]
+    assert len(g.Neo4jSearch(FakeClient(rows)).search("accords fournisseur")) == 3
+
+
+def test_code_exact_prioritaire():
+    ps = g.Neo4jSearch(FakeClient(ROWS)).search("Quel taux TVA indique RGE-FEN-01 ?")
+    assert ps[0].code == "RGE-FEN-01"
+
+
 def test_neo4j_url_et_unwrap(monkeypatch):
     c = Neo4jHTTPS("neo4j+s://abc123.databases.neo4j.io", "neo4j", "pw", "neo4j")
     assert c.url == "https://abc123.databases.neo4j.io:443/db/neo4j/query/v2"
@@ -139,15 +186,29 @@ def test_neo4j_erreur_api(monkeypatch):
 
 
 def test_llm_sans_cle(monkeypatch):
-    for k in ("MISTRAL_API_KEY", "LLM_API_KEY"):
+    for k in ("GROQ_API_KEY", "LLM_API_KEY"):
         monkeypatch.delenv(k, raising=False)
     with pytest.raises(LLMError):
-        MistralLLM().answer("q", [])
+        GroqLLM().answer("q", [])
+
+
+def test_llm_http_error_lisible(monkeypatch):
+    import io
+    from urllib.error import HTTPError
+    from app.ia import llm as llm_mod
+
+    def boom(req, timeout=None):
+        raise HTTPError("u", 401, "x", {}, io.BytesIO(b'{"error":"invalid key"}'))
+
+    monkeypatch.setenv("GROQ_API_KEY", "k")
+    monkeypatch.setattr(llm_mod, "urlopen", boom)
+    with pytest.raises(LLMError, match="401"):
+        GroqLLM().answer("q", [])
 
 
 # ---------- live (base P2 réelle) ----------
 LIVE = bool(os.getenv("NEO4J_URI") and os.getenv("NEO4J_PASSWORD"))
-LIVE_LLM = LIVE and bool(os.getenv("MISTRAL_API_KEY") or os.getenv("LLM_API_KEY"))
+LIVE_LLM = LIVE and bool(os.getenv("GROQ_API_KEY") or os.getenv("LLM_API_KEY"))
 skip_live = pytest.mark.skipif(not LIVE, reason="NEO4J_URI / NEO4J_PASSWORD absents")
 
 
@@ -182,7 +243,7 @@ def test_live_hors_perimetre():
         "Quelle est la couleur du bureau de Bruno ?") == []
 
 
-@pytest.mark.skipif(not LIVE_LLM, reason="clé Mistral absente")
+@pytest.mark.skipif(not LIVE_LLM, reason="clé Groq absente")
 def test_live_bout_en_bout():
     e = g.get_engine()
     r = e.repondre("Quel est l'accord de Millet ?")
