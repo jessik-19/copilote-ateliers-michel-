@@ -1,0 +1,15 @@
+ref,categorie,fournisseur,designation,prix_vente_ht,temps_pose_h,taux_horaire_ht,uw
+KL-FEN-ALU-01,Fenêtres Alu,K-Line,Fenêtre 2 vantaux ouvrant caché KL-AIR,609.0,2.5,55.0,1.3
+KL-BAIE-ALU-02,Baies Vitrées,K-Line,Baie coulissante 2 vantaux alu à rupture thermique,1470.0,4.5,55.0,1.4
+KL-PORTE-ALU-03,Portes d'entrée,K-Line,Porte d'entrée monobloc alu 72mm modèle Graphik,2030.0,4.0,55.0,1.1
+PVC-FEN-CONF-04,Fenêtres PVC,Deceuninck,Fenêtre PVC 2 vantaux profil Elegant ThermoFibra,435.0,2.0,55.0,1.15
+PVC-PORTE-FEN-05,Fenêtres PVC,Deceuninck,Porte-fenêtre PVC 2 vantaux avec soubassement,710.4,3.0,55.0,1.2
+BOIS-FEN-CHENE-06,Fenêtres Bois,Atelier Michel (Fabrication),Fenêtre bois Chêne de France à l'ancienne gueule-de-loup,1152.0,3.5,60.0,1.3
+BOIS-PORTE-MASSIF-07,Portes d'entrée,Atelier Michel (Fabrication),Porte d'entrée Chêne massif fermette isolée RGE,2604.0,5.0,60.0,1.25
+VR-SOLAIRE-BUB-08,Volets Roulants,Bubendorff,Volet roulant solaire ID4 autonome alu extrudé,522.0,1.5,55.0,0.22
+VR-ELEC-SOMFY-09,Volets Roulants,Somfy / Bubendorff,Volet roulant motorisé radio io caisson bloc-baie,710.5,2.0,55.0,0.25
+AGENC-DRESSING-10,Agencement sur mesure,Atelier Michel (Fabrication),Dressing sur mesure mélaminé Egger 19mm avec penderie,2062.5,7.0,60.0,
+AGENC-BIBLIO-12,Agencement sur mesure,Atelier Michel (Fabrication),Bibliothèque murale sur mesure chêne plaqué et LED intégrées,3052.5,8.5,60.0,
+BOIS-FEN-MELEZE-13,Fenêtres Bois,Millet Portes & Fenêtres,Fenêtre bois Mélèze ouvrant 68mm double vitrage gaz argon,902.8,3.0,55.0,1.25
+KL-BAIE-GALAND-14,Baies Vitrées,K-Line,Baie alu à galandage 1 vantail KL-AIR (refoulement cloison),1680.0,5.0,55.0,1.4
+PVC-OSCILLO-015,Fenêtres PVC,Deceuninck,Fenêtre 1 vantail oscillo-battant PVC profil ThermoFibra,319.2,1.8,55.0,1.15

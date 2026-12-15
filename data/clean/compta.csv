@@ -1,0 +1,220 @@
+journal,date_ecriture,compte,libelle_compte,piece,libelle,debit,credit
+VE,2026-10-22,706000,Prestations de services,F2026-001,Fact M. Le Goff,0.0,7525.08
+AC,2026-06-23,607000,Achats marchandises,FA2284,Point P avoir,3503.91,0.0
+VE,2026-07-01,706000,Prestations de services,F2026-003,Fact Mme Pasquier,0.0,558.97
+AC,2026-06-28,607000,Achats marchandises,FA7499,FENETRALU,5478.11,0.0
+BQ,2026-11-25,512000,Banque,REL5,VIR CLIENT,2518.08,0.0
+AC,2026-07-16,607000,Achats marchandises,FA7227,KPRO avoir,3932.08,0.0
+AC,2026-06-05,607000,Achats marchandises,FA2344,FENETRALU,7198.65,0.0
+AC,2026-07-18,607000,Achats marchandises,FA7383,FENETRALU fact,6428.16,0.0
+BQ,2026-02-28,512000,Banque,REL9,VIR CLIENT,896.36,896.36
+VE,2026-03-13,706000,Prestations de services,F2026-010,Fact M. Le Goff,0.0,858.69
+VE,2026-10-16,706000,Prestations de services,F2026-011,Fact Mme Pasquier,0.0,4650.97
+AC,2026-07-05,607000,Achats marchandises,FA6315,Leroy,5023.64,0.0
+AC,2026-06-03,607000,Achats marchandises,FA4977,Point P avoir,3771.19,0.0
+VE,2026-04-01,706000,Prestations de services,F2026-014,Fact Mme Bertrand-Lemoine,0.0,6193.02
+VE,2026-06-08,706000,Prestations de services,F2026-015,Fact SCI Les Tilleuls,0.0,2474.19
+VE,2026-08-15,706000,Prestations de services,F2026-016,Fact Mme Pasquier,0.0,2541.58
+VE,2026-07-08,706000,Prestations de services,F2026-017,Fact M. Drouet,0.0,2325.16
+VE,2026-09-15,706000,Prestations de services,F2026-018,Fact Mme Pasquier,0.0,5376.75
+BQ,2026-03-15,512000,Banque,REL19,URSSAF,0.0,2797.55
+VE,2026-06-22,706000,Prestations de services,F2026-020,Fact M. Drouet,0.0,4006.79
+VE,2026-11-05,706000,Prestations de services,F2026-021,Fact Mme Chauvin,0.0,1294.23
+VE,2026-04-17,706000,Prestations de services,F2026-022,Fact Copro. Résidence du Lac,0.0,4352.77
+AC,2026-06-17,607000,Achats marchandises,FA9044,Point P,2679.72,0.0
+BQ,2026-06-20,512000,Banque,REL24,VIR CLIENT,3434.41,0.0
+AC,2026-04-17,607000,Achats marchandises,FA1440,Leroy avoir,5362.67,0.0
+VE,2026-04-22,706000,Prestations de services,F2026-026,Fact Mme Chauvin,0.0,3991.02
+AC,2026-02-09,607000,Achats marchandises,FA7703,Leroy,7385.17,0.0
+VE,2026-11-25,706000,Prestations de services,F2026-028,Fact SCI Les Tilleuls,0.0,2781.27
+VE,2026-08-09,706000,Prestations de services,F2026-029,Fact Mairie de Saint-Sylvain,0.0,7118.56
+AC,2026-09-07,607000,Achats marchandises,FA7853,Point P,5273.62,0.0
+BQ,2026-07-08,512000,Banque,REL31,VIR CLIENT ?,0.0,6338.58
+VE,2026-05-12,706000,Prestations de services,F2026-032,Fact M. Drouet,0.0,5945.81
+BQ,2026-11-14,512000,Banque,REL33,FRAIS BANCAIRES,0.0,0.0
+VE,2026-06-23,706000,Prestations de services,F2026-034,Fact M. et Mme Gaudin,0.0,8694.19
+AC,2026-02-24,607000,Achats marchandises,FA9499,Point P avoir,2387.95,0.0
+VE,2026-10-26,706000,Prestations de services,F2026-036,Fact Mme Nguyen,0.0,2051.6
+VE,2026-11-02,706000,Prestations de services,F2026-037,Fact M. et Mme Gaudin,0.0,6238.7
+VE,2026-09-09,706000,Prestations de services,F2026-038,Fact Mme Pasquier,0.0,1012.58
+AC,2026-03-05,607000,Achats marchandises,FA6707,FENETRALU fact,7495.35,0.0
+AC,2026-08-26,607000,Achats marchandises,FA6706,Leroy,7075.69,0.0
+AC,2026-08-17,607000,Achats marchandises,FA2100,FENETRALU,6520.19,0.0
+VE,2026-03-04,706000,Prestations de services,F2026-042,Fact Mme Pasquier,0.0,281.46
+AC,2026-03-30,607000,Achats marchandises,FA9454,MENUIZ OUEST avoir,8374.91,0.0
+VE,2026-03-27,706000,Prestations de services,F2026-044,Fact Mme Nguyen,0.0,3032.43
+AC,2026-05-03,607000,Achats marchandises,FA4053,Leroy fact,7195.98,0.0
+BQ,2026-01-19,512000,Banque,REL46,VIR CLIENT,6657.5,6657.5
+AC,2026-04-24,607000,Achats marchandises,FA2025,Point P,1915.6,0.0
+VE,2026-10-06,706000,Prestations de services,F2026-048,Fact Mme Nguyen,0.0,1747.68
+BQ,2026-03-04,512000,Banque,REL49,VIR CLIENT ?,0.0,2420.19
+AC,2026-07-22,607000,Achats marchandises,FA6700,FENETRALU fact,5532.87,0.0
+AC,2026-11-17,607000,Achats marchandises,FA5873,Point P avoir,1618.95,0.0
+VE,2026-02-17,706000,Prestations de services,F2026-052,Fact M. Rouxel,0.0,6075.22
+VE,2026-06-10,706000,Prestations de services,F2026-053,Fact SCI Les Tilleuls,0.0,1123.18
+AC,2026-09-23,607000,Achats marchandises,FA7286,Leroy,3545.09,0.0
+AC,2026-09-11,607000,Achats marchandises,FA3838,Point P,5748.67,0.0
+VE,2026-09-12,706000,Prestations de services,F2026-056,Fact Mme Nguyen,0.0,2656.41
+VE,2026-11-18,706000,Prestations de services,F2026-057,Fact M. et Mme Gaudin,0.0,558.21
+BQ,2026-09-10,512000,Banque,REL58,VIR CLIENT ?,1297.89,0.0
+BQ,2026-09-13,512000,Banque,REL59,VIR CLIENT,3787.42,0.0
+VE,2026-04-27,706000,Prestations de services,F2026-060,Fact M. Le Goff,0.0,2685.44
+AC,2026-06-01,607000,Achats marchandises,FA9115,Point P avoir,1580.42,0.0
+VE,2026-03-03,706000,Prestations de services,F2026-062,Fact M. Le Goff,0.0,5188.61
+AC,2026-07-11,607000,Achats marchandises,FA8231,Point P,4915.03,0.0
+BQ,2026-08-10,512000,Banque,REL64,LOYER ATELIER,993.55,0.0
+BQ,2026-08-23,512000,Banque,REL65,CB CARBURANT,2424.31,0.0
+AC,2026-05-06,607000,Achats marchandises,FA6744,Point P avoir,1952.11,0.0
+VE,2026-08-12,706000,Prestations de services,F2026-067,Fact M. Rouxel,0.0,1560.56
+AC,2026-04-20,607000,Achats marchandises,FA9720,FENETRALU avoir,7264.53,0.0
+BQ,2026-10-07,512000,Banque,REL69,URSSAF,1581.93,1581.93
+AC,2026-09-25,607000,Achats marchandises,FA2560,MENUIZ OUEST fact,8870.56,0.0
+BQ,2026-02-04,512000,Banque,REL71,LOYER ATELIER,0.0,8932.98
+BQ,2026-03-20,512000,Banque,REL72,FRAIS BANCAIRES,6425.64,6425.64
+VE,2026-11-24,706000,Prestations de services,F2026-073,Fact Mme Nguyen,0.0,2476.96
+BQ,2026-02-12,512000,Banque,REL74,CB CARBURANT,5731.96,0.0
+AC,2026-07-12,607000,Achats marchandises,FA1040,KPRO avoir,4135.89,0.0
+AC,2026-08-27,607000,Achats marchandises,FA2037,Point P fact,5742.78,0.0
+BQ,2026-04-26,512000,Banque,REL77,VIR CLIENT,8715.71,0.0
+VE,2026-06-26,706000,Prestations de services,F2026-078,Fact Mme Nguyen,0.0,4962.01
+AC,2026-06-29,607000,Achats marchandises,FA1752,KPRO avoir,8055.86,0.0
+BQ,2026-08-28,512000,Banque,REL80,LOYER ATELIER,225.23,225.23
+AC,2026-08-12,607000,Achats marchandises,FA3161,FENETRALU,1884.68,0.0
+VE,2026-05-25,706000,Prestations de services,F2026-082,Fact Mme Pasquier,0.0,912.59
+AC,2026-07-14,607000,Achats marchandises,FA1848,Leroy avoir,6007.42,0.0
+AC,2026-06-10,607000,Achats marchandises,FA8032,KPRO avoir,6555.82,0.0
+AC,2026-02-22,607000,Achats marchandises,FA3174,Point P,89.69,0.0
+VE,2026-09-27,706000,Prestations de services,F2026-086,Fact Mme Chauvin,0.0,6145.45
+BQ,2026-06-29,512000,Banque,REL87,VIR CLIENT,0.0,0.0
+AC,2026-05-02,607000,Achats marchandises,FA2678,KPRO fact,3496.98,0.0
+VE,2026-07-12,706000,Prestations de services,F2026-089,Fact SCI Les Tilleuls,0.0,7938.42
+VE,2026-11-29,706000,Prestations de services,F2026-090,Fact M. Le Goff,0.0,8937.03
+AC,2026-10-20,607000,Achats marchandises,FA8210,FENETRALU avoir,155.59,0.0
+VE,2026-04-24,706000,Prestations de services,F2026-092,Fact Copro. Résidence du Lac,0.0,5682.47
+BQ,2026-11-16,512000,Banque,REL93,CB CARBURANT,0.0,6204.17
+VE,2026-03-09,706000,Prestations de services,F2026-094,Fact Copro. Résidence du Lac,0.0,5339.0
+VE,2026-06-15,706000,Prestations de services,F2026-095,Fact M. Drouet,0.0,7136.4
+AC,2026-02-17,607000,Achats marchandises,FA5668,KPRO avoir,2293.65,0.0
+AC,2026-06-08,607000,Achats marchandises,FA4090,Leroy fact,1912.58,0.0
+BQ,2026-12-01,512000,Banque,REL98,LOYER ATELIER,566.76,566.76
+VE,2026-09-17,706000,Prestations de services,F2026-099,Fact M. et Mme Gaudin,0.0,5771.69
+VE,2026-07-08,706000,Prestations de services,F2026-100,Fact Mairie de Saint-Sylvain,0.0,8410.61
+AC,2026-08-08,607000,Achats marchandises,FA8717,KPRO,3339.48,0.0
+VE,2026-11-01,706000,Prestations de services,F2026-102,Fact M. et Mme Gaudin,0.0,682.39
+VE,2026-02-04,706000,Prestations de services,F2026-103,Fact Mme Bertrand-Lemoine,0.0,8542.23
+AC,2026-11-22,607000,Achats marchandises,FA7939,Leroy,6436.65,0.0
+AC,2026-11-28,607000,Achats marchandises,FA5546,KPRO fact,4866.16,0.0
+VE,2026-02-14,706000,Prestations de services,F2026-106,Fact SCI Les Tilleuls,0.0,4640.84
+AC,2026-10-06,607000,Achats marchandises,FA2083,FENETRALU avoir,2994.61,0.0
+BQ,2026-08-16,512000,Banque,REL108,CB CARBURANT,6591.23,0.0
+AC,2026-03-05,607000,Achats marchandises,FA6067,MENUIZ OUEST,4124.08,0.0
+AC,2026-01-11,607000,Achats marchandises,FA3684,Leroy fact,6394.47,0.0
+BQ,2026-09-29,512000,Banque,REL111,URSSAF,4693.63,4693.63
+VE,2026-05-22,706000,Prestations de services,F2026-112,Fact M. et Mme Gaudin,0.0,6617.79
+VE,2026-06-25,706000,Prestations de services,F2026-113,Fact Mme Pasquier,0.0,7279.4
+AC,2026-05-19,607000,Achats marchandises,FA2262,Leroy fact,6433.92,0.0
+AC,2026-09-23,607000,Achats marchandises,FA3734,FENETRALU,3292.31,0.0
+BQ,2026-05-15,512000,Banque,REL116,FRAIS BANCAIRES,0.0,6978.09
+BQ,2026-09-22,512000,Banque,REL117,CB CARBURANT,102.91,0.0
+VE,2026-07-20,706000,Prestations de services,F2026-118,Fact M. et Mme Gaudin,0.0,8288.42
+AC,2026-10-15,607000,Achats marchandises,FA7870,MENUIZ OUEST fact,7243.79,0.0
+AC,2026-05-12,607000,Achats marchandises,FA5444,KPRO avoir,3793.01,0.0
+AC,2026-07-14,607000,Achats marchandises,FA1862,MENUIZ OUEST,1145.06,0.0
+BQ,2026-09-26,512000,Banque,REL122,CB CARBURANT,0.0,0.0
+AC,2026-06-13,607000,Achats marchandises,FA1130,FENETRALU,2999.52,0.0
+VE,2026-06-03,706000,Prestations de services,F2026-124,Fact Mairie de Saint-Sylvain,0.0,5109.16
+AC,2026-05-09,607000,Achats marchandises,FA9083,MENUIZ OUEST avoir,4218.23,0.0
+VE,2026-10-11,706000,Prestations de services,F2026-126,Fact M. et Mme Gaudin,0.0,6863.5
+AC,2026-08-02,607000,Achats marchandises,FA1157,FENETRALU,293.28,0.0
+AC,2026-07-16,607000,Achats marchandises,FA2703,MENUIZ OUEST avoir,7653.13,0.0
+BQ,2026-05-06,512000,Banque,REL129,LOYER ATELIER,0.0,3824.76
+AC,2026-05-03,607000,Achats marchandises,FA7102,Leroy avoir,8083.8,0.0
+AC,2026-02-17,607000,Achats marchandises,FA7461,KPRO avoir,5260.47,0.0
+AC,2026-10-22,607000,Achats marchandises,FA3141,MENUIZ OUEST fact,635.56,0.0
+BQ,2026-05-18,512000,Banque,REL133,VIR CLIENT,0.0,0.0
+VE,2026-06-16,706000,Prestations de services,F2026-134,Fact M. Rouxel,0.0,4118.6
+AC,2026-03-15,607000,Achats marchandises,FA3546,KPRO,7037.04,0.0
+VE,2026-08-23,706000,Prestations de services,F2026-136,Fact M. Le Goff,0.0,4237.21
+VE,2026-07-07,706000,Prestations de services,F2026-137,Fact Mme Bertrand-Lemoine,0.0,8684.54
+VE,2026-08-30,706000,Prestations de services,F2026-138,Fact SCI Les Tilleuls,0.0,2443.87
+AC,2026-06-09,607000,Achats marchandises,FA1660,MENUIZ OUEST fact,7451.37,0.0
+VE,2026-03-21,706000,Prestations de services,F2026-140,Fact M. Hamon,0.0,893.62
+AC,2026-07-26,607000,Achats marchandises,FA5262,MENUIZ OUEST,4660.06,0.0
+AC,2026-07-31,607000,Achats marchandises,FA5093,KPRO fact,7703.04,0.0
+VE,2026-02-26,706000,Prestations de services,F2026-143,Fact M. et Mme Gaudin,0.0,7250.76
+BQ,2026-02-05,512000,Banque,REL144,LOYER ATELIER,7486.92,0.0
+VE,2026-11-23,706000,Prestations de services,F2026-145,Fact Mairie de Saint-Sylvain,0.0,8443.17
+VE,2026-05-17,706000,Prestations de services,F2026-146,Fact Mme Pasquier,0.0,8263.46
+VE,2026-04-16,706000,Prestations de services,F2026-147,Fact SCI Les Tilleuls,0.0,8130.27
+BQ,2026-02-21,512000,Banque,REL148,URSSAF,8153.3,0.0
+AC,2026-01-30,607000,Achats marchandises,FA7471,Leroy,1578.46,0.0
+VE,2026-07-19,706000,Prestations de services,F2026-150,Fact M. Rouxel,0.0,6174.26
+VE,2026-04-10,706000,Prestations de services,F2026-151,Fact SCI Les Tilleuls,0.0,2532.84
+AC,2026-01-22,607000,Achats marchandises,FA5835,Leroy fact,5557.83,0.0
+VE,2026-10-13,706000,Prestations de services,F2026-153,Fact Copro. Résidence du Lac,0.0,4352.96
+AC,2026-03-16,607000,Achats marchandises,FA9614,MENUIZ OUEST avoir,3819.57,0.0
+BQ,2026-10-10,512000,Banque,REL155,FRAIS BANCAIRES,7170.03,0.0
+AC,2026-09-10,607000,Achats marchandises,FA6269,Leroy fact,3148.78,0.0
+AC,2026-04-07,607000,Achats marchandises,FA1480,FENETRALU,312.48,0.0
+AC,2026-09-03,607000,Achats marchandises,FA4813,MENUIZ OUEST,4802.54,0.0
+VE,2026-05-11,706000,Prestations de services,F2026-159,Fact Mme Chauvin,0.0,5939.23
+BQ,2026-02-02,512000,Banque,REL160,VIR CLIENT ?,0.0,0.0
+BQ,2026-07-05,512000,Banque,REL161,LOYER ATELIER,8422.04,0.0
+VE,2026-07-07,706000,Prestations de services,F2026-162,Fact Mme Chauvin,0.0,8232.7
+AC,2026-07-04,607000,Achats marchandises,FA4084,Leroy avoir,8532.22,0.0
+VE,2026-06-12,706000,Prestations de services,F2026-164,Fact M. et Mme Gaudin,0.0,1645.97
+VE,2026-05-04,706000,Prestations de services,F2026-165,Fact Mme Nguyen,0.0,5446.83
+AC,2026-01-05,607000,Achats marchandises,FA3137,FENETRALU avoir,3039.07,0.0
+BQ,2026-04-05,512000,Banque,REL167,URSSAF,8275.52,8275.52
+BQ,2026-03-18,512000,Banque,REL168,URSSAF,0.0,6987.35
+VE,2026-07-26,706000,Prestations de services,F2026-169,Fact M. Hamon,0.0,5307.27
+AC,2026-03-15,607000,Achats marchandises,FA8157,Leroy avoir,8784.68,0.0
+BQ,2026-06-16,512000,Banque,REL171,FRAIS BANCAIRES,0.0,0.0
+AC,2026-07-06,607000,Achats marchandises,FA3872,Leroy fact,2071.28,0.0
+AC,2026-06-04,607000,Achats marchandises,FA7415,Point P,1215.95,0.0
+BQ,2026-04-08,512000,Banque,REL174,VIR CLIENT ?,5453.31,0.0
+AC,2026-09-16,607000,Achats marchandises,FA4899,FENETRALU fact,1334.54,0.0
+BQ,2026-03-31,512000,Banque,REL176,FRAIS BANCAIRES,0.0,0.0
+VE,2026-06-25,706000,Prestations de services,F2026-177,Fact M. Rouxel,0.0,4063.94
+AC,2026-02-08,607000,Achats marchandises,FA1020,KPRO fact,3206.29,0.0
+BQ,2026-08-17,512000,Banque,REL179,VIR CLIENT,6614.65,6614.65
+BQ,2026-10-11,512000,Banque,REL180,VIR CLIENT ?,0.0,0.0
+AC,2026-03-29,607000,Achats marchandises,FA1547,FENETRALU,4105.48,0.0
+VE,2026-06-17,706000,Prestations de services,F2026-182,Fact M. Hamon,0.0,2409.26
+VE,2026-04-02,706000,Prestations de services,F2026-183,Fact Mme Pasquier,0.0,8000.35
+BQ,2026-10-12,512000,Banque,REL184,URSSAF,8481.16,0.0
+VE,2026-09-09,706000,Prestations de services,F2026-185,Fact M. Drouet,0.0,6364.18
+VE,2026-03-30,706000,Prestations de services,F2026-186,Fact M. et Mme Gaudin,0.0,5497.27
+BQ,2026-02-25,512000,Banque,REL187,VIR CLIENT,0.0,0.0
+VE,2026-10-08,706000,Prestations de services,F2026-188,Fact M. Rouxel,0.0,2446.16
+AC,2026-02-23,607000,Achats marchandises,FA9043,MENUIZ OUEST,522.75,0.0
+VE,2026-07-08,706000,Prestations de services,F2026-190,Fact M. Drouet,0.0,114.03
+VE,2026-11-21,706000,Prestations de services,F2026-191,Fact M. et Mme Gaudin,0.0,5433.92
+VE,2026-04-20,706000,Prestations de services,F2026-192,Fact Mme Pasquier,0.0,1603.82
+VE,2026-09-04,706000,Prestations de services,F2026-193,Fact Copro. Résidence du Lac,0.0,7606.42
+AC,2026-09-03,607000,Achats marchandises,FA2493,Point P fact,4442.74,0.0
+VE,2026-04-09,706000,Prestations de services,F2026-195,Fact SCI Les Tilleuls,0.0,3389.5
+VE,2026-08-21,706000,Prestations de services,F2026-196,Fact Mme Bertrand-Lemoine,0.0,477.98
+AC,2026-04-30,607000,Achats marchandises,FA3476,KPRO,7546.74,0.0
+VE,2026-06-30,706000,Prestations de services,F2026-198,Fact Mairie de Saint-Sylvain,0.0,7288.97
+BQ,2026-05-01,512000,Banque,REL199,VIR CLIENT ?,5018.13,0.0
+VE,2026-09-05,706000,Prestations de services,F2026-200,Fact Mme Bertrand-Lemoine,0.0,5188.61
+BQ,2026-02-14,512000,Banque,REL201,CB CARBURANT,3601.65,0.0
+AC,2026-10-24,607000,Achats marchandises,FA2970,Leroy,6123.61,0.0
+BQ,2026-03-31,512000,Banque,REL203,LOYER ATELIER,8751.71,8751.71
+BQ,2026-08-15,512000,Banque,REL204,LOYER ATELIER,0.0,1881.12
+AC,2026-02-08,607000,Achats marchandises,FA6343,FENETRALU avoir,856.28,0.0
+VE,2026-08-27,706000,Prestations de services,F2026-206,Fact Mme Chauvin,0.0,8261.08
+AC,2026-11-20,607000,Achats marchandises,FA2843,Leroy,5321.18,0.0
+AC,2026-03-21,607000,Achats marchandises,FA2641,KPRO avoir,5134.02,0.0
+BQ,2026-02-25,512000,Banque,REL209,URSSAF,0.0,7088.85
+AC,2026-09-10,607000,Achats marchandises,FA3821,FENETRALU fact,5182.45,0.0
+AC,2026-03-19,607000,Achats marchandises,FA7581,KPRO fact,5594.74,0.0
+VE,2026-06-23,706000,Prestations de services,F2026-212,Fact Mme Nguyen,0.0,6239.38
+VE,2026-05-22,706000,Prestations de services,F2026-213,Fact Mme Bertrand-Lemoine,0.0,8081.52
+AC,2026-06-13,607000,Achats marchandises,FA2609,MENUIZ OUEST,2580.69,0.0
+VE,2026-06-07,706000,Prestations de services,F2026-215,Fact M. Hamon,0.0,8770.04
+AC,2026-05-22,607000,Achats marchandises,FA2462,MENUIZ OUEST fact,6580.89,0.0
+VE,2026-04-23,706000,Prestations de services,F2026-217,Fact Mme Nguyen,0.0,8227.82
+BQ,2026-09-26,512000,Banque,REL218,VIR CLIENT ?,0.0,7815.33
+AC,2026-09-21,607000,Achats marchandises,FA9589,Point P,3678.2,0.0
