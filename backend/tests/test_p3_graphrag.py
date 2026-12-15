@@ -2,24 +2,16 @@
 - Tests hors ligne : faux client Neo4j et faux LLM (toujours exécutés).
 - Tests live : exécutés seulement si NEO4J_URI et NEO4J_PASSWORD sont définis
   (et GROQ_API_KEY / LLM_API_KEY pour le test de bout en bout).
+  Le .env est chargé par tests/conftest.py.
 """
 import json
 import os
-from pathlib import Path
 
 import pytest
 
-try:  # charge le .env pour les tests live (sans toucher au conftest.py de P4)
-    from dotenv import load_dotenv
-
-    load_dotenv(Path(__file__).resolve().parents[2] / ".env")
-    load_dotenv(Path(__file__).resolve().parents[1] / ".env")
-except ImportError:
-    pass
-
 from app.ia import graphrag as g
 from app.ia import neo4j_https as nh
-from app.ia.llm import LLMError, GroqLLM
+from app.ia.llm import GroqLLM, LLMError
 from app.ia.neo4j_https import Neo4jHTTPS
 
 ROWS = [
