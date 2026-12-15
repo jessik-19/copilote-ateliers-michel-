@@ -1,7 +1,7 @@
 """Vérification manuelle du GraphRAG sur la vraie base Neo4j de P2.
 
 Depuis backend/ :
-    python scripts/check_graphrag_live.py                 # Neo4j + questions + Mistral
+    python scripts/check_graphrag_live.py                 # Neo4j + questions + Groq
     python scripts/check_graphrag_live.py --no-llm        # Neo4j seul (recherche)
     python scripts/check_graphrag_live.py -q "Question ?" # question libre
     python scripts/check_graphrag_live.py -f questions.txt  # une question par ligne
@@ -20,6 +20,7 @@ except ImportError:
     pass
 
 from app.ia import graphrag as g  # noqa: E402
+from app.ia.llm import GroqLLM  # noqa: E402
 from app.ia.neo4j_https import Neo4jHTTPS  # noqa: E402
 
 DEFAULT_QUESTIONS = [
@@ -32,8 +33,8 @@ DEFAULT_QUESTIONS = [
 def check_env(need_llm):
     need = ["NEO4J_URI", "NEO4J_PASSWORD"]
     missing = [k for k in need if not os.getenv(k)]
-    if need_llm and not (os.getenv("MISTRAL_API_KEY") or os.getenv("LLM_API_KEY")):
-        missing.append("MISTRAL_API_KEY (ou LLM_API_KEY)")
+    if need_llm and not (os.getenv("GROQ_API_KEY") or os.getenv("LLM_API_KEY")):
+        missing.append("GROQ_API_KEY (ou LLM_API_KEY)")
     if missing:
         sys.exit("Variables manquantes : " + ", ".join(missing))
 
@@ -46,6 +47,9 @@ def main():
     a = ap.parse_args()
     check_env(not a.no_llm)
 
+    if not a.no_llm:
+        l = GroqLLM()
+        print(f"0) LLM : base={l.base} modèle={l.model} clé={'oui' if l.key else 'non'}")
     client = Neo4jHTTPS.from_env()
     print("1) Connexion HTTPS :", client.run("RETURN 1 AS n"))
 
