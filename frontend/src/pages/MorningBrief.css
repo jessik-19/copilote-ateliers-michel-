@@ -1,0 +1,25 @@
+.brief {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.brief h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.brief-summary {
+  font-weight: 600;
+}
+
+.brief ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.brief li {
+  margin: 0.4rem 0;
+}
