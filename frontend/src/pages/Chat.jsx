@@ -1,8 +1,144 @@
+import { useEffect, useRef, useState } from 'react'
+import { apiFetch } from '../api/client.js'
+import { ErrorMessage, Loading } from '../components/RequestStates.jsx'
+import './Chat.css'
+
+// Longueurs acceptées par POST /ask.
+const MIN_LENGTH = 3
+const MAX_LENGTH = 500
+
+const EXAMPLE_QUESTIONS = [
+  'Quel fournisseur a un accord actif ?',
+  'Quelle TVA pour une baie alu dans une maison de 1978 ?',
+]
+
+// Les champs `trouve`, `reponse` et `sources` sont ceux renvoyés par POST /ask.
+function Answer({ answer }) {
+  // Sans source dans le référentiel, on le dit clairement au lieu d'afficher une réponse.
+  if (!answer.trouve) {
+    return (
+      <div className="answer answer-missing">
+        <strong>Information absente du référentiel</strong>
+        {answer.reponse && <p>{answer.reponse}</p>}
+      </div>
+    )
+  }
+  return (
+    <div className="answer">
+      <p>{answer.reponse}</p>
+      {answer.sources.length > 0 ? (
+        <>
+          <h2>Sources</h2>
+          <ul>
+            {answer.sources.map((source) => (
+              <li key={`${source.code}-${source.reference}`}>
+                <strong>{source.code}</strong> : {source.libelle}
+                {source.reference && ` (${source.reference})`}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p className="no-source">Aucune source fournie : réponse à vérifier.</p>
+      )}
+    </div>
+  )
+}
+
 function Chat() {
+  const [question, setQuestion] = useState('')
+  const [exchanges, setExchanges] = useState([])
+  const bottomRef = useRef(null)
+
+  const isPending = exchanges.some((exchange) => exchange.status === 'loading')
+  const isValid = question.trim().length >= MIN_LENGTH
+
+  // Garde le dernier échange visible à l'écran.
+  useEffect(() => {
+    if (exchanges.length > 0) bottomRef.current?.scrollIntoView({ block: 'nearest' })
+  }, [exchanges])
+
+  function updateExchange(id, changes) {
+    setExchanges((list) =>
+      list.map((exchange) => (exchange.id === id ? { ...exchange, ...changes } : exchange)),
+    )
+  }
+
+  async function fetchAnswer(id, text) {
+    try {
+      const answer = await apiFetch('/ask', { method: 'POST', body: { question: text } })
+      updateExchange(id, { status: 'success', answer })
+    } catch (error) {
+      updateExchange(id, { status: 'error', error })
+    }
+  }
+
+  function askQuestion(text) {
+    const id = crypto.randomUUID()
+    setExchanges((list) => [...list, { id, question: text, status: 'loading' }])
+    fetchAnswer(id, text)
+  }
+
+  // Relance la même question sans créer un nouvel échange.
+  function retryExchange({ id, question: text }) {
+    updateExchange(id, { status: 'loading' })
+    fetchAnswer(id, text)
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    if (!isValid || isPending) return
+    askQuestion(question.trim())
+    setQuestion('')
+  }
+
   return (
     <section>
       <h1>Question au référentiel</h1>
-      <p className="placeholder">Les réponses sourcées arrivent avec POST /ask (issue #18).</p>
+      <p>TVA, règles RGE, accords fournisseurs : chaque réponse cite sa source.</p>
+
+      {exchanges.length === 0 && (
+        <div className="examples">
+          {EXAMPLE_QUESTIONS.map((example) => (
+            <button key={example} type="button" onClick={() => askQuestion(example)}>
+              {example}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div aria-live="polite">
+        {exchanges.map((exchange) => (
+          <article key={exchange.id} className="exchange">
+            <p className="question">{exchange.question}</p>
+            {exchange.status === 'loading' && <Loading text="Recherche dans le référentiel…" />}
+            {exchange.status === 'error' && (
+              <ErrorMessage
+                error={exchange.error}
+                onRetry={isPending ? undefined : () => retryExchange(exchange)}
+              />
+            )}
+            {exchange.status === 'success' && <Answer answer={exchange.answer} />}
+          </article>
+        ))}
+      </div>
+
+      <form className="question-form" onSubmit={handleSubmit}>
+        <label htmlFor="question">Votre question</label>
+        <div>
+          <input
+            id="question"
+            value={question}
+            maxLength={MAX_LENGTH}
+            autoComplete="off"
+            onChange={(event) => setQuestion(event.target.value)}
+          />
+          <button type="submit" className="button" disabled={!isValid || isPending}>
+            Envoyer
+          </button>
+        </div>
+      </form>
+      <div ref={bottomRef} />
     </section>
   )
 }
