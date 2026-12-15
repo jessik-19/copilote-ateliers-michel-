@@ -1,17 +1,20 @@
-# Graphe de connaissances (rôle C)
+# Graphe de connaissances (Pôle C / P2 — Ateliers Michel)
 
-Ontologie de départ (à compléter) :
+## 1. Ontologie Neo4j modélisée
 
-```
-(:Produit)-[:FOURNI_PAR]->(:Fournisseur)
-(:Fournisseur)-[:A_ACCORD]->(:Accord {remise, date_fin})
-(:Produit)-[:RELEVE_DE]->(:Regle {code, seuil_uw})
-(:Regle)-[:APPLIQUE]->(:TauxTVA {taux})
-(:Regle)-[:EXIGE]->(:Mention)
-(:Regle)-[:SOURCE]->(:TexteReglementaire)
-```
+### Nœuds (Labels)
+- `:ProduitCatalogue` : 14 références officielles (réf., désignation, prix achat/vente, temps de pose, coefficient $U_w$)
+- `:Categorie` : Fenêtres Alu, Fenêtres PVC, Fenêtres Bois, Baies Vitrées, Portes d'entrée, Volets Roulants, Agencement sur mesure
+- `:Fournisseur` & `:AccordCadre` : fournisseurs référencés, remises négociées (K-Line 8 %, Deceuninck 5 %, Bubendorff 6 %, Somfy 6 %), dates de validité et alertes d'expiration (Millet expiré au 30/06/2026)
+- `:RegleRGE_TVA` : 9 règles métier (éligibilité RGE 5,5 %, TVA 10 % / 20 %, majorations temps de pose chantier)
+- `:Client`, `:Chantier`, `:Devis`, `:FactureFournisseur` : dossiers terrain, contraintes de pose et anomalies détectées
 
-Exemple de règle rendue explicite : un produit avec Uw ≤ 1,30, posé dans un logement de plus de 2 ans,
-relève de RGE-FEN-01, donc TVA 5,5 %.
-
-Fichiers prévus : `load_graph.py` (chargement depuis le référentiel, rejouable), `queries.cypher`.
+### Relations principales
+```text
+(:ProduitCatalogue)-[:APPARTIENT_A]->(:Categorie)
+(:ProduitCatalogue)-[:FOURNI_PAR]->(:Fournisseur)
+(:Fournisseur)-[:A_NEGOCIE]->(:AccordCadre)
+(:RegleRGE_TVA)-[:S_APPLIQUE_A]->(:Categorie)
+(:Fournisseur)-[:A_EMIS]->(:FactureFournisseur)
+(:Client)-[:POSSEDE]->(:Chantier)
+(:Client)-[:A_RECU_DEVIS]->(:Devis)
