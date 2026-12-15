@@ -83,3 +83,109 @@ MERGE (cat:Categorie {nom: p.cat})
 MERGE (f:Fournisseur {nom: p.fourn})
 MERGE (prod)-[:APPARTIENT_A {source_fichier: '2-Referentiels-Ateliers-Michel.xlsx', source_onglet: 'Grille_Tarifs_Fournisseurs', source_ligne: p.ligne}]->(cat)
 MERGE (prod)-[:FOURNI_PAR {source_fichier: '2-Referentiels-Ateliers-Michel.xlsx', source_onglet: 'Grille_Tarifs_Fournisseurs', source_ligne: p.ligne}]->(f);
+
+// ============================================================================
+// REGLES <-> CATEGORIES, ALIAS, CHANTIERS & ANOMALIES
+// ============================================================================
+
+// 1. Relier les règles RGE/TVA aux catégories de produits (S_APPLIQUE_A)
+MATCH (r:RegleRGE_TVA {code_regle: 'RGE-FEN-01'}), (c:Categorie)
+WHERE c.nom IN ['Fenêtres Alu', 'Fenêtres PVC', 'Fenêtres Bois']
+MERGE (r)-[:S_APPLIQUE_A]->(c);
+
+MATCH (r:RegleRGE_TVA {code_regle: 'RGE-BAIE-02'}), (c:Categorie {nom: 'Baies Vitrées'})
+MERGE (r)-[:S_APPLIQUE_A]->(c);
+
+MATCH (r:RegleRGE_TVA {code_regle: 'RGE-PORTE-03'}), (c:Categorie {nom: 'Portes d entrée'})
+MERGE (r)-[:S_APPLIQUE_A]->(c);
+
+MATCH (r:RegleRGE_TVA {code_regle: 'RGE-VOLET-04'}), (c:Categorie {nom: 'Volets Roulants'})
+MERGE (r)-[:S_APPLIQUE_A]->(c);
+
+MATCH (r:RegleRGE_TVA {code_regle: 'TVA-NEUF-AGENC-06'}), (c:Categorie {nom: 'Agencement sur mesure'})
+MERGE (r)-[:S_APPLIQUE_A]->(c);
+
+// 2. Normalisation : ajouter les alias produits sur le catalogue
+MATCH (p:ProduitCatalogue {ref_produit: 'KL-FEN-ALU-01'}) SET p.alias = ['FEN-ALU', 'FEN ALU'];
+MATCH (p:ProduitCatalogue {ref_produit: 'KL-BAIE-ALU-02'}) SET p.alias = ['BAIE-ALU-240', 'BAIE ALU 240'];
+MATCH (p:ProduitCatalogue {ref_produit: 'PVC-FEN-CONF-04'}) SET p.alias = ['FENPVC2V', 'FEN PVC 2V', 'FEN-PVC-2V'];
+MATCH (p:ProduitCatalogue {ref_produit: 'PVC-PORTE-FEN-05'}) SET p.alias = ['PF-PVC'];
+MATCH (p:ProduitCatalogue {ref_produit: 'BOIS-FEN-CHENE-06'}) SET p.alias = ['FEN-BOIS-2V'];
+MATCH (p:ProduitCatalogue {ref_produit: 'VR-ELEC-SOMFY-09'}) SET p.alias = ['VR-ELEC'];
+
+// 3. Clients et Chantiers (note_01.txt à note_04.txt)
+UNWIND [
+  {client: 'M. Gaudin', id_ch: 'CHNT-GAUDIN-01', desc: 'Maison 1978, baie 240 alu RAL 7016 + dépose, fenêtre PVC 2v, 3 VR Somfy, accès jardin étroit', poseurs: 2, budget: null, alerte: '2 poseurs requis + majoration accès/dépose', src: 'note_01.txt'},
+  {client: 'M. Pasquier', id_ch: 'CHNT-PASQUIER-02', desc: 'Appartement 3e étage sans ascenseur, 4 fenêtres PVC 2v dont 1 cintrée hors catalogue (chiffrage spécial KPRO)', poseurs: 1, budget: 6000.0, alerte: '3e étage sans ascenseur (+15% pose) + fenêtre cintrée hors catalogue', src: 'note_02.txt'},
+  {client: 'SCI Tilleuls', id_ch: 'CHNT-TILLEULS-03', desc: '6 logements + 1 local commercial RDC (facturation en 2 fois), contact syndic manquant', poseurs: 2, budget: null, alerte: 'TVA 20% sur local commercial RDC + contact syndic manquant', src: 'note_03.txt'},
+  {client: 'M. Rouxel', id_ch: 'CHNT-ROUXEL-04', desc: 'Porte d entrée alu gris, conservation volets battants bois, cuisine reportée', poseurs: 1, budget: null, alerte: 'Cuisine reportée + vérifier forfait pose sur DV31', src: 'note_04.txt'}
+] AS c
+MERGE (cl:Client {nom: c.client})
+SET cl.source_fichier = c.src
+MERGE (ch:Chantier {id_chantier: c.id_ch})
+SET ch.description = c.desc,
+    ch.nb_poseurs_requis = c.poseurs,
+    ch.budget_max_ht = c.budget,
+    ch.alerte_metier = c.alerte,
+    ch.source_fichier = c.src
+MERGE (cl)-[:POSSEDE {source_fichier: c.src}]->(ch);
+
+// 4. Devis en anomalie (attestation TVA manquante, pose oubliée)
+UNWIND [
+  {num: 'D2026-099', client: 'Mme Bertrand-Lemoine', montant: 14865.0, tva: 5.5, att: false, anom: 'TVA 5,5% appliquée malgré Attestation TVA réduite NON FOURNIE', src: 'devis_Pasquier_3.pdf'},
+  {num: 'D98', client: 'M. Le Goff', montant: 7740.0, tva: 5.5, att: false, anom: 'TVA 5,5% appliquée malgré Attestation TVA réduite NON FOURNIE', src: 'devis_Saint-Sylvain_4.pdf'},
+  {num: 'DV31', client: 'M. Rouxel', montant: 17055.0, tva: 10.0, att: true, anom: 'Forfait pose oublié (Pose incluse ?)', src: 'devis_Tilleuls_2.pdf'}
+] AS d
+MERGE (cl:Client {nom: d.client})
+MERGE (dev:Devis {num_devis: d.num})
+SET dev.montant_ht = d.montant,
+    dev.taux_tva = d.tva,
+    dev.attestation_tva_fournie = d.att,
+    dev.anomalie = d.anom,
+    dev.source_fichier = d.src
+MERGE (cl)-[:A_RECU_DEVIS {source_fichier: d.src}]->(dev);
+
+// 5. Factures fournisseurs en anomalie (avoirs et écarts de prix)
+UNWIND [
+  {num: 'FA5369', fourn: 'MENUIZ OUEST', ref_alias: 'BAIE-ALU-240', pu: null, anom: 'Mention voir avoir sur facture', src: 'FA5369.pdf'},
+  {num: 'FA9615', fourn: 'FENETRALU SAS', ref_alias: 'FEN-ALU', pu: null, anom: 'Mention voir avoir sur facture', src: 'FA9615.pdf'},
+  {num: 'F-1123', fourn: 'MENUIZ OUEST', ref_alias: 'BAIE-ALU-240', pu: 1548.72, anom: 'Écart de prix unitaire BAIE ALU 240 (1548.72€ vs 1502.35€ sur F-9694)', src: 'F-1123.pdf'},
+  {num: 'F-9694', fourn: 'MENUIZ OUEST', ref_alias: 'BAIE-ALU-240', pu: 1502.35, anom: 'Écart de prix unitaire BAIE ALU 240 (1502.35€ vs 1548.72€ sur F-1123)', src: 'F-9694.pdf'}
+] AS fac
+MERGE (f:Fournisseur {nom: fac.fourn})
+SET f.accord_cadre_reference = false
+MERGE (ff:FactureFournisseur {num_facture: fac.num})
+SET ff.alias_produit = fac.ref_alias,
+    ff.prix_unitaire_ht = fac.pu,
+    ff.anomalie = fac.anom,
+    ff.source_fichier = fac.src
+MERGE (f)-[:A_EMIS {source_fichier: fac.src}]->(ff);
+
+// 6. Liaisons transversales (Règles, Produits catalogue, Devis <-> Chantiers)
+MATCH (r:RegleRGE_TVA {code_regle: 'MAJ-CHNT-DEPOSE-07'}), (c:Chantier {id_chantier: 'CHNT-GAUDIN-01'})
+MERGE (r)-[:S_APPLIQUE_A]->(c);
+
+MATCH (r:RegleRGE_TVA {code_regle: 'MAJ-CHNT-ACCES-08'}), (c:Chantier {id_chantier: 'CHNT-PASQUIER-02'})
+MERGE (r)-[:S_APPLIQUE_A]->(c);
+
+MATCH (r:RegleRGE_TVA {code_regle: 'TVA-NEUF-AGENC-06'}), (c:Chantier {id_chantier: 'CHNT-TILLEULS-03'})
+MERGE (r)-[:S_APPLIQUE_A]->(c);
+
+MATCH (c:Chantier {id_chantier: 'CHNT-GAUDIN-01'}), (p:ProduitCatalogue)
+WHERE p.ref_produit IN ['KL-BAIE-ALU-02', 'PVC-FEN-CONF-04', 'VR-ELEC-SOMFY-09']
+MERGE (c)-[:PREVOIT_PRODUIT]->(p);
+
+MATCH (c:Chantier {id_chantier: 'CHNT-PASQUIER-02'}), (p:ProduitCatalogue {ref_produit: 'PVC-FEN-CONF-04'})
+MERGE (c)-[:PREVOIT_PRODUIT]->(p);
+
+MATCH (c:Chantier {id_chantier: 'CHNT-TILLEULS-03'}), (p:ProduitCatalogue {ref_produit: 'KL-FEN-ALU-01'})
+MERGE (c)-[:PREVOIT_PRODUIT {quantite: 12, note: '12 fenêtres alu 1 vantail (note_03.txt)'}]->(p);
+
+MATCH (c:Chantier {id_chantier: 'CHNT-TILLEULS-03'}), (p:ProduitCatalogue {ref_produit: 'KL-PORTE-ALU-03'})
+MERGE (c)-[:PREVOIT_PRODUIT {quantite: 6, note: '6 portes d entrée (note_03.txt)'}]->(p);
+
+MATCH (c:Chantier {id_chantier: 'CHNT-ROUXEL-04'}), (p:ProduitCatalogue {ref_produit: 'KL-PORTE-ALU-03'})
+MERGE (c)-[:PREVOIT_PRODUIT]->(p);
+
+MATCH (d:Devis {num_devis: 'DV31'}), (c:Chantier {id_chantier: 'CHNT-ROUXEL-04'})
+MERGE (d)-[:CHIFFRE]->(c);
