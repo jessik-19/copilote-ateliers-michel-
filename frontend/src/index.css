@@ -55,3 +55,31 @@ body {
 .placeholder {
   color: #616e7c;
 }
+
+.api-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: #d9e2ec;
+}
+
+.status-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #9fb3c8;
+}
+
+.api-status-online .status-dot {
+  background: #3ebd93;
+}
+
+.api-status-waking .status-dot {
+  background: #f0b429;
+}
+
+.api-status-offline .status-dot {
+  background: #ef4e4e;
+}

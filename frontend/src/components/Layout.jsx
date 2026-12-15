@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import ApiStatus from './ApiStatus.jsx'
 
 const NAV_LINKS = [
   { to: '/', label: 'Tableau de bord' },
@@ -20,6 +21,7 @@ function Layout() {
             </NavLink>
           ))}
         </nav>
+        <ApiStatus />
       </header>
       <main className="content">
         <Outlet />
