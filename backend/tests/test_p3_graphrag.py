@@ -5,8 +5,17 @@
 """
 import json
 import os
+from pathlib import Path
 
 import pytest
+
+try:  # charge le .env pour les tests live (sans toucher au conftest.py de P4)
+    from dotenv import load_dotenv
+
+    load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+    load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+except ImportError:
+    pass
 
 from app.ia import graphrag as g
 from app.ia import neo4j_https as nh
