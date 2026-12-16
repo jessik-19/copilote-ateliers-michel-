@@ -1,6 +1,6 @@
 # Maquette du copilote de Bruno
 
-[Ouvrir la maquette](https://raw.githack.com/jessik-19/copilote-ateliers-michel-/main/docs/maquette/maquette.html) (données fictives)
+[Ouvrir la maquette](https://htmlpreview.github.io/?https://github.com/jessik-19/copilote-ateliers-michel-/blob/main/docs/maquette/maquette.html) (données fictives)
 
 - **Tableau de bord** : les chiffres clés des devis, le chiffre d'affaires par mois et des filtres par période et par client.
 - **Pré-devis** : Bruno part d'une note de chantier ou remplit la fiche. Le prix est calculé, puis Bruno valide et imprime. Rien n'est envoyé au client automatiquement.
