@@ -8,10 +8,10 @@ Documentation interactive, avec des exemples à tester : `http://localhost:8000/
 | Route | Rôle | État au 14/12 | Qui branche la vraie source |
 | --- | --- | --- | --- |
 | `GET /health` | API en ligne, référentiel chargé | réel | — |
-| `GET /kpis` | Indicateurs du tableau de bord | factice (`origine: "mock"`) | P1 : `services/activite.py`, `get_kpis` |
+| `GET /kpis` | Indicateurs du tableau de bord | réel, sur les devis nettoyés (`origine: "csv"`) | P1 : passer `_charger_devis` sur Supabase |
 | `POST /ask` | Question au référentiel, réponse + sources | provisoire (accords seulement, sinon `trouve: false`) | P3 + P2 : `services/assistant.py`, `repondre` |
 | `POST /quotes/preview` | Pré-devis chiffré, statut `a_valider` | réel, sur le référentiel Excel | P2 : `services/referentiel.py` passe sur Neo4j |
-| `GET /alerts` | Accords qui expirent, devis sans réponse | accords réels, devis à brancher | P1 : `get_devis_sans_reponse` |
+| `GET /alerts` | Accords qui expirent, devis sans réponse | réel (accords + devis en attente > 10 jours) | — |
 | `GET /morning-brief` | Synthèse du jour | réel (règles), à partir de /kpis et /alerts | P3 peut reformuler par LLM |
 
 **Règle pour P1, P2 et P3** : vous remplacez le corps des fonctions de `backend/app/services/`,
@@ -28,6 +28,7 @@ sans changer leur signature ni le format renvoyé. Les routes et le front ne bou
 | `INVALID_INPUT` | 422 | Champ manquant ou invalide (quantité 0, âge absent, question vide) |
 | `UNKNOWN_PRODUCT` | 422 | Référence absente du référentiel : aucun montant n'est calculé |
 | `REFERENTIEL_UNAVAILABLE` | 503 | Le référentiel ne se charge pas |
+| `DATA_UNAVAILABLE` | 503 | Les données des devis ne se chargent pas |
 | `NOT_FOUND` | 404 | Route inconnue |
 | `INTERNAL_ERROR` | 500 | Erreur non prévue (détail dans les logs, pas dans la réponse) |
 
@@ -53,3 +54,11 @@ Chaque ligne liste ses `sources` et les `mentions_obligatoires` à reprendre sur
   5,5 % si la performance du produit respecte le seuil de sa règle RGE ; 10 % sinon.
 - Arrondi au centime, au demi supérieur, sur chaque montant de ligne.
 - Les hypothèses retenues sont renvoyées dans le champ `hypotheses` et doivent figurer dans les limites du README.
+
+## Définitions des indicateurs (à confirmer par P1)
+
+- **Devis en cours** : statut « en attente ».
+- **Taux de transformation** : signés ÷ (signés + perdus). Les devis « en attente », « à refaire » et
+  « inconnu » ne sont pas encore tranchés et n'entrent pas dans le calcul. Sur les données nettoyées : 30 ÷ 37 = 81,1 %.
+- **Devis sans réponse** : statut « en attente » et date du devis antérieure de plus de 10 jours
+  (pas de date d'envoi distincte dans les données).

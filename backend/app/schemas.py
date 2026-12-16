@@ -48,7 +48,8 @@ class KpisResponse(BaseModel):
     ca_signe_ht: Nombre
     nb_devis: int
     periode: str = Field(examples=["2026"])
-    origine: Literal["mock", "sql"] = Field(description="mock tant que P1 n'a pas branché PostgreSQL")
+    origine: Literal["mock", "csv", "sql"] = Field(
+        description="csv : devis nettoyés par P1 (data/clean) ; sql : base Supabase ; mock : valeurs d'exemple")
 
 
 # ---------- POST /ask ----------
