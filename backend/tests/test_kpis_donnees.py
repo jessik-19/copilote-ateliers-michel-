@@ -2,6 +2,7 @@
 
 Valeurs de référence recalculées à la main dans le CSV :
 95 devis ; 30 en attente pour 210 450 € HT ; 30 signés pour 157 238 € HT ; 7 perdus.
+Ces tests tournent sans base (DATABASE_URL retirée dans conftest.py) : origine « csv ».
 """
 from datetime import date
 
@@ -15,7 +16,7 @@ def test_kpis_calcules_sur_les_devis_nettoyes(client):
     assert kpis["devis_en_cours"] == 30
     assert kpis["montant_en_cours_ht"] == 210450.0
     assert kpis["ca_signe_ht"] == 157238.0
-    assert kpis["taux_transformation_pct"] == 81.1   # 30 signés / (30 signés + 7 perdus)
+    assert kpis["taux_transformation_pct"] == 44.8   # 30 signés / (30 signés + 7 perdus + 30 en attente)
 
 
 def test_devis_sans_reponse_depuis_plus_de_10_jours():
