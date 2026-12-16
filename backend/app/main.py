@@ -13,7 +13,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app import schemas
-from app.routers import devis, pilotage, referentiel as referentiel_router
+from app.routers import devis, notes, pilotage, referentiel as referentiel_router
 from app.services import activite, referentiel
 from app.services.pricing import ProduitInconnu
 
@@ -68,6 +68,28 @@ async def donnees_indisponibles(_: Request, exc: Exception) -> JSONResponse:
     return erreur(503, "DATA_UNAVAILABLE", "Les données des devis sont momentanément indisponibles.")
 
 
+# Codes d'erreur de l'extraction (P3) -> statut HTTP.
+STATUT_EXTRACTION = {"EMPTY_NOTE": 422, "NOTE_TOO_LONG": 422, "INVALID_LLM_OUTPUT": 502}
+
+
+@app.exception_handler(notes.ExtractionDesactivee)
+async def extraction_desactivee(_: Request, exc: Exception) -> JSONResponse:
+    return erreur(503, "EXTRACTION_DISABLED", "La lecture des notes n'est pas activée sur ce serveur.")
+
+
+async def extraction_impossible(_: Request, exc: Exception) -> JSONResponse:
+    code = getattr(exc, "code", "EXTRACTION_ERROR")
+    logger.warning("Extraction de note impossible : %s", code)
+    return erreur(STATUT_EXTRACTION.get(code, 503), code, str(exc))
+
+
+try:  # le module d'extraction de P3 est présent : on branche ses erreurs sur le format commun
+    from app.ia.extraction import ExtractionError
+    app.add_exception_handler(ExtractionError, extraction_impossible)
+except ImportError:  # pragma: no cover
+    pass
+
+
 @app.exception_handler(StarletteHTTPException)
 async def http_erreur(_: Request, exc: StarletteHTTPException) -> JSONResponse:
     codes = {404: "NOT_FOUND", 405: "METHOD_NOT_ALLOWED"}
@@ -92,3 +114,4 @@ def health() -> schemas.HealthResponse:
 app.include_router(pilotage.router)
 app.include_router(referentiel_router.router)
 app.include_router(devis.router)
+app.include_router(notes.router)
