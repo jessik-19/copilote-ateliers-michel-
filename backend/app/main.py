@@ -5,6 +5,7 @@ GET /alerts, GET /morning-brief. Documentation interactive sur /docs.
 """
 import logging
 import os
+import time
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -17,7 +18,12 @@ from app.routers import devis, pilotage, referentiel as referentiel_router
 from app.services import referentiel
 from app.services.pricing import ProduitInconnu
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
+
+# Logs lisibles dans Render : une ligne par requête (méthode, chemin, statut, durée).
+# Jamais le contenu des requêtes ni les variables d'environnement : pas de données ni de secrets.
+logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"),
+                    format="%(asctime)s %(levelname)s %(name)s : %(message)s")
 logger = logging.getLogger("copilote")
 
 app = FastAPI(
@@ -35,6 +41,22 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def journaliser(request: Request, call_next):
+    debut = time.perf_counter()
+    try:
+        response = await call_next(request)
+    except Exception:
+        duree = (time.perf_counter() - debut) * 1000
+        logger.error("%s %s 500 %.0f ms", request.method, request.url.path, duree)
+        raise
+    duree = (time.perf_counter() - debut) * 1000
+    niveau = logging.WARNING if response.status_code >= 400 else logging.INFO
+    logger.log(niveau, "%s %s %s %.0f ms", request.method, request.url.path,
+               response.status_code, duree)
+    return response
 
 
 # ---------- Erreurs : toujours le même format ----------
