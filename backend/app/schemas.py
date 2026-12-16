@@ -52,6 +52,13 @@ class KpisResponse(BaseModel):
         description="csv : devis nettoyés par P1 (data/clean) ; sql : base Supabase ; mock : valeurs d'exemple")
 
 
+class MoisCA(BaseModel):
+    """Une barre du graphique « Chiffre d'affaires par mois » (date du devis)."""
+    mois: str = Field(examples=["2026-11"])
+    signe_ht: Nombre
+    en_attente_ht: Nombre
+
+
 # ---------- POST /ask ----------
 
 class AskRequest(BaseModel):
@@ -129,6 +136,8 @@ class Alert(BaseModel):
     objet: str = Field(description="Fournisseur ou numéro de devis concerné")
     echeance: date | None = None
     source: Source
+    montant_ht: Nombre | None = Field(default=None, description="Devis sans réponse uniquement")
+    nb_relances: int | None = Field(default=None, description="Devis sans réponse uniquement")
 
 
 class AlertsResponse(BaseModel):
@@ -138,8 +147,20 @@ class AlertsResponse(BaseModel):
 
 # ---------- GET /morning-brief ----------
 
+class Chantier(BaseModel):
+    """Une pose prévue dans le planning de Bruno (data/clean/poses.csv)."""
+    jour: str = Field(examples=["mardi"])
+    equipe: str
+    client: str
+    adresse: str
+    ouvrage: str
+    heures_prevues: Nombre | None
+
+
 class MorningBriefResponse(BaseModel):
     date: date
     resume: str
     points: list[str]
+    semaine: str = Field(examples=["S49"], description="Semaine des chantiers listés")
+    chantiers: list[Chantier] = Field(default_factory=list, description="Poses prévues cette semaine-là")
     genere_par: Literal["regles", "llm"]

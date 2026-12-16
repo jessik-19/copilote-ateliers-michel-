@@ -6,10 +6,12 @@ sans jamais ajouter de chiffre qui n'est pas dans les données.
 from datetime import date
 
 from app import schemas
-from app.services import activite, alerts
+from app.services import activite, alerts, chantiers
 
 
-def generer(aujourd_hui: date) -> schemas.MorningBriefResponse:
+def generer(aujourd_hui: date, semaine: str | None = None) -> schemas.MorningBriefResponse:
+    semaine = (semaine or chantiers.semaine_de(aujourd_hui)).upper()
+    poses = chantiers.get_chantiers(semaine)
     kpis = activite.get_kpis()
     liste = alerts.lister(aujourd_hui).alertes
     critiques = [a for a in liste if a.niveau == "critique"]
@@ -26,7 +28,11 @@ def generer(aujourd_hui: date) -> schemas.MorningBriefResponse:
         points.append(f"{len(relances)} devis sans réponse depuis plus de 10 jours, "
                       f"à relancer en priorité : {plus_anciens}.")
 
+    if poses:
+        points.append(f"{len(poses)} chantier(s) prévu(s) en {semaine}.")
+
     resume = (f"{len(liste)} alerte(s) dont {len(critiques)} critique(s), "
               f"{kpis.devis_en_cours} devis en attente.")
     return schemas.MorningBriefResponse(
-        date=aujourd_hui, resume=resume, points=points, genere_par="regles")
+        date=aujourd_hui, resume=resume, points=points, genere_par="regles",
+        semaine=semaine, chantiers=poses)
