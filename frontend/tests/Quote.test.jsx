@@ -166,9 +166,9 @@ describe('aperçu du pré-devis', () => {
     expect(screen.getByText('Brouillon à valider par Bruno')).toBeInTheDocument()
   })
 
-  it("affiche les avertissements de l'API", async () => {
+  it("affiche les avertissements de l'API, sans les imprimer", async () => {
     await showPreview({ body: { ...QUOTE, avertissements: ['Accord Millet expiré.'] } })
-    expect(screen.getByText('Accord Millet expiré.')).toBeInTheDocument()
+    expect(screen.getByText('Accord Millet expiré.').closest('.no-print')).not.toBeNull()
   })
 
   it("n'affiche qu'une fois une mention commune à plusieurs lignes", async () => {

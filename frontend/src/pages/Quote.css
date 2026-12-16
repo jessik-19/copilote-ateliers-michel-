@@ -10,41 +10,57 @@
   display: flex;
   flex-wrap: wrap;
   align-items: end;
-  gap: 1rem;
+  gap: 0.9rem 1rem;
   min-width: 0;
-  margin: 0 0 1rem;
-  padding: 1rem;
-  border: 1px solid #d9e2ec;
-  border-radius: 8px;
+  margin: 0 0 1.1rem;
+  padding: 0.6rem 1.3rem 1.2rem;
+  border: 1px solid #dde1e1;
+  border-radius: 3px;
   background: #fff;
 }
 
+/* Le titre reste dans le cadre, au lieu d'être posé sur la bordure. */
 .quote-site legend,
 .quote-line legend {
-  padding: 0 0.4rem;
-  font-weight: 700;
+  float: left;
+  width: 100%;
+  padding: 0.5rem 0 0;
+  font: 600 1.5rem/1.2 var(--title-font);
+}
+
+.quote-line legend {
+  font-size: 1.2rem;
+}
+
+.quote-line > .product-sketch {
+  width: 70px;
+  height: 70px;
 }
 
 .field {
   display: grid;
-  flex: 1 1 180px;
+  flex: 1 1 170px;
   gap: 0.3rem;
   min-width: 0;
-  font-size: 0.9rem;
   font-weight: 600;
 }
 
 .field-wide {
-  flex-basis: 320px;
+  flex-basis: 300px;
+}
+
+.field-narrow {
+  flex: 0 1 120px;
 }
 
 .field input,
 .field select {
   width: 100%;
-  min-height: 2.6rem;
+  min-width: 0;
+  min-height: 46px;
   padding: 0.5rem 0.7rem;
-  border: 1px solid #9fb3c8;
-  border-radius: 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
   background: #fff;
   color: inherit;
   font: inherit;
@@ -55,62 +71,75 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 2.6rem;
+  min-height: 46px;
+  font-weight: 600;
 }
 
-.quote-actions {
+.checkbox input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+/* L'aperçu est bordé par le mètre. */
+.quote-preview {
+  margin-top: 1.6rem;
+  padding: calc(26px + 1.3rem) 1.3rem 1.3rem;
+  border: 1px solid #dde1e1;
+  background: var(--ruler), #fff;
+}
+
+.quote-header {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 1rem 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  min-height: 62px;
+  margin-bottom: 0.8rem;
 }
 
-.button-secondary {
-  border: 1px solid #1b3a57;
-  background: #fff;
-  color: #1b3a57;
-}
-
-.button-secondary:hover:not(:disabled) {
-  background: #e6edf4;
-}
-
-.quote-preview {
-  margin-top: 1.5rem;
-  padding: 1.25rem;
-  border: 1px solid #d9e2ec;
-  border-radius: 8px;
-  background: #fff;
-}
-
-.quote-preview h2 {
+.quote-header h2 {
   margin: 0;
   overflow-wrap: anywhere;
 }
 
+.quote-header p {
+  margin: 0;
+}
+
 .quote-preview h3 {
-  font-size: 1rem;
+  margin: 1.2rem 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.quote-preview ul {
+  margin: 0;
+  padding-left: 1.2rem;
 }
 
 .quote-status {
+  color: #7a5a00;
   font-weight: 700;
-  color: #94500c;
 }
 
-.quote-validated {
-  color: #147d64;
+/* Coup de tampon de Bruno. */
+.quote-stamp {
+  padding: 0.5rem 0.8rem;
+  border: 3px solid;
+  border-radius: 4px;
+  color: #7a3d10;
+  font: 600 1.6rem/1 var(--title-font);
+  transform: rotate(-4deg);
 }
 
 .quote-warnings {
-  margin: 1rem 0;
+  margin: 0 0 1rem;
   padding: 0.75rem 1rem;
-  border-left: 4px solid #cb6e17;
-  border-radius: 6px;
-  background: #fff8e6;
-}
-
-.quote-warnings ul {
-  margin: 0.25rem 0 0;
+  border-radius: 3px;
+  background: var(--warning-background);
+  color: var(--warning-text);
 }
 
 .quote-table {
@@ -125,67 +154,123 @@
 .quote-table th,
 .quote-table td {
   padding: 0.6rem 0.5rem;
-  border-bottom: 1px solid #d9e2ec;
+  border-bottom: 1px solid var(--line);
   text-align: right;
   vertical-align: top;
   white-space: nowrap;
 }
 
 .quote-table th:first-child {
-  min-width: 200px;
+  min-width: 240px;
   text-align: left;
   white-space: normal;
 }
 
+.quote-table tbody th {
+  font-weight: 600;
+}
+
 .quote-table small {
   display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
   font-weight: 400;
-  color: #616e7c;
+}
+
+.quote-product {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.quote-product .product-sketch {
+  width: 46px;
+  height: 46px;
 }
 
 .quote-totals {
   display: grid;
   grid-template-columns: auto auto;
   justify-content: end;
-  gap: 0.25rem 1.5rem;
+  gap: 0.15rem 1.4rem;
 }
 
-.quote-totals dd {
+.quote-totals :is(dt, dd) {
   margin: 0;
   text-align: right;
 }
 
 .quote-totals dt:last-of-type,
 .quote-totals dd:last-of-type {
-  font-size: 1.2rem;
-  font-weight: 700;
+  font: 600 1.7rem/1.3 var(--title-font);
+}
+
+.quote-preview details {
+  margin-top: 1rem;
+}
+
+.quote-preview summary {
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .quote-hint {
-  margin: 0;
-  color: #616e7c;
+  margin: 0.8rem 0 0;
+  color: var(--muted);
 }
 
-/* À l'impression, seul le pré-devis reste visible. */
-@media print {
-  .header,
-  .no-print {
+/* Sur téléphone, chaque produit devient une fiche : tous les montants restent visibles. */
+@media screen and (max-width: 700px) {
+  .quote-table thead {
     display: none;
   }
 
-  .content {
-    max-width: none;
-    padding: 0;
+  .quote-table tr {
+    display: block;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
   }
 
+  .quote-table :is(th, td) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.2rem 0;
+    border: 0;
+  }
+
+  .quote-table td::before {
+    font-weight: 600;
+    content: attr(data-label);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quote-stamp {
+    animation: stamp 0.18s ease-in;
+  }
+
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      transform: rotate(-4deg) scale(1.5);
+    }
+  }
+}
+
+@media print {
   .quote-preview {
     margin: 0;
     padding: 0;
     border: 0;
+    background: none;
   }
 
   .quote-table {
     overflow: visible;
     font-size: 0.8rem;
+  }
+
+  .quote-stamp {
+    animation: none;
   }
 }
