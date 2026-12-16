@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { apiFetch } from '../api/client.js'
 import { ErrorMessage, Loading } from '../components/RequestStates.jsx'
+import { QUESTION_MAX_LENGTH, QUESTION_MIN_LENGTH } from '../utils/question.js'
 import './Chat.css'
-
-// Longueurs acceptées par POST /ask.
-const MIN_LENGTH = 3
-const MAX_LENGTH = 500
 
 const EXAMPLE_QUESTIONS = [
   'Quel fournisseur a un accord actif ?',
@@ -28,7 +26,7 @@ function Answer({ answer }) {
       <p>{answer.reponse}</p>
       {answer.sources.length > 0 ? (
         <>
-          <h2>Sources</h2>
+          <h3>Sources</h3>
           <ul>
             {answer.sources.map((source) => (
               <li key={`${source.code}-${source.reference}`}>
@@ -49,9 +47,13 @@ function Chat() {
   const [question, setQuestion] = useState('')
   const [exchanges, setExchanges] = useState([])
   const bottomRef = useRef(null)
+  const hasAskedInitialQuestion = useRef(false)
+  const location = useLocation()
+  const navigate = useNavigate()
+  const initialQuestion = location.state?.question
 
   const isPending = exchanges.some((exchange) => exchange.status === 'loading')
-  const isValid = question.trim().length >= MIN_LENGTH
+  const isValid = question.trim().length >= QUESTION_MIN_LENGTH
 
   // Garde le dernier échange visible à l'écran.
   useEffect(() => {
@@ -79,6 +81,15 @@ function Chat() {
     fetchAnswer(id, text)
   }
 
+  // Pose la question tapée sur le tableau de bord, puis l'efface de l'historique
+  // pour ne pas la reposer quand la page est rechargée.
+  useEffect(() => {
+    if (!initialQuestion || hasAskedInitialQuestion.current) return
+    hasAskedInitialQuestion.current = true
+    askQuestion(initialQuestion)
+    navigate('/question', { replace: true, state: null })
+  })
+
   // Relance la même question sans créer un nouvel échange.
   function retryExchange({ id, question: text }) {
     updateExchange(id, { status: 'loading' })
@@ -94,50 +105,59 @@ function Chat() {
 
   return (
     <section>
-      <h1>Question au référentiel</h1>
+      <h1>Référentiel</h1>
       <p>TVA, règles RGE, accords fournisseurs : chaque réponse cite sa source.</p>
 
       {exchanges.length === 0 && (
         <div className="examples">
           {EXAMPLE_QUESTIONS.map((example) => (
-            <button key={example} type="button" onClick={() => askQuestion(example)}>
+            <button
+              key={example}
+              type="button"
+              className="button button-secondary"
+              onClick={() => askQuestion(example)}
+            >
               {example}
             </button>
           ))}
         </div>
       )}
 
-      <div aria-live="polite">
-        {exchanges.map((exchange) => (
-          <article key={exchange.id} className="exchange">
-            <p className="question">{exchange.question}</p>
-            {exchange.status === 'loading' && <Loading text="Recherche dans le référentiel…" />}
-            {exchange.status === 'error' && (
-              <ErrorMessage
-                error={exchange.error}
-                onRetry={isPending ? undefined : () => retryExchange(exchange)}
-              />
-            )}
-            {exchange.status === 'success' && <Answer answer={exchange.answer} />}
-          </article>
-        ))}
-      </div>
-
-      <form className="question-form" onSubmit={handleSubmit}>
-        <label htmlFor="question">Votre question</label>
-        <div>
-          <input
-            id="question"
-            value={question}
-            maxLength={MAX_LENGTH}
-            autoComplete="off"
-            onChange={(event) => setQuestion(event.target.value)}
-          />
-          <button type="submit" className="button" disabled={!isValid || isPending}>
-            Envoyer
-          </button>
+      <div className="panel">
+        <h2>Poser une question</h2>
+        <div aria-live="polite">
+          {exchanges.map((exchange) => (
+            <article key={exchange.id} className="exchange">
+              <p className="question">{exchange.question}</p>
+              {exchange.status === 'loading' && <Loading text="Recherche dans le référentiel…" />}
+              {exchange.status === 'error' && (
+                <ErrorMessage
+                  error={exchange.error}
+                  onRetry={isPending ? undefined : () => retryExchange(exchange)}
+                />
+              )}
+              {exchange.status === 'success' && <Answer answer={exchange.answer} />}
+            </article>
+          ))}
         </div>
-      </form>
+
+        <form className="question-form" onSubmit={handleSubmit}>
+          <label htmlFor="question">Votre question</label>
+          <div>
+            <input
+              id="question"
+              className="text-input"
+              value={question}
+              maxLength={QUESTION_MAX_LENGTH}
+              autoComplete="off"
+              onChange={(event) => setQuestion(event.target.value)}
+            />
+            <button type="submit" className="button" disabled={!isValid || isPending}>
+              Envoyer
+            </button>
+          </div>
+        </form>
+      </div>
       <div ref={bottomRef} />
     </section>
   )
