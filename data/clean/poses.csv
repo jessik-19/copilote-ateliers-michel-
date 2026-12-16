@@ -1,0 +1,110 @@
+semaine,jour,equipe,client,adresse,ouvrage,heures_prevues,heures_reelles,note
+S2,mercredi,Kevin + Théo,Mme Pasquier,Beaucouzé,Porte d'entrée alu,8.0,12.0,client absent
+S2,lundi,Bruno,SCI Les Tilleuls,Brissac,Volet roulant électrique,16.0,,
+S2,vendredi,Bruno,Mme Bertrand-Lemoine,Angers,Fenêtre alu 1 vantail,8.0,,manque joint
+S3,lundi,Kevin,Mairie de Saint-Sylvain,Brissac,Fenêtre PVC 2 vantaux,6.0,8.0,
+S3,mardi,Théo,M. Hamon,Montreuil-Juigné,Fenêtre PVC 2 vantaux,6.0,5.0,pluie
+S3,mercredi,Théo,Mme Nguyen,Avrillé,Baie coulissante alu 240,12.0,11.0,manque joint
+S4,lundi,Théo,M. Rouxel,Avrillé,Fenêtre PVC 2 vantaux,8.0,10.0,client absent
+S4,jeudi,intérim,Mme Pasquier,Saint-Barthélemy-d'Anjou,Porte d'entrée alu,16.0,,pluie
+S5,lundi,Bruno,M. Rouxel,Avrillé,Baie coulissante alu 240,8.0,8.0,client absent
+S5,lundi,Bruno,Mme Pasquier,Beaucouzé,Volet roulant électrique,6.0,6.0,RAS
+S5,mercredi,Théo,SCI Les Tilleuls,Trélazé,Volet roulant électrique,16.0,15.0,pluie
+S6,mardi,Kevin,M. Rouxel,Brissac,Fenêtre PVC 2 vantaux,6.0,10.0,RAS
+S7,jeudi,intérim,SCI Les Tilleuls,Avrillé,Fenêtre alu 1 vantail,8.0,12.0,client absent
+S7,vendredi,Bruno,Copro. Résidence du Lac,Avrillé,Baie coulissante alu 240,12.0,16.0,reprise SAV
+S7,jeudi,Bruno,M. Drouet,Beaucouzé,Baie coulissante alu 240,4.0,3.0,reprise SAV
+S8,mardi,Kevin,Copro. Résidence du Lac,Angers,Fenêtre alu 1 vantail,6.0,5.0,pluie
+S8,mardi,Kevin,M. Hamon,Les Ponts-de-Cé,Volet roulant électrique,8.0,7.0,manque joint
+S8,mercredi,Kevin,M. Drouet,Saint-Barthélemy-d'Anjou,Baie coulissante alu 240,4.0,8.0,RAS
+S9,vendredi,Kevin,Mairie de Saint-Sylvain,Trélazé,Baie coulissante alu 240,4.0,3.0,reprise SAV
+S9,mercredi,intérim,M. et Mme Gaudin,Angers,Fenêtre alu 1 vantail,16.0,16.0,reprise SAV
+S9,mercredi,Kevin,Mairie de Saint-Sylvain,Montreuil-Juigné,Fenêtre PVC 2 vantaux,16.0,,reprise SAV
+S10,lundi,Théo,Mme Nguyen,Les Ponts-de-Cé,Volet battant bois,8.0,12.0,client absent
+S10,lundi,Kevin + Théo,SCI Les Tilleuls,Brissac,Volet battant bois,4.0,,client absent
+S10,mercredi,intérim,SCI Les Tilleuls,Beaucouzé,Volet roulant électrique,6.0,10.0,client absent
+S11,vendredi,intérim,Mme Pasquier,Beaucouzé,Porte-fenêtre PVC,8.0,,
+S12,mardi,Kevin,Mme Pasquier,Angers,Porte d'entrée alu,12.0,,RAS
+S12,mardi,Kevin,M. Hamon,Beaucouzé,Porte-fenêtre PVC,12.0,14.0,client absent
+S13,jeudi,Théo,Mme Nguyen,Angers,Fenêtre alu 1 vantail,12.0,,RAS
+S13,mardi,Kevin,Mairie de Saint-Sylvain,Beaucouzé,Fenêtre PVC 2 vantaux,12.0,12.0,manque joint
+S13,vendredi,Bruno,Mme Bertrand-Lemoine,Angers,Fenêtre alu 1 vantail,12.0,,pluie
+S14,mardi,Bruno,M. Hamon,Angers,Volet battant bois,8.0,8.0,RAS
+S14,mardi,Théo,M. Le Goff,Saint-Barthélemy-d'Anjou,Fenêtre alu 1 vantail,16.0,,RAS
+S15,mercredi,intérim,M. Drouet,Avrillé,Baie coulissante alu 240,16.0,16.0,client absent
+S15,mardi,Théo,M. Le Goff,Beaucouzé,Baie coulissante alu 240,8.0,10.0,RAS
+S16,vendredi,Kevin + Théo,M. et Mme Gaudin,Angers,Baie coulissante alu 240,12.0,16.0,client absent
+S16,jeudi,Kevin,Mairie de Saint-Sylvain,Trélazé,Volet roulant électrique,16.0,15.0,manque joint
+S16,jeudi,intérim,Mme Chauvin,Saint-Barthélemy-d'Anjou,Volet roulant électrique,6.0,5.0,RAS
+S17,lundi,intérim,Mme Bertrand-Lemoine,Brissac,Fenêtre PVC 2 vantaux,12.0,16.0,manque joint
+S17,jeudi,intérim,Mme Bertrand-Lemoine,Angers,Fenêtre bois 2 vantaux,4.0,8.0,reprise SAV
+S17,vendredi,Kevin,Mme Chauvin,Angers,Fenêtre bois 2 vantaux,16.0,18.0,RAS
+S18,mardi,Bruno,SCI Les Tilleuls,Les Ponts-de-Cé,Fenêtre PVC 2 vantaux,16.0,15.0,reprise SAV
+S18,mardi,Kevin + Théo,Mme Nguyen,Beaucouzé,Volet battant bois,4.0,6.0,client absent
+S18,jeudi,intérim,Mairie de Saint-Sylvain,Brissac,Fenêtre PVC 2 vantaux,6.0,8.0,RAS
+S19,mercredi,Bruno,M. Le Goff,Montreuil-Juigné,Volet roulant électrique,16.0,18.0,client absent
+S20,vendredi,Théo,M. Drouet,Saint-Barthélemy-d'Anjou,Fenêtre bois 2 vantaux,8.0,10.0,pluie
+S20,vendredi,Théo,M. Rouxel,Saint-Barthélemy-d'Anjou,Porte d'entrée alu,8.0,10.0,reprise SAV
+S20,mercredi,Bruno,M. Hamon,Saint-Barthélemy-d'Anjou,Porte d'entrée alu,12.0,12.0,RAS
+S21,jeudi,Bruno,M. Hamon,Trélazé,Porte d'entrée alu,16.0,16.0,manque joint
+S21,mercredi,Bruno,M. Drouet,Saint-Barthélemy-d'Anjou,Fenêtre bois 2 vantaux,4.0,6.0,pluie
+S21,mercredi,intérim,Mme Chauvin,Saint-Barthélemy-d'Anjou,Baie coulissante alu 240,16.0,16.0,RAS
+S22,mardi,Kevin,M. et Mme Gaudin,Les Ponts-de-Cé,Porte-fenêtre PVC,16.0,16.0,
+S22,mercredi,Bruno,Mme Pasquier,Trélazé,Fenêtre PVC 2 vantaux,12.0,11.0,pluie
+S22,lundi,Bruno,Mme Nguyen,Les Ponts-de-Cé,Porte d'entrée alu,12.0,16.0,manque joint
+S23,mardi,Kevin + Théo,M. Drouet,Les Ponts-de-Cé,Fenêtre PVC 2 vantaux,4.0,6.0,client absent
+S23,lundi,Bruno,Mme Nguyen,Trélazé,Porte d'entrée alu,6.0,6.0,
+S23,vendredi,intérim,Mme Pasquier,Beaucouzé,Porte d'entrée alu,8.0,,reprise SAV
+S24,jeudi,Kevin,M. Le Goff,Brissac,Porte d'entrée alu,16.0,18.0,
+S24,mardi,Bruno,M. Drouet,Saint-Barthélemy-d'Anjou,Baie coulissante alu 240,8.0,8.0,reprise SAV
+S24,mardi,Théo,Mairie de Saint-Sylvain,Les Ponts-de-Cé,Baie coulissante alu 240,8.0,7.0,reprise SAV
+S25,vendredi,Théo,Mme Pasquier,Montreuil-Juigné,Fenêtre alu 1 vantail,12.0,14.0,pluie
+S25,mercredi,Kevin,M. et Mme Gaudin,Saint-Barthélemy-d'Anjou,Volet battant bois,12.0,14.0,client absent
+S26,mercredi,intérim,Mme Chauvin,Angers,Porte d'entrée alu,8.0,12.0,reprise SAV
+S26,lundi,Kevin + Théo,Mme Nguyen,Saint-Barthélemy-d'Anjou,Baie coulissante alu 240,6.0,,reprise SAV
+S27,lundi,Kevin + Théo,M. Drouet,Saint-Barthélemy-d'Anjou,Volet roulant électrique,8.0,7.0,pluie
+S27,mardi,Bruno,SCI Les Tilleuls,Brissac,Volet roulant électrique,6.0,,reprise SAV
+S27,jeudi,intérim,M. Drouet,Les Ponts-de-Cé,Porte-fenêtre PVC,16.0,15.0,
+S28,vendredi,Théo,Mme Pasquier,Avrillé,Fenêtre PVC 2 vantaux,12.0,11.0,RAS
+S28,vendredi,intérim,SCI Les Tilleuls,Trélazé,Volet roulant électrique,6.0,5.0,client absent
+S28,lundi,Kevin,Mme Chauvin,Brissac,Fenêtre alu 1 vantail,4.0,3.0,client absent
+S29,mardi,intérim,Copro. Résidence du Lac,Brissac,Fenêtre PVC 2 vantaux,12.0,11.0,client absent
+S30,lundi,Kevin + Théo,Copro. Résidence du Lac,Saint-Barthélemy-d'Anjou,Fenêtre PVC 2 vantaux,8.0,10.0,RAS
+S30,lundi,Bruno,M. Hamon,Avrillé,Fenêtre PVC 2 vantaux,4.0,4.0,client absent
+S30,mercredi,Bruno,SCI Les Tilleuls,Trélazé,Volet battant bois,4.0,8.0,client absent
+S31,jeudi,Kevin + Théo,M. Drouet,Trélazé,Volet roulant électrique,12.0,12.0,pluie
+S31,jeudi,intérim,SCI Les Tilleuls,Les Ponts-de-Cé,Fenêtre PVC 2 vantaux,16.0,16.0,manque joint
+S32,jeudi,intérim,Copro. Résidence du Lac,Les Ponts-de-Cé,Porte-fenêtre PVC,16.0,,manque joint
+S32,mercredi,Kevin,Mme Chauvin,Avrillé,Fenêtre PVC 2 vantaux,6.0,,RAS
+S33,mardi,Kevin + Théo,Mme Pasquier,Angers,Fenêtre bois 2 vantaux,6.0,5.0,reprise SAV
+S34,mardi,Kevin + Théo,Copro. Résidence du Lac,Brissac,Porte-fenêtre PVC,4.0,3.0,pluie
+S34,mardi,intérim,Mme Bertrand-Lemoine,Les Ponts-de-Cé,Volet roulant électrique,4.0,3.0,RAS
+S34,mardi,Théo,SCI Les Tilleuls,Les Ponts-de-Cé,Volet battant bois,8.0,12.0,manque joint
+S35,vendredi,Kevin,M. Drouet,Montreuil-Juigné,Fenêtre bois 2 vantaux,16.0,16.0,manque joint
+S36,mardi,intérim,M. Hamon,Montreuil-Juigné,Volet battant bois,12.0,14.0,manque joint
+S36,mardi,intérim,Mme Nguyen,Les Ponts-de-Cé,Porte-fenêtre PVC,12.0,16.0,reprise SAV
+S36,mardi,Bruno,M. et Mme Gaudin,Montreuil-Juigné,Volet battant bois,6.0,5.0,RAS
+S37,mardi,Théo,M. Rouxel,Beaucouzé,Fenêtre alu 1 vantail,12.0,,manque joint
+S38,lundi,Kevin,M. et Mme Gaudin,Saint-Barthélemy-d'Anjou,Volet battant bois,16.0,15.0,RAS
+S39,mardi,intérim,Mme Chauvin,Les Ponts-de-Cé,Fenêtre bois 2 vantaux,4.0,6.0,manque joint
+S40,mardi,Kevin,Mme Chauvin,Avrillé,Fenêtre bois 2 vantaux,4.0,6.0,reprise SAV
+S40,lundi,Kevin,Copro. Résidence du Lac,Les Ponts-de-Cé,Volet roulant électrique,16.0,20.0,client absent
+S41,lundi,Théo,Mme Bertrand-Lemoine,Saint-Barthélemy-d'Anjou,Volet roulant électrique,16.0,15.0,client absent
+S41,lundi,Bruno,M. Hamon,Les Ponts-de-Cé,Volet roulant électrique,12.0,16.0,client absent
+S42,mardi,Kevin,Mme Chauvin,Trélazé,Fenêtre PVC 2 vantaux,16.0,20.0,RAS
+S43,lundi,Bruno,Mme Bertrand-Lemoine,Trélazé,Porte-fenêtre PVC,16.0,20.0,pluie
+S43,vendredi,Kevin,Mme Nguyen,Beaucouzé,Porte d'entrée alu,12.0,,reprise SAV
+S43,jeudi,Kevin,Mme Chauvin,Beaucouzé,Baie coulissante alu 240,12.0,14.0,reprise SAV
+S44,mardi,intérim,M. Drouet,Angers,Fenêtre PVC 2 vantaux,12.0,12.0,reprise SAV
+S44,mardi,Kevin + Théo,Copro. Résidence du Lac,Trélazé,Porte-fenêtre PVC,4.0,4.0,reprise SAV
+S44,lundi,Kevin,M. Le Goff,Brissac,Volet roulant électrique,6.0,6.0,RAS
+S45,jeudi,Bruno,M. et Mme Gaudin,Angers,Volet battant bois,16.0,16.0,
+S45,lundi,Théo,M. Le Goff,Saint-Barthélemy-d'Anjou,Fenêtre PVC 2 vantaux,16.0,15.0,reprise SAV
+S45,mardi,Kevin,Mme Pasquier,Avrillé,Baie coulissante alu 240,12.0,14.0,pluie
+S46,mercredi,Théo,Mme Bertrand-Lemoine,Montreuil-Juigné,Fenêtre alu 1 vantail,16.0,20.0,client absent
+S46,vendredi,Kevin,Mme Chauvin,Les Ponts-de-Cé,Porte d'entrée alu,12.0,12.0,reprise SAV
+S46,lundi,Bruno,Copro. Résidence du Lac,Montreuil-Juigné,Fenêtre bois 2 vantaux,4.0,4.0,reprise SAV
+S47,lundi,Bruno,Copro. Résidence du Lac,Beaucouzé,Fenêtre alu 1 vantail,6.0,5.0,
+S48,mardi,intérim,Mme Nguyen,Saint-Barthélemy-d'Anjou,Fenêtre PVC 2 vantaux,6.0,6.0,reprise SAV
+S49,vendredi,Kevin + Théo,SCI Les Tilleuls,Beaucouzé,Fenêtre PVC 2 vantaux,16.0,18.0,RAS
+S49,mardi,Bruno,Mme Pasquier,Saint-Barthélemy-d'Anjou,Baie coulissante alu 240,6.0,5.0,pluie

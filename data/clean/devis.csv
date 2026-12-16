@@ -1,0 +1,96 @@
+numero,client,ville,date_devis,montant_ht,taux_tva,statut,nb_relances,remarque
+D2026-001,Mme Pasquier,Angers,2026-11-28,7920.0,5.5,signé,0,
+D2026-002,Copro. Résidence du Lac,Les Ponts-de-Cé,2026-10-11,2910.0,20.0,en attente,1,3e étage sans asc.
+D2026-003,Mme Bertrand-Lemoine,Angers,2026-11-10,8330.0,10.0,signé,0,client veut remise
+D2026-004,Mme Bertrand-Lemoine,Brissac,2026-07-18,16845.0,10.0,inconnu,2,voir avec fournisseur
+D2026-005,M. Rouxel,Beaucouzé,2026-10-17,890.0,20.0,signé,2,attente aides MaPrimeRénov
+D2026-006,Mme Nguyen,Trélazé,2026-11-30,16980.0,5.5,inconnu,1,3e étage sans asc.
+D2026-007,Mme Pasquier,Trélazé,2026-01-29,11915.0,,inconnu,0,a rappelé
+D2026-008,Mme Bertrand-Lemoine,Beaucouzé,2026-10-06,8600.0,5.5,perdu,2,a rappelé
+D2026-009,SCI Les Tilleuls,Beaucouzé,2026-04-16,3060.0,5.5,signé,1,dalle à vérifier
+D2026-010,Mme Chauvin,Brissac,2026-02-17,4760.0,20.0,inconnu,1,client veut remise
+D2026-011,Mme Nguyen,Brissac,2026-07-15,1780.0,5.5,inconnu,0,attente aides MaPrimeRénov
+D2026-012,M. et Mme Gaudin,Beaucouzé,2026-02-08,2670.0,10.0,inconnu,1,client veut remise
+D2026-013,M. Hamon,Montreuil-Juigné,2026-08-13,5060.0,5.5,en attente,1,client veut remise
+D2026-014,M. Rouxel,Avrillé,2026-08-29,6300.0,10.0,en attente,1,doublon ?
+D2026-015,Copro. Résidence du Lac,Saint-Barthélemy-d'Anjou,2026-01-06,18240.0,10.0,en attente,0,client veut remise
+D2026-016,Mme Nguyen,Trélazé,2026-10-31,1080.0,10.0,à refaire,0,attente aides MaPrimeRénov
+D2026-017,Mairie de Saint-Sylvain,Beaucouzé,2026-10-30,6825.0,5.5,en attente,0,doublon ?
+D2026-018,Mme Pasquier,Avrillé,2026-10-20,10610.0,20.0,en attente,0,a rappelé
+D2026-019,SCI Les Tilleuls,Saint-Barthélemy-d'Anjou,2026-02-27,3240.0,20.0,perdu,2,3e étage sans asc.
+D2026-020,Mme Pasquier,Montreuil-Juigné,2026-01-31,3396.0,,inconnu,0,a rappelé
+D2026-021,M. Le Goff,Angers,2026-03-22,5650.0,5.5,en attente,2,client veut remise
+D2026-022,Mairie de Saint-Sylvain,Trélazé,2026-08-01,4760.0,10.0,en attente,0,client veut remise
+D2026-023,M. Rouxel,Les Ponts-de-Cé,2026-09-02,5750.0,5.5,en attente,2,
+D2026-024,M. Hamon,Angers,2026-10-06,4300.0,5.5,signé,2,3e étage sans asc.
+D2026-025,Copro. Résidence du Lac,Les Ponts-de-Cé,2026-03-05,2943.0,,à refaire,0,3e étage sans asc.
+D2026-026,M. Drouet,Montreuil-Juigné,2026-06-12,3615.0,5.5,à refaire,1,attente aides MaPrimeRénov
+D2026-027,M. Rouxel,Montreuil-Juigné,2026-05-31,8080.0,10.0,signé,2,a rappelé
+D2026-028,M. Drouet,Saint-Barthélemy-d'Anjou,2026-05-05,1780.0,10.0,signé,1,doublon ?
+D2026-029,M. Rouxel,Trélazé,2026-07-28,4768.0,5.5,inconnu,1,
+D2026-030,M. Hamon,Brissac,2026-11-05,15980.0,20.0,en attente,1,a rappelé
+D2026-031,M. Rouxel,Saint-Barthélemy-d'Anjou,2026-05-31,4795.0,5.5,en attente,2,
+D2026-032,Copro. Résidence du Lac,Montreuil-Juigné,2026-04-20,6118.0,5.5,à refaire,1,doublon ?
+D2026-033,Mme Chauvin,Trélazé,2026-07-31,14050.0,5.5,à refaire,2,doublon ?
+D2026-034,M. Hamon,Montreuil-Juigné,2026-06-21,9900.0,,en attente,1,
+D2026-035,M. Rouxel,Trélazé,2026-03-24,9680.0,10.0,inconnu,0,voir avec fournisseur
+D2026-036,M. Drouet,Montreuil-Juigné,2026-10-26,8122.0,20.0,inconnu,2,attente aides MaPrimeRénov
+D2026-037,M. Le Goff,Beaucouzé,2026-02-09,1520.0,,signé,2,accord Kpro ?
+D2026-038,Mme Nguyen,Montreuil-Juigné,2026-09-09,11450.0,5.5,en attente,1,doublon ?
+D2026-039,M. Hamon,Saint-Barthélemy-d'Anjou,2026-05-17,12922.0,,inconnu,1,doublon ?
+D2026-040,M. Rouxel,Montreuil-Juigné,2026-06-04,13570.0,5.5,inconnu,2,3e étage sans asc.
+D2026-041,M. Hamon,Avrillé,2026-04-13,17580.0,5.5,en attente,2,client veut remise
+D2026-042,M. et Mme Gaudin,Angers,2026-05-25,15420.0,,signé,0,3e étage sans asc.
+D2026-043,Mme Pasquier,Montreuil-Juigné,2026-03-04,16140.0,10.0,inconnu,0,
+D2026-044,Mairie de Saint-Sylvain,Les Ponts-de-Cé,2026-11-06,8710.0,5.5,en attente,1,dalle à vérifier
+D2026-045,M. et Mme Gaudin,Montreuil-Juigné,2026-03-26,5540.0,,signé,1,dalle à vérifier
+D2026-046,Mme Bertrand-Lemoine,Trélazé,2026-03-22,1224.0,,signé,2,dalle à vérifier
+D2026-047,Mairie de Saint-Sylvain,Angers,2026-02-15,3635.0,5.5,perdu,1,voir avec fournisseur
+D2026-048,Copro. Résidence du Lac,Brissac,2026-10-31,2340.0,,signé,1,3e étage sans asc.
+D2026-049,M. et Mme Gaudin,Brissac,2026-10-13,1485.0,5.5,inconnu,0,a rappelé
+D2026-050,M. Drouet,Brissac,2026-09-17,2670.0,20.0,signé,1,
+D2026-051,M. Le Goff,Montreuil-Juigné,2026-01-12,890.0,10.0,signé,1,a rappelé
+D2026-052,Mme Nguyen,Trélazé,2026-05-09,17350.0,20.0,à refaire,0,a rappelé
+D2026-053,Mairie de Saint-Sylvain,Brissac,2026-11-01,3900.0,,inconnu,1,doublon ?
+D2026-054,M. Rouxel,Montreuil-Juigné,2026-07-20,2970.0,5.5,en attente,2,
+D2026-055,Mme Pasquier,Brissac,2026-08-18,9520.0,,perdu,0,attente aides MaPrimeRénov
+D2026-056,Copro. Résidence du Lac,Beaucouzé,2026-10-05,4830.0,10.0,signé,0,
+D2026-057,M. et Mme Gaudin,Beaucouzé,2026-01-19,6450.0,10.0,en attente,1,attente aides MaPrimeRénov
+D2026-058,Mairie de Saint-Sylvain,Les Ponts-de-Cé,2026-07-19,12760.0,20.0,signé,1,dalle à vérifier
+D2026-059,Mme Bertrand-Lemoine,Montreuil-Juigné,2026-11-01,17380.0,5.5,inconnu,2,attente aides MaPrimeRénov
+D2026-060,Mme Bertrand-Lemoine,Angers,2026-07-26,9888.0,10.0,en attente,0,voir avec fournisseur
+D2026-061,M. Hamon,Trélazé,2026-10-28,6450.0,10.0,en attente,2,a rappelé
+D2026-062,Mme Bertrand-Lemoine,Beaucouzé,2026-09-08,780.0,5.5,inconnu,0,
+D2026-063,M. Drouet,Saint-Barthélemy-d'Anjou,2026-07-12,4890.0,5.5,inconnu,0,attente aides MaPrimeRénov
+D2026-064,M. Drouet,Montreuil-Juigné,2026-06-08,2380.0,,signé,1,client veut remise
+D2026-065,Copro. Résidence du Lac,Trélazé,2026-10-08,4060.0,5.5,en attente,1,doublon ?
+D2026-066,M. Le Goff,Beaucouzé,2026-07-12,1140.0,,signé,0,attente aides MaPrimeRénov
+D2026-067,Mairie de Saint-Sylvain,Les Ponts-de-Cé,2026-03-10,4450.0,,en attente,1,dalle à vérifier
+D2026-068,Mme Pasquier,Angers,2026-04-04,1836.0,5.5,en attente,1,
+D2026-069,Mme Nguyen,Beaucouzé,2026-09-05,7680.0,,signé,1,doublon ?
+D2026-070,Mme Pasquier,Avrillé,2026-08-20,6596.0,5.5,inconnu,1,doublon ?
+D2026-071,Mme Chauvin,Les Ponts-de-Cé,2026-10-14,4740.0,5.5,signé,2,accord Kpro ?
+D2026-072,Mme Pasquier,Avrillé,2026-09-04,2160.0,10.0,inconnu,2,attente aides MaPrimeRénov
+D2026-073,Mme Chauvin,Angers,2026-08-09,14050.0,10.0,signé,2,
+D2026-074,Copro. Résidence du Lac,Angers,2026-04-30,11742.0,5.5,en attente,0,attente aides MaPrimeRénov
+D2026-075,Mme Pasquier,Les Ponts-de-Cé,2026-01-20,2920.0,,inconnu,0,
+D2026-076,Mme Nguyen,Brissac,2026-08-10,11290.0,5.5,perdu,0,a rappelé
+D2026-077,M. et Mme Gaudin,Les Ponts-de-Cé,2026-02-02,2920.0,5.5,signé,1,accord Kpro ?
+D2026-078,M. Drouet,Beaucouzé,2026-10-18,2280.0,5.5,signé,1,3e étage sans asc.
+D2026-079,Copro. Résidence du Lac,Angers,2026-03-04,13420.0,5.5,signé,0,accord Kpro ?
+D2026-080,M. Rouxel,Beaucouzé,2026-06-27,2700.0,,en attente,2,client veut remise
+D2026-081,SCI Les Tilleuls,Brissac,2026-02-12,6870.0,,en attente,2,
+D2026-082,M. Le Goff,Avrillé,2026-07-04,1670.0,5.5,signé,0,doublon ?
+D2026-083,M. Hamon,Brissac,2026-04-11,9556.0,5.5,en attente,1,doublon ?
+D2026-084,Copro. Résidence du Lac,Beaucouzé,2026-07-22,5307.0,5.5,perdu,2,attente aides MaPrimeRénov
+D2026-085,Mme Bertrand-Lemoine,Montreuil-Juigné,2026-07-03,1620.0,,en attente,0,accord Kpro ?
+D2026-086,M. Hamon,Brissac,2026-04-24,1780.0,20.0,signé,1,3e étage sans asc.
+D2026-087,Mme Chauvin,Trélazé,2026-04-07,11352.0,20.0,signé,1,a rappelé
+D2026-088,Mme Nguyen,Brissac,2026-10-24,10500.0,10.0,perdu,0,doublon ?
+D2026-089,Mme Bertrand-Lemoine,Avrillé,2026-03-09,8600.0,5.5,signé,0,doublon ?
+D2026-090,M. Rouxel,Montreuil-Juigné,2026-07-15,990.0,5.5,en attente,1,voir avec fournisseur
+D2026-091,Mme Nguyen,Angers,2026-09-02,1836.0,5.5,signé,0,client veut remise
+D2026-092,Mme Nguyen,Avrillé,2026-11-19,3900.0,10.0,en attente,2,accord Kpro ?
+D2026-093,M. Le Goff,Beaucouzé,2026-02-17,2448.0,5.5,en attente,0,
+D2026-094,Mme Pasquier,Beaucouzé,2026-11-22,1836.0,10.0,signé,0,voir avec fournisseur
+D2026-095,Mme Bertrand-Lemoine,Les Ponts-de-Cé,2026-01-23,890.0,5.5,inconnu,1,dalle à vérifier
