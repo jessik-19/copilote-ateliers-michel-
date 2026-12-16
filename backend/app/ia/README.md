@@ -1,6 +1,6 @@
 # IA du copilote (P3) : GraphRAG
 
-Module qui répond aux questions de Bruno à partir du graphe Neo4j de P2, avec la source de chaque information.
+Module qui répond aux questions de Bruno à partir du graphe Neo4j de P2, avec la source de chaque information. Il est appelé par l'API de P4 (`POST /ask`) ; il ne modifie aucun fichier de P2 ni de P4.
 
 - **Responsable** : Fride Audrey Mobou (P3 IA)
 - **Dépend de** : le graphe Neo4j chargé par P2 (`graph/load_graph.py`), le contrat `AskResponse` de P4 (`app/schemas.py`)
@@ -28,12 +28,31 @@ Règles qui ne bougent pas :
 | Fichier | Rôle |
 | --- | --- |
 | `neo4j_https.py` | Client Neo4j via la Query API HTTPS (port 443), sans Bolt ni paquet `neo4j` |
-| `llm.py` | Client Groq (API compatible OpenAI), modèle et URL configurables |
+| `agent.py` | Classe mère `Agent` : configuration par env, chargement du prompt, appel chat/completions, erreurs lisibles, `temperature=0` |
+| `llm.py` | `GroqLLM(Agent)` : agent GraphRAG, ne contient que sa méthode `answer` |
+| `extraction.py` | P3-02 : `extract_chantier_note(note)` (note libre -> fiche structurée), validation par le code, `to_quote_request(fiche)` vers le contrat `/quotes/preview` |
+| `prompts/` | Prompts des agents en fichiers `.txt` (`graphrag.txt`, `extraction_notes.txt`), chargés par `load_prompt(nom)` |
 | `graphrag.py` | Requête Cypher fixe, recherche lexicale pondérée, appel du LLM, construction de `AskResponse` ; point d'entrée `get_engine().repondre(question)` |
 | `../../scripts/check_graphrag_live.py` | Vérification manuelle sur la vraie base |
 | `../../tests/test_p3_graphrag.py` | Tests hors ligne et tests live |
 
 Schéma du graphe utilisé (défini par P2) : `RegleRGE_TVA`, `ProduitCatalogue`, `Fournisseur`, `AccordCadre`, relations `A_NEGOCIE` et `FOURNI_PAR`, propriétés de provenance `source_fichier`, `source_onglet`, `source_ligne`.
+
+## Ajouter un agent
+
+Créer `prompts/<nom>.txt` (prompt procédural, en étapes numérotées), puis :
+
+```python
+from .agent import Agent
+
+class ExtractionAgent(Agent):
+    prompt_name = "<nom>"
+
+    def extract(self, note: str) -> str:
+        return self.chat(f"Note : {note}")
+```
+
+La configuration, l'appel HTTP, la gestion d'erreurs et `temperature=0` viennent de la classe mère.
 
 ## Configuration
 
@@ -53,16 +72,11 @@ Les variables `GROQ_*` sont prioritaires sur `LLM_*`. Si un modèle est refusé 
 
 ## Brancher sur /ask
 
-Après relecture de P4 (Sandrine), remplacer uniquement le corps de `repondre` dans `app/services/assistant.py` :
+`app/services/assistant.py` (fichier de P4, à relire par Sandrine) :
+- `repondre(question)` appelle le GraphRAG quand `GRAPHRAG_ACTIF=1`, sinon garde le comportement provisoire de P4 (les tests de P4 restent verts sans clé).
+- `extraire_note(note)` renvoie `{"fiche": ..., "preview": ...}` (P3-02). Pas encore de route : à brancher par P4.
 
-```python
-from app import schemas
-from app.ia.graphrag import get_engine
-
-
-def repondre(question: str) -> schemas.AskResponse:
-    return get_engine().repondre(question)
-```
+`GRAPHRAG_ACTIF=1` se met dans Render, pas dans le `.env` local utilisé par `pytest` (sinon les tests de P4 appelleraient le graphe et le LLM).
 
 ## Tester
 
@@ -73,6 +87,11 @@ python -m pytest -q                                   # tests P4 + tests P3 hors
 python scripts/check_graphrag_live.py --no-llm        # Neo4j seul
 python scripts/check_graphrag_live.py                 # Neo4j + LLM
 python scripts/check_graphrag_live.py -q "Votre question ?"
+python scripts/run_p3.py questions --fichier questions.txt --out ../docs/questions-test.md   # les 10 questions
+python scripts/run_p3.py notes                         # alias de check_extraction_live.py
+python scripts/check_extraction_live.py               # P3-02 : les 4 notes vs vérité de terrain
+python scripts/check_extraction_live.py --fichier "C:\chemin\memo.txt"   # un mémo, n'importe où
+python scripts/check_extraction_live.py --interactif  # mémos saisis un par un
 ```
 
 - Les tests hors ligne utilisent un faux Neo4j et un faux LLM.
@@ -90,7 +109,7 @@ Questions de contrôle :
 | --- | --- |
 | P3-01 GraphRAG : questions au référentiel | Fonctionne sur la base P2 réelle (42 fiches citables, 0 sans provenance) ; à brancher dans `assistant.py` après revue |
 | Passage des 10 questions de Bruno (avec P2) | À faire |
-| P3-02 Extraction des notes de chantier | À faire |
+| P3-02 Extraction des notes de chantier | Code et tests hors ligne écrits ; à vérifier en live sur les 4 notes (`scripts/check_extraction_live.py`) et à valider par Ange Muriel |
 | P3-03 Agent : appels d'outils | À faire |
 | P3-04 Brief du matin reformulé par LLM | À faire |
 
