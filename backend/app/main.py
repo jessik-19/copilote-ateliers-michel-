@@ -14,7 +14,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app import schemas
 from app.routers import devis, pilotage, referentiel as referentiel_router
-from app.services import referentiel
+from app.services import activite, referentiel
 from app.services.pricing import ProduitInconnu
 
 VERSION = "0.2.0"
@@ -60,6 +60,12 @@ async def produit_inconnu(_: Request, exc: ProduitInconnu) -> JSONResponse:
 async def referentiel_indisponible(_: Request, exc: referentiel.ReferentielError) -> JSONResponse:
     logger.error("Référentiel indisponible : %s", exc)
     return erreur(503, "REFERENTIEL_UNAVAILABLE", "Le référentiel est momentanément indisponible.")
+
+
+@app.exception_handler(activite.DonneesIndisponibles)
+async def donnees_indisponibles(_: Request, exc: Exception) -> JSONResponse:
+    logger.error("Données d'activité indisponibles : %s", exc)
+    return erreur(503, "DATA_UNAVAILABLE", "Les données des devis sont momentanément indisponibles.")
 
 
 @app.exception_handler(StarletteHTTPException)

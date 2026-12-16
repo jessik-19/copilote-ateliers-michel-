@@ -18,7 +18,13 @@ def generer(aujourd_hui: date) -> schemas.MorningBriefResponse:
         f"{kpis.devis_en_cours} devis en attente de réponse, pour {kpis.montant_en_cours_ht} € HT.",
         f"Taux de transformation : {kpis.taux_transformation_pct} %.",
     ]
-    points += [a.message for a in liste]
+    accords = [a for a in liste if a.type != "devis_sans_reponse"]
+    relances = [a for a in liste if a.type == "devis_sans_reponse"]
+    points += [a.message for a in accords]
+    if relances:
+        plus_anciens = ", ".join(f"{a.objet} ({a.echeance:%d/%m})" for a in relances[:3])
+        points.append(f"{len(relances)} devis sans réponse depuis plus de 10 jours, "
+                      f"à relancer en priorité : {plus_anciens}.")
 
     resume = (f"{len(liste)} alerte(s) dont {len(critiques)} critique(s), "
               f"{kpis.devis_en_cours} devis en attente.")
