@@ -1,0 +1,90 @@
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.examples button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #9fb3c8;
+  border-radius: 999px;
+  background: #fff;
+  color: #1b3a57;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.examples button:hover {
+  background: #e6edf4;
+}
+
+.exchange {
+  margin: 1.5rem 0;
+}
+
+.question {
+  width: fit-content;
+  max-width: 85%;
+  margin: 0 0 0.75rem auto;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: #1b3a57;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.answer {
+  padding: 1rem;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.answer p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.answer h2 {
+  margin: 1rem 0 0.25rem;
+  font-size: 0.9rem;
+  color: #52606d;
+}
+
+.answer ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.answer .no-source {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+.answer-missing {
+  border-left: 4px solid #cb6e17;
+}
+
+.question-form label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.question-form div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.question-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #9fb3c8;
+  border-radius: 6px;
+  font: inherit;
+}
