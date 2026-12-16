@@ -1,0 +1,71 @@
+.alert-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alert-list + .button {
+  margin-top: 0.8rem;
+}
+
+.alert-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.alert-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.alert-item > div {
+  flex: 1 1 210px;
+  min-width: 0;
+}
+
+.alert-message {
+  margin: 0;
+  font-weight: 600;
+}
+
+.alert-detail {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Étiquette d'atelier percée d'un trou. */
+.alert-tag {
+  position: relative;
+  padding: 0.15rem 0.8rem 0.15rem 1.6rem;
+  background: #e1e5e7;
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+}
+
+.alert-tag::before {
+  position: absolute;
+  top: calc(50% - 3.5px);
+  left: 11px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  content: '';
+}
+
+.alert-tag-attention {
+  background: #fbe7a6;
+  color: #4d3900;
+}
+
+.alert-tag-critique {
+  background: var(--danger);
+  color: #fff;
+}

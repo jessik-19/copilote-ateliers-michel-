@@ -1,52 +1,27 @@
-.alert-date {
-  color: #52606d;
+.alert-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
 }
 
-.alert-list {
-  display: grid;
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.alert-item {
-  padding: 1rem;
-  border: 1px solid #d9e2ec;
-  border-left: 4px solid #52606d;
-  border-radius: 8px;
+.alert-filters button {
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
   background: #fff;
-}
-
-.alert-critique {
-  border-left-color: #ba2525;
-}
-
-.alert-attention {
-  border-left-color: #cb6e17;
-}
-
-.alert-level {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #52606d;
-}
-
-.alert-critique .alert-level {
-  color: #ba2525;
-}
-
-.alert-attention .alert-level {
-  color: #94500c;
-}
-
-.alert-message {
-  margin: 0.25rem 0;
+  color: var(--ink);
+  font: inherit;
   font-weight: 600;
+  cursor: pointer;
 }
 
-.alert-detail {
+.alert-filters button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.alert-empty {
   margin: 0;
-  font-size: 0.9rem;
-  color: #616e7c;
 }

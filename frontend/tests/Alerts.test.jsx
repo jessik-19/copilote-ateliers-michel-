@@ -27,14 +27,14 @@ const ALERTS = {
 }
 
 describe('page Alertes', () => {
-  it("affiche les alertes dans l'ordre de l'API, avec le niveau, la date et la source", async () => {
+  it("affiche le niveau, la date et la source de chaque alerte", async () => {
     mockApi({ '/alerts': { body: ALERTS } })
     render(<Alerts />)
     const items = await screen.findAllByRole('listitem')
     expect(items).toHaveLength(2)
     expect(items[0]).toHaveTextContent('Critique')
     expect(items[0]).toHaveTextContent('Fin de l’accord : 30 juin 2026 · Source : Accords fournisseurs')
-    expect(items[1]).toHaveTextContent('À surveiller')
+    expect(items[1]).toHaveTextContent('À relancer')
     expect(items[1]).toHaveTextContent('Devis envoyé le : 6 janvier 2026')
   })
 
@@ -50,6 +50,42 @@ describe('page Alertes', () => {
     mockApi({ '/alerts': { body: { ...ALERTS, alertes: [] } } })
     render(<Alerts />)
     expect(await screen.findByText('Aucune alerte aujourd’hui.')).toBeInTheDocument()
+  })
+
+  it('place les accords avant les devis et filtre par type', async () => {
+    const [agreement, quote] = ALERTS.alertes
+    const endingSoon = {
+      ...agreement,
+      type: 'accord_expire_bientot',
+      niveau: 'attention',
+      message: 'Accord K-Line : fin dans 15 jours.',
+      objet: 'K-Line',
+    }
+    mockApi({ '/alerts': { body: { ...ALERTS, alertes: [agreement, quote, endingSoon] } } })
+    render(<Alerts />)
+    const items = await screen.findAllByRole('listitem')
+    expect(items[0]).toHaveTextContent('Accord Millet')
+    expect(items[1]).toHaveTextContent('Accord K-Line')
+    expect(items[2]).toHaveTextContent('D2026-015')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Devis sans réponse (1)' }))
+    expect(screen.getAllByRole('listitem')).toHaveLength(1)
+    await userEvent.click(screen.getByRole('button', { name: 'Accords fournisseurs (2)' }))
+    expect(screen.getAllByRole('listitem')).toHaveLength(2)
+  })
+
+  it('affiche 10 alertes, puis toutes à la demande', async () => {
+    const quotes = Array.from({ length: 12 }, (_, index) => ({
+      ...ALERTS.alertes[1],
+      objet: `D${index}`,
+    }))
+    mockApi({ '/alerts': { body: { ...ALERTS, alertes: quotes } } })
+    render(<Alerts />)
+    expect(await screen.findAllByRole('listitem')).toHaveLength(10)
+    await userEvent.click(screen.getByRole('button', { name: 'Afficher les 12 alertes' }))
+    expect(screen.getAllByRole('listitem')).toHaveLength(12)
+    await userEvent.click(screen.getByRole('button', { name: 'Réduire la liste' }))
+    expect(screen.getAllByRole('listitem')).toHaveLength(10)
   })
 
   it("affiche le message d'erreur de l'API, puis les alertes après « Réessayer »", async () => {
