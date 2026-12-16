@@ -75,9 +75,10 @@ uvicorn app.main:app --reload     # http://localhost:8000/docs
 ## Déploiement
 
 - Hébergé sur **Render** (offre gratuite, région Frankfurt), service `copilote-michel-api`.
-- Tant que Render n'est pas autorisé sur le dépôt GitHub, faire **Manual Deploy → Deploy latest commit** après chaque fusion dans `main`.
+- **Chaque fusion dans `main` est redéployée automatiquement** (Auto-Deploy), en 1 à 2 minutes.
+  Vérifier ensuite la version affichée par `/health`.
 - Réglages : Root Directory `backend`, Build `pip install -r requirements.txt`,
-  Start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
+  Start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, Health Check Path `/health`.
 - Variables à saisir dans Render (jamais dans Git) : `ALLOWED_ORIGINS`, `DATABASE_URL`,
   `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD`, `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`.
 
@@ -103,6 +104,8 @@ uvicorn app.main:app --reload     # http://localhost:8000/docs
 
 Une ligne par requête dans les logs Render : méthode, chemin, statut et durée, par exemple
 `GET /kpis 200 12 ms`. Les erreurs (4xx, 5xx) sont en niveau WARNING ou ERROR.
+Les contrôles de santé de Render (`GET /health`, toutes les 5 secondes) sont en niveau DEBUG,
+pour que les vraies requêtes restent lisibles.
 Le contenu des requêtes et les variables d'environnement ne sont jamais écrits dans les logs.
 Niveau réglable avec la variable `LOG_LEVEL` (défaut : `INFO`).
 

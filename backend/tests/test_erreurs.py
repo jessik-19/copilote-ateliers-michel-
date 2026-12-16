@@ -85,11 +85,22 @@ def test_referentiel_indisponible_503(client, monkeypatch):
 
 def test_chaque_requete_est_journalisee(client, caplog):
     with caplog.at_level(logging.INFO, logger="copilote"):
-        client.get("/health")
+        client.get("/kpis")
         client.get("/route-inconnue")
     lignes = [r.getMessage() for r in caplog.records]
-    assert any(l.startswith("GET /health 200") for l in lignes)
+    assert any(l.startswith("GET /kpis 200") for l in lignes)
     assert any(l.startswith("GET /route-inconnue 404") for l in lignes)
+
+
+def test_controle_de_sante_hors_des_logs_par_defaut(client, caplog):
+    with caplog.at_level(logging.INFO, logger="copilote"):
+        client.get("/health")
+    copilote = [r.getMessage() for r in caplog.records if r.name == "copilote"]
+    assert not any("/health" in m for m in copilote)
+    with caplog.at_level(logging.DEBUG, logger="copilote"):
+        client.get("/health")
+    copilote = [r.getMessage() for r in caplog.records if r.name == "copilote"]
+    assert any(m.startswith("GET /health 200") for m in copilote)
 
 
 def test_les_logs_ne_contiennent_pas_le_contenu_des_requetes(client, caplog):
