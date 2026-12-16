@@ -56,7 +56,7 @@ backend/
 │   ├── deps.py          date du jour (remplacée dans les tests)
 │   ├── routers/         les routes : reçoivent, vérifient, appellent un service
 │   └── services/        le travail : calcul, règles, accès aux sources
-├── tests/               19 tests pytest
+├── tests/               35 tests pytest
 ├── pytest.ini           réglages de pytest
 └── requirements.txt     bibliothèques Python
 ```
@@ -68,14 +68,14 @@ cd backend
 python -m venv .venv
 .venv\Scripts\Activate.ps1        # Windows ; sous Mac/Linux : source .venv/bin/activate
 pip install -r requirements.txt
-pytest                            # 19 passed
+pytest                            # 35 passed
 uvicorn app.main:app --reload     # http://localhost:8000/docs
 ```
 
 ## Déploiement
 
 - Hébergé sur **Render** (offre gratuite, région Frankfurt), service `copilote-michel-api`.
-- **Chaque fusion dans `main` est redéployée automatiquement.**
+- Tant que Render n'est pas autorisé sur le dépôt GitHub, faire **Manual Deploy → Deploy latest commit** après chaque fusion dans `main`.
 - Réglages : Root Directory `backend`, Build `pip install -r requirements.txt`,
   Start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
 - Variables à saisir dans Render (jamais dans Git) : `ALLOWED_ORIGINS`, `DATABASE_URL`,
@@ -87,17 +87,24 @@ uvicorn app.main:app --reload     # http://localhost:8000/docs
 
 | Issue | Tâche | Jour prévu | État |
 | --- | --- | --- | --- |
-| #1 | Contrats des 6 routes et format d'erreur | lun. | PR #5 en relecture |
-| #2 | Tests obligatoires avant fusion (CI) | lun. | PR #5 en relecture, CI verte |
+| #1 | Contrats des 6 routes et format d'erreur | lun. | Fait (PR #5) |
+| #2 | Tests obligatoires avant fusion (CI) | lun. | Fait (PR #5) |
 | #3 | Déploiement sur Render | lun. | Fait : /health en ligne |
 | — | Brancher /kpis sur PostgreSQL (avec P1) | mar. matin | À faire |
 | — | Brancher /ask sur le GraphRAG (avec P3 et P2) | mar. matin | À faire |
 | — | /quotes/preview sur Neo4j (avec P2 et P1) | mar. après-midi | À faire |
 | — | /alerts : devis sans réponse (avec P1) | mar. après-midi | À faire |
 | — | Intégration : CORS, secrets, déploiement | mer. matin | À faire |
-| — | Tests API : erreurs, entrées, logs | mer. après-midi | À faire |
+| — | Tests API : erreurs, entrées, logs | mer. après-midi | Fait : 16 tests ajoutés, logs par requête |
 | — | Recette de production | jeu. matin | À faire |
 | — | Release taguée et vérifications finales | jeu. après-midi | À faire |
+
+## Logs
+
+Une ligne par requête dans les logs Render : méthode, chemin, statut et durée, par exemple
+`GET /kpis 200 12 ms`. Les erreurs (4xx, 5xx) sont en niveau WARNING ou ERROR.
+Le contenu des requêtes et les variables d'environnement ne sont jamais écrits dans les logs.
+Niveau réglable avec la variable `LOG_LEVEL` (défaut : `INFO`).
 
 ## Limites connues
 
