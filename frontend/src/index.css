@@ -1,8 +1,28 @@
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/barlow/latin-700.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+
+/* Couleurs de l'atelier : chêne, anthracite et jaune du mètre pliant. */
 :root {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.5;
-  color: #1f2933;
-  background: #f5f7fa;
+  --ink: #22272a;
+  --muted: #4f595e;
+  --line: #c3c9cc;
+  --oak: #d9ab6c;
+  --burnt-wood: #3a2009;
+  --anthracite: #383e42;
+  --yellow: #f5c400;
+  --danger: #b3261e;
+  --warning-text: #5b3a00;
+  --warning-background: #fff3dc;
+  --title-font: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --ruler: url('./assets/ruler.svg') 0 0 / auto 26px repeat-x;
+
+  font-family: Barlow, 'Segoe UI', Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: #eef0ef;
 }
 
 * {
@@ -13,73 +33,120 @@ body {
   margin: 0;
 }
 
-.header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-  padding: 0.75rem 1.5rem;
-  background: #1b3a57;
-  color: #fff;
+h1,
+h2 {
+  font-family: var(--title-font);
+  font-weight: 600;
+  line-height: 1.15;
 }
 
-.brand {
-  font-weight: 700;
+h1 {
+  margin: 0 0 1.2rem;
+  font-size: 2.7rem;
 }
 
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
+h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.5rem;
 }
 
-.nav a {
-  padding: 0.35rem 0.75rem;
-  border-radius: 6px;
-  color: #d9e2ec;
-  text-decoration: none;
-}
-
-.nav a:hover,
-.nav a.active {
-  background: #2f5f8a;
-  color: #fff;
+:is(a, button, input, select, summary):focus-visible {
+  outline: 3px solid #1f6fd6;
+  outline-offset: 2px;
 }
 
 .content {
-  max-width: 1100px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 1.8rem 2.3rem 3rem;
 }
 
-.placeholder {
-  color: #616e7c;
+.panel {
+  margin-bottom: 1.1rem;
+  padding: 1.3rem;
+  border: 1px solid #dde1e1;
+  border-radius: 3px;
+  background: #fff;
 }
 
-.api-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-left: auto;
-  font-size: 0.85rem;
-  color: #d9e2ec;
+.button {
+  display: inline-block;
+  min-height: 46px;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--yellow);
+  border-radius: 3px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-.status-dot {
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: #9fb3c8;
+.button:hover:not(:disabled) {
+  border-color: var(--ink);
 }
 
-.api-status-online .status-dot {
-  background: #3ebd93;
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-.api-status-waking .status-dot {
-  background: #f0b429;
+.button-secondary {
+  border-color: var(--ink);
+  background: #fff;
 }
 
-.api-status-offline .status-dot {
-  background: #ef4e4e;
+.button-secondary:hover:not(:disabled) {
+  background: #e9eced;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1rem 0 0;
+}
+
+.text-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0.5rem 0.7rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+@media (max-width: 700px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  .content {
+    padding: 1.3rem 1rem 2rem;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+}
+
+/* À l'impression, seul le contenu utile reste visible. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  :root {
+    background: #fff;
+  }
+
+  .content {
+    max-width: none;
+    padding: 0;
+  }
 }
