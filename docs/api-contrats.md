@@ -17,6 +17,24 @@ Documentation interactive, avec des exemples à tester : `http://localhost:8000/
 **Règle pour P1, P2 et P3** : vous remplacez le corps des fonctions de `backend/app/services/`,
 sans changer leur signature ni le format renvoyé. Les routes et le front ne bougent pas.
 
+## Ajouts du 16/12, demandés par le front (maquette de P5)
+
+Rien n'est retiré ni renommé : les champs existants restent identiques, seuls des champs et des routes s'ajoutent.
+
+| Route | Ajout | Source |
+| --- | --- | --- |
+| `GET /kpis?periode=…&client=…` | Filtres facultatifs, mêmes champs qu'avant. `periode` vaut `2026`, `2026-T4` ou `2026-11` (date du devis) ; `client` = nom exact, sans tenir compte des majuscules. Client inconnu : indicateurs à 0. | devis |
+| `GET /clients` | Liste des noms de clients, triée : `["Copro. Résidence du Lac", "M. Drouet", …]` | devis |
+| `GET /kpis/monthly` | `[{"mois": "2026-01", "signe_ht": 0, "en_attente_ht": 0}, …]`, tous les mois du premier au dernier devis, sans trou. Mêmes filtres que `/kpis`. | devis |
+| `GET /alerts` | `montant_ht` et `nb_relances` sur les alertes `devis_sans_reponse` (`null` pour les accords) | devis |
+| `GET /morning-brief?semaine=S49` | `semaine` et `chantiers` : `[{"jour", "equipe", "client", "adresse", "ouvrage", "heures_prevues"}]`, du lundi au vendredi. Sans paramètre : semaine en cours. Aucune pose : liste vide. | `data/clean/poses.csv` |
+
+Erreurs : une `periode` ou une `semaine` mal écrite renvoie 422 `INVALID_INPUT` ; un fichier de données absent, 503 `DATA_UNAVAILABLE`.
+
+**Non prévu (limite connue)** : la modification du référentiel (produits, règles, accords) depuis le site.
+L'API est publique et sans connexion : n'importe qui pourrait changer les prix. Et sur Render, le fichier
+Excel serait réinitialisé à chaque redéploiement.
+
 ## Format d'erreur (toujours le même)
 
 ```json
