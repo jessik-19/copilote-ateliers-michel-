@@ -13,6 +13,14 @@ npm run dev                  # http://localhost:5173
 
 Autres commandes : `npm run build` (dossier `dist/`), `npm run preview`, `npm run lint`.
 
+## Tests unitaires
+
+```bash
+npm test
+```
+
+Les tests sont dans `tests/`. Ils remplacent l'API par de fausses réponses : pas besoin de lancer le backend.
+
 ## API
 
 - L'URL vient de `VITE_API_URL` (en ligne : https://copilote-michel-api.onrender.com).
