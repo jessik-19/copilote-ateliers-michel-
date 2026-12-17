@@ -33,7 +33,7 @@ Les tests sont dans `tests/`. Ils remplacent l'API par de fausses réponses : pa
 | --- | --- | --- |
 | `/` | Tableau de bord : 4 indicateurs (`GET /kpis`), filtres période et client (`GET /clients`), montants par mois (`GET /kpis/monthly`), aperçu des alertes et question rapide | #18 |
 | `/question` | Référentiel : `POST /ask`, réponse avec ses sources | #18 |
-| `/pre-devis` | Pré-devis : formulaire, aperçu calculé par `POST /quotes/preview`, validation par Bruno | #19 |
+| `/pre-devis` | Pré-devis : note de chantier lue par `POST /notes/extract`, formulaire, aperçu calculé par `POST /quotes/preview`, validation par Bruno | #19 |
 | `/alertes` | Alertes lues dans `GET /alerts`, de la plus urgente à la moins urgente | #19 |
 | `/brief` | Brief du matin : `GET /morning-brief`, à la demande | #19 |
 
@@ -45,6 +45,7 @@ Les tests sont dans `tests/`. Ils remplacent l'API par de fausses réponses : pa
 - **Question** : si l'API renvoie `trouve: false`, l'écran affiche « Information absente du référentiel ». Une question doit faire entre 3 et 500 caractères.
 - **Pré-devis** : le front ne calcule aucun montant. Modifier le formulaire efface l'aperçu, pour ne jamais valider un prix périmé. L'impression n'est possible qu'après le clic sur « Valider ».
 - **Validation du pré-devis** : elle reste à l'écran. Rien n'est envoyé au client ni enregistré, car l'API n'a pas de route pour cela.
+- **Note de chantier** : Bruno colle sa note (ou un des 4 exemples de `src/data/sampleNotes.js`, tirés du jeu de données) puis clique sur « Transformer en fiche ». La fiche remplit le formulaire : la `requete` si `pret` vaut `true`, sinon la `fiche`. Une valeur absente ou un produit hors catalogue laisse le champ vide. L'écran liste ce qu'il reste à compléter (`bloquants`), à confirmer (`a_confirmer`), les informations manquantes et les lignes non reprises. Le prix reste calculé par `POST /quotes/preview`.
 - **Liste des produits** : `src/data/products.js` reprend les références et désignations du référentiel, sans les prix. Elle est à mettre à jour à la main si le référentiel change.
 - **Brief du matin** : il affiche aussi le bandeau « Chiffres d'exemple », d'après le champ `origine` de `GET /kpis`.
 - **Filtres du tableau de bord** : la période (année, trimestre ou mois, tirés de `GET /kpis/monthly`) et le client (`GET /clients`) sont envoyés à `GET /kpis` en `periode` et `client`. « Effacer les filtres » revient à toutes les données.

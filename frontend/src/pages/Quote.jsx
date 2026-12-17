@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { apiFetch } from '../api/client.js'
+import NoteExtractor from '../components/NoteExtractor.jsx'
 import ProductSketch from '../components/ProductSketch.jsx'
 import QuotePreview from '../components/QuotePreview.jsx'
 import { ErrorMessage, Loading } from '../components/RequestStates.jsx'
 import { PRODUCTS } from '../data/products.js'
+import { buildFormFromExtraction } from '../utils/noteExtraction.js'
 import './Quote.css'
 
 const CATEGORIES = [...new Set(PRODUCTS.map((product) => product.category))]
@@ -21,7 +23,14 @@ const EMPTY_SITE = {
 }
 
 function createLine() {
-  return { id: crypto.randomUUID(), productRef: '', quantity: '1', fullRemoval: false }
+  return {
+    id: crypto.randomUUID(),
+    productRef: '',
+    quantity: '1',
+    fullRemoval: false,
+    // Texte de la note d'où vient la ligne, quand elle a été remplie par POST /notes/extract.
+    noteText: '',
+  }
 }
 
 // Traduit le formulaire vers les noms de champs attendus par POST /quotes/preview.
@@ -47,6 +56,9 @@ function QuoteLine({ line, number, onChange, onRemove }) {
   return (
     <fieldset className="quote-line">
       <legend>Produit {number}</legend>
+      {line.noteText && (
+        <p className="quote-line-note">Lu dans la note : « {line.noteText} »</p>
+      )}
       <ProductSketch productRef={line.productRef} />
       <label className="field field-wide">
         Produit
@@ -119,6 +131,17 @@ function Quote() {
     resetPreview()
   }
 
+  // Remplace la saisie par la fiche tirée de la note ; Bruno la relit avant de chiffrer.
+  function applyExtraction(extraction) {
+    const form = buildFormFromExtraction(extraction)
+    const extractedLines = form.lines
+      .slice(0, MAX_LINES)
+      .map((line) => ({ id: crypto.randomUUID(), ...line }))
+    setSite(form.site)
+    setLines(extractedLines.length > 0 ? extractedLines : [createLine()])
+    resetPreview()
+  }
+
   function addLine() {
     setLines((list) => [...list, createLine()])
     resetPreview()
@@ -153,6 +176,8 @@ function Quote() {
     <section>
       <h1 className="no-print">Pré-devis</h1>
 
+      <NoteExtractor disabled={isLoading} onExtracted={applyExtraction} />
+
       <form className="quote-form no-print" onSubmit={handleSubmit}>
         {/* Le formulaire est bloqué pendant le calcul, pour que l'aperçu corresponde à la saisie. */}
         <fieldset className="quote-fields" disabled={isLoading}>
@@ -183,9 +208,13 @@ function Quote() {
             <label className="field">
               Usage
               <select
+                required
                 value={site.usage}
                 onChange={(event) => updateSite({ usage: event.target.value })}
               >
+                <option value="" disabled>
+                  À préciser
+                </option>
                 <option value="logement">Logement</option>
                 <option value="local_professionnel">Local professionnel</option>
               </select>

@@ -1,0 +1,81 @@
+.note-extractor {
+  margin-bottom: 1.4rem;
+  padding: 0.6rem 1.3rem 1.2rem;
+  border: 1px solid #dde1e1;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.note-extractor h2 {
+  margin: 0.5rem 0 0.8rem;
+}
+
+.note-fields {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.note-fields label {
+  font-weight: 600;
+}
+
+.note-samples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.note-samples .button {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+/* Page de carnet de chantier : lignes bleues et marge rouge. */
+.note-paper {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 0.8rem 0 3rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, transparent 2.3rem, #d9534f88 2.3rem, #d9534f88 calc(2.3rem + 2px), transparent 0),
+    repeating-linear-gradient(#fffdf6 0 calc(1.75rem - 1px), #9cc3e0 calc(1.75rem - 1px) 1.75rem);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.75rem;
+  resize: vertical;
+}
+
+.note-report {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 3px;
+  background: var(--warning-background);
+  color: var(--warning-text);
+}
+
+.note-report h3 {
+  margin: 0.8rem 0 0.2rem;
+  font-size: 1rem;
+}
+
+.note-report ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.note-report-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.note-blocking {
+  color: var(--danger);
+}
