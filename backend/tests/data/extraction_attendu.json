@@ -1,0 +1,50 @@
+{
+  "note_01": {
+    "client": "M. et Mme Gaudin", "age_logement_ans": 48, "usage": "logement", "etage": 0,
+    "ascenseur": null, "hyper_centre": null,
+    "lignes": [
+      {"ref_produit": "KL-BAIE-ALU-02", "quantite": 1, "depose_totale": true},
+      {"ref_produit": "PVC-FEN-CONF-04", "quantite": 1, "depose_totale": null},
+      {"ref_produit": "VR-ELEC-SOMFY-09", "quantite": 3, "depose_totale": null}
+    ],
+    "informations_manquantes": ["hyper-centre ou non", "dépose totale pour la fenêtre de cuisine",
+      "baie de 240 cm : plus large que le standard 215 cm, confirmer le modèle",
+      "accès jardin étroit : majoration accès difficile ou non ?"],
+    "remarques": "visite du 14/10, coloris RAL 7016 anthracite, prévoir 2 personnes"
+  },
+  "note_02": {
+    "client": "Mme Pasquier", "age_logement_ans": null, "usage": "logement", "etage": 3,
+    "ascenseur": false, "hyper_centre": null,
+    "lignes": [
+      {"ref_produit": "PVC-FEN-CONF-04", "quantite": 3, "depose_totale": null},
+      {"ref_produit": null, "quantite": 1, "depose_totale": null,
+       "description": "fenêtre PVC 2 vantaux cintrée, hors grille, à chiffrer"}
+    ],
+    "informations_manquantes": ["âge du logement", "hyper-centre ou non",
+      "dépose totale ou pose en rénovation", "prix de la fenêtre cintrée (hors grille)"],
+    "remarques": "veut tout pour fin janvier, budget max 6 000 €"
+  },
+  "note_03": {
+    "client": "SCI Les Tilleuls", "age_logement_ans": null, "usage": "mixte", "etage": null,
+    "ascenseur": null, "hyper_centre": null,
+    "lignes": [
+      {"ref_produit": null, "quantite": 12, "depose_totale": null,
+       "description": "fenêtre alu 1 vantail, hors grille (la grille n'a que KL-FEN-ALU-01 en 2 vantaux)"},
+      {"ref_produit": null, "quantite": 6, "depose_totale": null,
+       "description": "porte-fenêtre, matériau non précisé"}
+    ],
+    "informations_manquantes": ["âge de l'immeuble",
+      "quelles menuiseries vont dans le local commercial (TVA 20 %) et lesquelles dans les logements",
+      "matériau des portes-fenêtres", "étage, ascenseur, hyper-centre", "coordonnées du syndic"],
+    "remarques": "6 logements + local commercial au RDC, facturer en 2 fois"
+  },
+  "note_04": {
+    "client": "M. Rouxel", "age_logement_ans": null, "usage": "logement", "etage": null,
+    "ascenseur": null, "hyper_centre": null,
+    "lignes": [{"ref_produit": "KL-PORTE-ALU-03", "quantite": 1, "depose_totale": null}],
+    "informations_manquantes": ["âge du logement",
+      "volets battants bois : garder les anciens ou en faire des neufs ? (aucun volet battant bois dans la grille)",
+      "teinte exacte de la porte (« gris comme chez le voisin »)"],
+    "remarques": "cuisine reportée à plus tard, ne pas la chiffrer"
+  }
+}

@@ -196,7 +196,7 @@ def test_llm_sans_cle(monkeypatch):
 def test_llm_http_error_lisible(monkeypatch):
     import io
     from urllib.error import HTTPError
-    from app.ia import llm as llm_mod
+    from app.ia import agent as llm_mod
 
     def boom(req, timeout=None):
         raise HTTPError("u", 401, "x", {}, io.BytesIO(b'{"error":"invalid key"}'))
