@@ -14,6 +14,8 @@ Un nouvel agent n'écrit que son prompt (app/ia/prompts/<nom>.txt) et sa méthod
 """
 import json
 import os
+import re
+import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -22,6 +24,20 @@ from .prompts import load_prompt
 
 class LLMError(RuntimeError):
     pass
+
+
+ATTENTE_MAX_S = 30  # on n'attend jamais plus longtemps qu'une limite de débit annoncée
+
+
+def _attendre(secondes):
+    time.sleep(secondes)  # isolé pour que les tests n'attendent pas
+
+
+def _delai_429(detail):
+    """Secondes à attendre d'après « Please try again in 5.8s » (ou « 1m2.3s »), 10 s sinon, 30 s au plus."""
+    m = re.search(r"try again in (?:(\d+)m)?(\d+(?:\.\d+)?)s", detail or "")
+    delai = (int(m.group(1) or 0) * 60 + float(m.group(2)) + 0.5) if m else 10
+    return min(delai, ATTENTE_MAX_S)
 
 
 class Agent:
@@ -36,6 +52,11 @@ class Agent:
         self.key = os.getenv("GROQ_API_KEY") or os.getenv("LLM_API_KEY", "")
         self.model = os.getenv("GROQ_MODEL") or os.getenv("LLM_MODEL") or self.default_model
         self.timeout = timeout
+
+    def _graine(self):
+        """`seed` rend les réponses reproductibles quand le fournisseur le gère (Groq). LLM_SEED=- le désactive."""
+        valeur = os.getenv("LLM_SEED", "0" if "groq" in self.base else "")
+        return {"seed": int(valeur)} if valeur.lstrip("-").isdigit() and valeur != "-" else {}
 
     @property
     def system_prompt(self):
@@ -54,6 +75,7 @@ class Agent:
             "model": self.model,
             "temperature": self.temperature,
             "max_tokens": self.max_tokens,
+            **self._graine(),
             "messages": [
                 {"role": "system", "content": self.system_prompt},
                 {"role": "user", "content": user_content},
@@ -66,13 +88,19 @@ class Agent:
                                # Groq (Cloudflare) peut rejeter l'User-Agent par défaut de urllib
                                "User-Agent": "copilote-michel-p3/1.0"},
                       method="POST")
-        try:
-            with urlopen(req, timeout=self.timeout) as r:
-                content = json.load(r)["choices"][0]["message"]["content"]
-        except HTTPError as e:
+        retries = max(0, int(os.getenv("LLM_MAX_RETRIES", "2") or 0))  # limite de débit (429) seulement
+        for essai in range(retries + 1):
             try:
-                detail = e.read().decode("utf-8", "replace")[:300]
-            except Exception:
-                detail = ""
-            raise LLMError(f"HTTP {e.code} sur {url} (modèle {self.model}) : {detail}") from None
+                with urlopen(req, timeout=self.timeout) as r:
+                    content = json.load(r)["choices"][0]["message"]["content"]
+                break
+            except HTTPError as e:
+                try:
+                    detail = e.read().decode("utf-8", "replace")[:300]
+                except Exception:
+                    detail = ""
+                if e.code == 429 and essai < retries:
+                    _attendre(_delai_429(detail))
+                    continue
+                raise LLMError(f"HTTP {e.code} sur {url} (modèle {self.model}) : {detail}") from None
         return (content if isinstance(content, str) else "").strip()

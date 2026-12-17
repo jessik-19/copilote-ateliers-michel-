@@ -156,6 +156,29 @@ def _resoudre_client(nom, clients, note_norm, infos):
     return nom
 
 
+GARDER = re.compile(r"\b(garder|garde|conserver|conserve|laisser|laisse|reste|restent)\b")
+MOTS_FAIBLES = {"avec", "dans", "pour", "sans"}
+
+
+def _a_conserver(desc, note_norm):
+    """Vrai si l'ouvrage décrit est, dans la note, ce que le client veut GARDER (ce n'est pas une ligne à chiffrer)."""
+    mots = [m for m in re.findall(r"[a-z]{4,}", _norm(desc)) if m not in MOTS_FAIBLES]
+    if not mots:
+        return False
+    for phrase in re.split(r"[\n.;]", note_norm):
+        trouves = [m for m in mots if m[:5] in phrase]
+        if len(trouves) >= min(2, len(mots)) and GARDER.search(phrase):
+            return True
+    return False
+
+
+def _client_unique_dans_la_note(clients, note_norm):
+    """Un client de la base dont tous les mots distinctifs sont dans la note, s'il n'y en a qu'un seul."""
+    mots_note = set(re.findall(r"[a-z0-9]{3,}", note_norm))
+    trouves = [c for c in clients if _tokens_client(c) and _tokens_client(c) <= mots_note]
+    return trouves[0] if len(trouves) == 1 else None
+
+
 def _ajouter(infos, texte, motif):
     if not any(re.search(motif, _norm(i)) for i in infos):
         infos.append(texte)
@@ -167,6 +190,8 @@ def normaliser(raw, note, catalogue, clients=(), annee_reference=ANNEE_REFERENCE
     infos = []
 
     client = _resoudre_client(_texte(raw.get("client")), clients, note_norm, infos)
+    if client is None and clients:  # le LLM a oublié un nom pourtant écrit dans la note
+        client = _client_unique_dans_la_note(clients, note_norm)
 
     annee = _entier(raw.get("annee_construction"), 1800, annee_reference)
     if annee is not None and str(annee) not in note:
@@ -180,6 +205,8 @@ def normaliser(raw, note, catalogue, clients=(), annee_reference=ANNEE_REFERENCE
 
     usage = raw.get("usage") if raw.get("usage") in USAGES else None
     etage = _entier(raw.get("etage"), 0, 60)
+    if etage is None and re.search(r"\b(maison|pavillon)\b", note_norm) and not re.search(r"etage|niveau", note_norm):
+        etage = 0  # règle 5 du prompt : une maison vaut 0, appliquée par le code pour ne pas dépendre du LLM
     ascenseur = _booleen(raw.get("ascenseur"))
     hyper_centre = _booleen(raw.get("hyper_centre"))
 
@@ -202,6 +229,9 @@ def normaliser(raw, note, catalogue, clients=(), annee_reference=ANNEE_REFERENCE
         if ref is None and not desc:
             continue
         qte = _entier(brut.get("quantite"), 1, 100)
+        if ref is None and qte is None and desc and _a_conserver(desc, note_norm):
+            infos.append(f"à conserver, non chiffré : {desc} (garder l'existant ou le refaire ?)")
+            continue
         ligne = {"ref_produit": ref, "quantite": qte, "depose_totale": _booleen(brut.get("depose_totale"))}
         if ref is None:
             ligne["description"] = desc
