@@ -45,3 +45,15 @@ def test_ecrire_markdown_echappe_les_barres(tmp_path):
     assert "Q \\| pipe ?" in t and "ligne1<br>ligne2" in t and "A \\| B" in t
     assert "| 2 | Hors périmètre ? | refus | refus | non | aucune |  |" in t
     assert "à compléter" in t and "Verdict" in t
+
+
+def test_lire_questions_tableau_markdown(tmp_path):
+    f = tmp_path / "q.md"
+    f.write_text(
+        "# titre\n| # | Question | Réponse attendue | Source attendue | Graphe OK ? |\n"
+        "| --- | --- | --- | --- | --- |\n"
+        "| 1 | Quelle TVA ? | TVA 5,5 % | RGE-BAIE-02 / note_01.txt | | |\n"
+        "| 2 | Autre ? | Non | FA5369 | | |\n", encoding="utf-8")
+    assert run_p3.lire_questions(f) == [
+        ("Quelle TVA ?", "TVA 5,5 % [source attendue : RGE-BAIE-02 / note_01.txt]"),
+        ("Autre ?", "Non [source attendue : FA5369]")]
