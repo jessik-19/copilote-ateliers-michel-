@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import Alerts from '../src/pages/Alerts.jsx'
-import { SERVER_ERROR, mockApi } from './helpers.js'
+import { SERVER_ERROR, mockApi, normalizeSpaces } from './helpers.js'
 
 const ALERTS = {
   date_reference: '2026-12-16',
@@ -14,6 +14,8 @@ const ALERTS = {
       objet: 'Millet',
       echeance: '2026-06-30',
       source: { code: 'Accords_Fournisseurs', libelle: 'Accords fournisseurs' },
+      montant_ht: null,
+      nb_relances: null,
     },
     {
       type: 'devis_sans_reponse',
@@ -22,6 +24,8 @@ const ALERTS = {
       objet: 'D2026-015',
       echeance: '2026-01-06',
       source: { code: 'D2026-015', libelle: 'Suivi des devis' },
+      montant_ht: 18240,
+      nb_relances: 0,
     },
   ],
 }
@@ -35,7 +39,16 @@ describe('page Alertes', () => {
     expect(items[0]).toHaveTextContent('Critique')
     expect(items[0]).toHaveTextContent('Fin de l’accord : 30 juin 2026 · Source : Accords fournisseurs')
     expect(items[1]).toHaveTextContent('À relancer')
-    expect(items[1]).toHaveTextContent('Devis envoyé le : 6 janvier 2026')
+    expect(normalizeSpaces(items[1].textContent)).toContain(
+      '18 240,00 € HT · Devis envoyé le : 6 janvier 2026 · jamais relancé · Source : Suivi des devis',
+    )
+  })
+
+  it('compte les relances déjà faites sur un devis', async () => {
+    const quoteAlert = { ...ALERTS.alertes[1], nb_relances: 2 }
+    mockApi({ '/alerts': { body: { ...ALERTS, alertes: [quoteAlert] } } })
+    render(<Alerts />)
+    expect(await screen.findByRole('listitem')).toHaveTextContent('2 relances')
   })
 
   it("n'affiche pas de date quand l'alerte n'en a pas", async () => {

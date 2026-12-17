@@ -57,7 +57,7 @@ Le style suit la maquette : en-tête en chêne, mètre pliant et fenêtre à deu
 - **Couleurs, polices et boutons** : variables et classes communes dans `src/index.css`.
 - **Textures** : `src/assets/` contient le chêne et le mètre, créés pour le projet.
 - **Croquis** : `src/components/ProductSketch.jsx` dessine le type de produit, d'après `shape` et `material` dans `src/data/products.js`. Ils sont indicatifs, sans dimensions.
-- **Alertes** : les alertes critiques passent en premier, puis les accords, puis les devis à relancer.
+- **Alertes** : les alertes critiques passent en premier, puis les accords, puis les devis à relancer. Les devis à relancer affichent leur montant HT et leur nombre de relances (`montant_ht`, `nb_relances`), absents pour les accords.
 
 ## Déploiement Vercel
 
