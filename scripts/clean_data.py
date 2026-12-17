@@ -180,6 +180,15 @@ def clean_devis(chemin: Path) -> tuple[list[dict], list[dict]]:
 
 
 def clean_planning(chemin: Path) -> list[dict]:
+    """Nettoie le planning des poses 2026 (Excel de Bruno).
+
+    Args:
+        chemin: chemin du fichier « planning poses 2026.xlsx ».
+
+    Returns:
+        Une liste de poses (une par ligne non vide) : semaine, jour, équipe,
+        client, adresse, ouvrage, heures prévues, heures réelles et note.
+    """
     feuille = openpyxl.load_workbook(chemin, data_only=True).active
     poses = []
     for ligne in feuille.iter_rows(min_row=3, values_only=True):
@@ -219,6 +228,17 @@ def clean_compta(chemin: Path) -> list[dict]:
 
 
 def clean_referentiel(chemin: Path) -> tuple[list[dict], list[dict]]:
+    """Lit le référentiel Excel : produits du catalogue et accords fournisseurs.
+
+    Les prix et les temps sont écrits en texte (« 1 470,00 € ») : ils sont
+    convertis en nombres. Un accord est actif si la colonne vaut « oui ».
+
+    Args:
+        chemin: chemin du fichier « referentiels-ateliers-michel.xlsx ».
+
+    Returns:
+        Un couple (produits, accords) de listes de dictionnaires.
+    """
     classeur = openpyxl.load_workbook(chemin, data_only=True)
     produits = []
     for l in classeur["Grille_Tarifs_Fournisseurs"].iter_rows(min_row=2, values_only=True):
@@ -245,6 +265,12 @@ def clean_referentiel(chemin: Path) -> tuple[list[dict], list[dict]]:
 
 
 def ecrire_csv(chemin: Path, lignes: list[dict]) -> None:
+    """Écrit une liste de dictionnaires dans un CSV UTF-8 avec en-tête.
+
+    Args:
+        chemin: fichier CSV à créer (écrasé s'il existe).
+        lignes: lignes à écrire ; les clés de la première ligne donnent les colonnes.
+    """
     with open(chemin, "w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(lignes[0].keys()))
         writer.writeheader()
@@ -252,6 +278,12 @@ def ecrire_csv(chemin: Path, lignes: list[dict]) -> None:
 
 
 def main() -> None:
+    """Nettoie tout le dossier data/raw et écrit les 6 CSV de data/clean.
+
+    Sources -> CSV : suivi des devis -> devis.csv et lignes_devis.csv ;
+    planning -> poses.csv ; export comptable -> compta.csv ;
+    référentiel -> produits.csv et accords.csv. Affiche le nombre de lignes.
+    """
     CLEAN.mkdir(parents=True, exist_ok=True)
     devis, lignes = clean_devis(RAW / "01-Tableurs-de-Bruno" / "SUIVI DEVIS 2026 v3 FINAL (2).xlsx")
     poses = clean_planning(RAW / "01-Tableurs-de-Bruno" / "planning poses 2026.xlsx")
