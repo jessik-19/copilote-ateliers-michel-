@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { apiFetch } from '../api/client.js'
 import { ErrorMessage, Loading } from '../components/RequestStates.jsx'
 import SampleDataNotice from '../components/SampleDataNotice.jsx'
@@ -42,7 +43,7 @@ function MorningBrief() {
       {status === 'loading' && <Loading text="Préparation du brief…" />}
       {status === 'error' && <ErrorMessage error={state.error} onRetry={generateBrief} />}
       {status === 'success' && (
-        <article className="brief">
+        <article className="brief panel">
           <h2>{formatDate(brief.date)}</h2>
           <SampleDataNotice source={state.dataSource} />
           <p className="brief-summary">{brief.resume}</p>
@@ -51,6 +52,14 @@ function MorningBrief() {
               <li key={point}>{point}</li>
             ))}
           </ul>
+          <div className="button-row">
+            <Link className="button button-secondary" to="/alertes">
+              Voir les alertes
+            </Link>
+            <Link className="button button-secondary" to="/">
+              Voir le tableau de bord
+            </Link>
+          </div>
         </article>
       )}
     </section>

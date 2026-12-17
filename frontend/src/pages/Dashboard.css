@@ -1,50 +1,45 @@
-.period {
-  color: #52606d;
+.dashboard-summary {
+  margin: -0.7rem 0 1.4rem;
+  font-size: 1.2rem;
 }
 
-.kpi-grid {
+.dashboard-period {
+  color: var(--muted);
+}
+
+.dashboard-panels {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: start;
+  gap: 1.1rem;
+  margin-top: 1.6rem;
 }
 
-.kpi-card {
-  padding: 1.25rem;
-  border: 1px solid #d9e2ec;
-  border-radius: 8px;
-  background: #fff;
+.dashboard-panels > * {
+  min-width: 0;
 }
 
-.kpi-card h2 {
-  margin: 0;
-  font-size: 0.95rem;
+.dashboard-link {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.4rem 0;
+  color: inherit;
   font-weight: 600;
-  color: #52606d;
 }
 
-.kpi-value {
-  margin: 0.35rem 0;
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.2;
+.quick-question label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
 }
 
-.kpi-detail {
-  margin: 0;
-  font-size: 0.85rem;
-  color: #616e7c;
+.quick-question .button {
+  margin-top: 0.8rem;
 }
 
-.gauge {
-  height: 8px;
-  margin: 0.5rem 0;
-  overflow: hidden;
-  border-radius: 4px;
-  background: #d9e2ec;
-}
-
-.gauge div {
-  height: 100%;
-  border-radius: 4px;
-  background: #2f5f8a;
+@media (max-width: 900px) {
+  .dashboard-panels {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }

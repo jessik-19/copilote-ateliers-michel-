@@ -31,8 +31,8 @@ Les tests sont dans `tests/`. Ils remplacent l'API par de fausses réponses : pa
 
 | Route | Écran | Issue |
 | --- | --- | --- |
-| `/` | Tableau de bord : 4 indicateurs lus dans `GET /kpis` | #18 |
-| `/question` | Question au référentiel : `POST /ask`, réponse avec ses sources | #18 |
+| `/` | Tableau de bord : 4 indicateurs (`GET /kpis`), aperçu des alertes et question rapide | #18 |
+| `/question` | Référentiel : `POST /ask`, réponse avec ses sources | #18 |
 | `/pre-devis` | Pré-devis : formulaire, aperçu calculé par `POST /quotes/preview`, validation par Bruno | #19 |
 | `/alertes` | Alertes lues dans `GET /alerts`, de la plus urgente à la moins urgente | #19 |
 | `/brief` | Brief du matin : `GET /morning-brief`, à la demande | #19 |
@@ -48,6 +48,15 @@ Les tests sont dans `tests/`. Ils remplacent l'API par de fausses réponses : pa
 - **Liste des produits** : `src/data/products.js` reprend les références et désignations du référentiel, sans les prix. Elle est à mettre à jour à la main si le référentiel change.
 - **Brief du matin** : il affiche aussi le bandeau « Chiffres d'exemple », d'après le champ `origine` de `GET /kpis`.
 - **Filtres du tableau de bord** : pas encore disponibles, `GET /kpis` n'accepte aucun paramètre.
+
+### Style
+
+Le style suit la maquette : en-tête en chêne, mètre pliant et fenêtre à deux battants pour les indicateurs.
+
+- **Couleurs, polices et boutons** : variables et classes communes dans `src/index.css`.
+- **Textures** : `src/assets/` contient le chêne et le mètre, créés pour le projet.
+- **Croquis** : `src/components/ProductSketch.jsx` dessine le type de produit, d'après `shape` et `material` dans `src/data/products.js`. Ils sont indicatifs, sans dimensions.
+- **Alertes** : les alertes critiques passent en premier, puis les accords, puis les devis à relancer.
 
 ## Déploiement Vercel
 

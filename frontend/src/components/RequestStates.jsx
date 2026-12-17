@@ -3,7 +3,7 @@ import './RequestStates.css'
 // Message affiché pendant un appel à l'API.
 export function Loading({ text = 'Chargement…' }) {
   return (
-    <p className="request-state" role="status">
+    <p className="request-state request-loading" role="status">
       {text} <span className="request-hint">Le premier appel peut prendre une minute.</span>
     </p>
   )

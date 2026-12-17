@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { apiFetch } from '../api/client.js'
+import ProductSketch from '../components/ProductSketch.jsx'
 import QuotePreview from '../components/QuotePreview.jsx'
 import { ErrorMessage, Loading } from '../components/RequestStates.jsx'
 import { PRODUCTS } from '../data/products.js'
@@ -46,6 +47,7 @@ function QuoteLine({ line, number, onChange, onRemove }) {
   return (
     <fieldset className="quote-line">
       <legend>Produit {number}</legend>
+      <ProductSketch productRef={line.productRef} />
       <label className="field field-wide">
         Produit
         <select
@@ -65,7 +67,7 @@ function QuoteLine({ line, number, onChange, onRemove }) {
           ))}
         </select>
       </label>
-      <label className="field">
+      <label className="field field-narrow">
         Quantité
         <input
           type="number"
@@ -155,7 +157,7 @@ function Quote() {
         {/* Le formulaire est bloqué pendant le calcul, pour que l'aperçu corresponde à la saisie. */}
         <fieldset className="quote-fields" disabled={isLoading}>
           <fieldset className="quote-site">
-            <legend>Chantier</legend>
+            <legend>Fiche du chantier</legend>
             <label className="field field-wide">
               Client
               <input
@@ -227,7 +229,7 @@ function Quote() {
             />
           ))}
 
-          <div className="quote-actions">
+          <div className="button-row">
             <button
               type="button"
               className="button button-secondary"

@@ -1,8 +1,8 @@
 .request-state {
-  margin: 1rem 0;
-  padding: 1rem;
-  border: 1px solid #d9e2ec;
-  border-radius: 8px;
+  margin: 0 0 1.1rem;
+  padding: 1.1rem 1.3rem;
+  border: 1px solid #dde1e1;
+  border-radius: 3px;
   background: #fff;
 }
 
@@ -11,28 +11,35 @@
 }
 
 .request-hint {
-  color: #616e7c;
+  color: var(--muted);
 }
 
 .request-error {
-  border-left: 4px solid #ba2525;
+  border-left: 6px solid var(--danger);
 }
 
-.button {
-  padding: 0.6rem 1.1rem;
-  border: 0;
-  border-radius: 6px;
-  background: #1b3a57;
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
+/* Pendant l'attente, le mètre se déplie. */
+.request-loading::after {
+  display: block;
+  max-width: 640px;
+  height: 26px;
+  margin-top: 0.8rem;
+  background: var(--ruler);
+  content: '';
 }
 
-.button:hover:not(:disabled) {
-  background: #2f5f8a;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .request-loading::after {
+    animation: unfold 2.4s steps(8) infinite;
+  }
 
-.button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+  @keyframes unfold {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
 }

@@ -1,3 +1,4 @@
+import ProductSketch from './ProductSketch.jsx'
 import { formatDecimal, formatPrice } from '../utils/format.js'
 
 // Retire les doublons : deux lignes peuvent partager la même mention ou la même source.
@@ -18,13 +19,17 @@ function QuotePreview({ quote, isValidated, onValidate }) {
 
   return (
     <article className="quote-preview">
-      <h2>Pré-devis pour {quote.client}</h2>
-      <p className={`quote-status ${isValidated ? 'quote-validated' : ''}`} role="status">
-        {isValidated ? 'Validé par Bruno' : 'Brouillon à valider par Bruno'}
-      </p>
+      <div className="quote-header">
+        <h2>Pré-devis pour {quote.client}</h2>
+        {/* Le statut devient un coup de tampon quand Bruno valide. */}
+        <p className={isValidated ? 'quote-stamp' : 'quote-status'} role="status">
+          {isValidated ? 'Validé par Bruno' : 'Brouillon à valider par Bruno'}
+        </p>
+      </div>
 
+      {/* Avertissements pour Bruno : ils ne sont pas imprimés sur la feuille du client. */}
       {quote.avertissements.length > 0 && (
-        <div className="quote-warnings">
+        <div className="quote-warnings no-print">
           <strong>À vérifier avant de valider</strong>
           <ul>
             {quote.avertissements.map((warning) => (
@@ -51,22 +56,29 @@ function QuotePreview({ quote, isValidated, onValidate }) {
             {quote.lignes.map((line, index) => (
               <tr key={`${line.ref_produit}-${index}`}>
                 <th scope="row">
-                  {line.designation}
-                  <small>
-                    {line.ref_produit} · pose {formatDecimal(line.heures_pose)} h
-                    {line.majoration_pose_pct > 0 &&
-                      ` (majorée de ${formatDecimal(line.majoration_pose_pct)} %)`}
-                  </small>
+                  <div className="quote-product">
+                    <ProductSketch productRef={line.ref_produit} />
+                    <div>
+                      {line.designation}
+                      <small>
+                        {line.ref_produit} · pose {formatDecimal(line.heures_pose)} h
+                        {line.majoration_pose_pct > 0 &&
+                          ` (majorée de ${formatDecimal(line.majoration_pose_pct)} %)`}
+                      </small>
+                    </div>
+                  </div>
                 </th>
-                <td>{line.quantite}</td>
-                <td>{formatPrice(line.fourniture_ht)}</td>
-                <td>{formatPrice(line.pose_ht)}</td>
-                <td>{formatPrice(line.total_ht)}</td>
-                <td>
-                  {formatPrice(line.montant_tva)}
-                  <small>{formatDecimal(line.taux_tva_pct)} %</small>
+                <td data-label="Quantité">{line.quantite}</td>
+                <td data-label="Fourniture HT">{formatPrice(line.fourniture_ht)}</td>
+                <td data-label="Pose HT">{formatPrice(line.pose_ht)}</td>
+                <td data-label="Total HT">{formatPrice(line.total_ht)}</td>
+                <td data-label="TVA">
+                  <div>
+                    {formatPrice(line.montant_tva)}
+                    <small>{formatDecimal(line.taux_tva_pct)} %</small>
+                  </div>
                 </td>
-                <td>{formatPrice(line.total_ttc)}</td>
+                <td data-label="Total TTC">{formatPrice(line.total_ttc)}</td>
               </tr>
             ))}
           </tbody>
@@ -108,7 +120,7 @@ function QuotePreview({ quote, isValidated, onValidate }) {
           </ul>
         </details>
 
-        <div className="quote-actions">
+        <div className="button-row">
           <button type="button" className="button" disabled={isValidated} onClick={onValidate}>
             Valider
           </button>

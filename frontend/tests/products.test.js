@@ -11,7 +11,13 @@ describe('liste des produits', () => {
 
   it('ne contient aucun prix', () => {
     for (const product of PRODUCTS) {
-      expect(Object.keys(product).sort()).toEqual(['category', 'name', 'ref'])
+      expect(Object.keys(product).sort()).toEqual([
+        'category',
+        'material',
+        'name',
+        'ref',
+        'shape',
+      ])
     }
   })
 })
