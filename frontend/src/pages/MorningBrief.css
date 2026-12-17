@@ -15,3 +15,51 @@
 .brief li {
   margin: 0.4rem 0;
 }
+
+.brief-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.8rem 1rem;
+}
+
+.brief-controls label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+/* Chaque pose ressemble à une étiquette de chantier : le jour en marge, sur une tranche de chêne. */
+.brief-sites ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.brief-site {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--oak);
+  border-radius: 3px;
+}
+
+.brief-site p {
+  margin: 0;
+}
+
+.brief-site-day {
+  font-family: var(--title-font);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.brief-site-work {
+  font-weight: 600;
+}
+
+.brief-site-detail {
+  color: var(--muted);
+}

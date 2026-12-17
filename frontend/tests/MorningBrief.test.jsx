@@ -10,8 +10,42 @@ const BRIEF = {
   resume: '35 alertes, 30 devis en attente.',
   points: ['Taux de transformation : 44,8 %.', 'Accord Millet expiré.'],
   genere_par: 'regles',
+  semaine: 'S51',
+  chantiers: [],
 }
+const SITES = [
+  {
+    jour: 'mardi',
+    equipe: 'Bruno',
+    client: 'Mme Pasquier',
+    adresse: "Saint-Barthélemy-d'Anjou",
+    ouvrage: 'Baie coulissante alu 240',
+    heures_prevues: 6,
+  },
+  {
+    jour: 'vendredi',
+    equipe: 'Kevin + Théo',
+    client: 'SCI Les Tilleuls',
+    adresse: 'Beaucouzé',
+    ouvrage: 'Fenêtre PVC 2 vantaux',
+    heures_prevues: 16,
+  },
+  {
+    jour: 'vendredi',
+    equipe: 'Bruno',
+    client: 'M. Hamon',
+    adresse: 'Angers',
+    ouvrage: 'Porte d’entrée alu',
+    heures_prevues: null,
+  },
+]
 const SAMPLE_NOTICE = /Chiffres d’exemple/
+
+function getBriefUrls(fetchMock) {
+  return fetchMock.mock.calls
+    .map(([url]) => new URL(url))
+    .filter((url) => url.pathname === '/morning-brief')
+}
 
 function clickGenerate() {
   return userEvent.click(screen.getByRole('button', { name: 'Générer le brief' }))
@@ -66,5 +100,37 @@ describe('page Brief du matin', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent("Impossible de joindre l'API")
     await userEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
     expect(await screen.findByText(BRIEF.resume)).toBeInTheDocument()
+  })
+
+  it("indique qu'aucune pose n'est prévue dans la semaine en cours", async () => {
+    const fetchMock = mockApi({
+      '/morning-brief': { body: BRIEF },
+      '/kpis': { body: { origine: 'sql' } },
+    })
+    render(<MorningBrief />, { wrapper: MemoryRouter })
+    await clickGenerate()
+    const heading = await screen.findByRole('heading', { name: 'Chantiers de la semaine S51' })
+    expect(heading).toBeInTheDocument()
+    expect(screen.getByText('Aucune pose prévue cette semaine.')).toBeInTheDocument()
+    const briefUrl = getBriefUrls(fetchMock)[0]
+    expect(briefUrl.searchParams.has('semaine')).toBe(false)
+  })
+
+  it('régénère le brief pour la semaine choisie et liste ses chantiers', async () => {
+    const fetchMock = mockApi({
+      '/morning-brief': [{ body: BRIEF }, { body: { ...BRIEF, semaine: 'S49', chantiers: SITES } }],
+      '/kpis': { body: { origine: 'sql' } },
+    })
+    render(<MorningBrief />, { wrapper: MemoryRouter })
+    await clickGenerate()
+    await screen.findByText(BRIEF.resume)
+    await userEvent.selectOptions(screen.getByLabelText('Semaine des chantiers'), 'S49')
+    const heading = await screen.findByRole('heading', { name: 'Chantiers de la semaine S49' })
+    expect(heading).toBeInTheDocument()
+    expect(screen.getByText('Baie coulissante alu 240 · Mme Pasquier')).toBeInTheDocument()
+    expect(screen.getByText('Beaucouzé · Kevin + Théo · 16 h prévues')).toBeInTheDocument()
+    expect(screen.getByText('Angers · Bruno')).toBeInTheDocument()
+    const lastUrl = getBriefUrls(fetchMock).at(-1)
+    expect(lastUrl.searchParams.get('semaine')).toBe('S49')
   })
 })
