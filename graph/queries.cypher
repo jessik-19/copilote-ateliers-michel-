@@ -115,15 +115,19 @@ MATCH (p:ProduitCatalogue {ref_produit: 'VR-ELEC-SOMFY-09'}) SET p.alias = ['VR-
 
 // 3. Clients et Chantiers (note_01.txt à note_04.txt)
 UNWIND [
-  {client: 'M. Gaudin', id_ch: 'CHNT-GAUDIN-01', desc: 'Maison 1978, baie 240 alu RAL 7016 + dépose, fenêtre PVC 2v, 3 VR Somfy, accès jardin étroit', poseurs: 2, budget: null, alerte: '2 poseurs requis + majoration accès/dépose', src: 'note_01.txt'},
-  {client: 'M. Pasquier', id_ch: 'CHNT-PASQUIER-02', desc: 'Appartement 3e étage sans ascenseur, 4 fenêtres PVC 2v dont 1 cintrée hors catalogue (chiffrage spécial KPRO)', poseurs: 1, budget: 6000.0, alerte: '3e étage sans ascenseur (+15% pose) + fenêtre cintrée hors catalogue', src: 'note_02.txt'},
-  {client: 'SCI Tilleuls', id_ch: 'CHNT-TILLEULS-03', desc: '6 logements + 1 local commercial RDC (facturation en 2 fois), contact syndic manquant', poseurs: 2, budget: null, alerte: 'TVA 20% sur local commercial RDC + contact syndic manquant', src: 'note_03.txt'},
-  {client: 'M. Rouxel', id_ch: 'CHNT-ROUXEL-04', desc: 'Porte d entrée alu gris, conservation volets battants bois, cuisine reportée', poseurs: 1, budget: null, alerte: 'Cuisine reportée + vérifier forfait pose sur DV31', src: 'note_04.txt'}
+  {client: 'M. et Mme Gaudin', id_ch: 'CHNT-GAUDIN-01', adresse: null, annee: 1978, etage: 0, ascenseur: false, desc: 'Maison 1978, baie 240 alu RAL 7016 + dépose, fenêtre PVC 2v, 3 VR Somfy, accès jardin étroit', poseurs: 2, budget: null, alerte: '2 poseurs requis + majoration accès/dépose', src: 'note_01.txt'},
+  {client: 'Mme Pasquier', id_ch: 'CHNT-PASQUIER-02', adresse: null, annee: null, etage: 3, ascenseur: false, desc: 'Appartement 3e étage sans ascenseur, 4 fenêtres PVC 2v dont 1 cintrée hors catalogue (chiffrage spécial KPRO)', poseurs: 1, budget: 6000.0, alerte: '3e étage sans ascenseur (+15% pose) + fenêtre cintrée hors catalogue', src: 'note_02.txt'},
+  {client: 'SCI Les Tilleuls', id_ch: 'CHNT-TILLEULS-03', adresse: null, annee: null, etage: null, ascenseur: null, desc: '6 logements + 1 local commercial RDC (facturation en 2 fois), contact syndic manquant', poseurs: 2, budget: null, alerte: 'TVA 20% sur local commercial RDC + contact syndic manquant', src: 'note_03.txt'},
+  {client: 'M. Rouxel', id_ch: 'CHNT-ROUXEL-04', adresse: null, annee: null, etage: null, ascenseur: null, desc: 'Porte d entrée alu gris, conservation volets battants bois, cuisine reportée', poseurs: 1, budget: null, alerte: 'Cuisine reportée + vérifier forfait pose sur DV31', src: 'note_04.txt'}
 ] AS c
 MERGE (cl:Client {nom: c.client})
 SET cl.source_fichier = c.src
 MERGE (ch:Chantier {id_chantier: c.id_ch})
-SET ch.description = c.desc,
+SET ch.adresse = c.adresse,
+    ch.annee_construction = c.annee,
+    ch.etage = c.etage,
+    ch.ascenseur = c.ascenseur,
+    ch.description = c.desc,
     ch.nb_poseurs_requis = c.poseurs,
     ch.budget_max_ht = c.budget,
     ch.alerte_metier = c.alerte,
@@ -137,6 +141,7 @@ UNWIND [
   {num: 'DV31', client: 'M. Rouxel', montant: 17055.0, tva: 10.0, att: true, anom: 'Forfait pose oublié (Pose incluse ?)', src: 'devis_Tilleuls_2.pdf'}
 ] AS d
 MERGE (cl:Client {nom: d.client})
+ON CREATE SET cl.source_fichier = d.src
 MERGE (dev:Devis {num_devis: d.num})
 SET dev.montant_ht = d.montant,
     dev.taux_tva = d.tva,
@@ -178,11 +183,9 @@ MERGE (c)-[:PREVOIT_PRODUIT]->(p);
 MATCH (c:Chantier {id_chantier: 'CHNT-PASQUIER-02'}), (p:ProduitCatalogue {ref_produit: 'PVC-FEN-CONF-04'})
 MERGE (c)-[:PREVOIT_PRODUIT]->(p);
 
-MATCH (c:Chantier {id_chantier: 'CHNT-TILLEULS-03'}), (p:ProduitCatalogue {ref_produit: 'KL-FEN-ALU-01'})
-MERGE (c)-[:PREVOIT_PRODUIT {quantite: 12, note: '12 fenêtres alu 1 vantail (note_03.txt)'}]->(p);
-
-MATCH (c:Chantier {id_chantier: 'CHNT-TILLEULS-03'}), (p:ProduitCatalogue {ref_produit: 'KL-PORTE-ALU-03'})
-MERGE (c)-[:PREVOIT_PRODUIT {quantite: 6, note: '6 portes d entrée (note_03.txt)'}]->(p);
+// Note 03 : 12 fen alu 1v non rattachées à KL-FEN-ALU-01 (2 vantaux) — pas d'équivalent exact au catalogue
+MATCH (c:Chantier {id_chantier: 'CHNT-TILLEULS-03'}), (p:ProduitCatalogue {ref_produit: 'PVC-PORTE-FEN-05'})
+MERGE (c)-[:PREVOIT_PRODUIT {quantite: 6, note: '6 PE = 6 portes-fenêtres (note_03.txt)'}]->(p);
 
 MATCH (c:Chantier {id_chantier: 'CHNT-ROUXEL-04'}), (p:ProduitCatalogue {ref_produit: 'KL-PORTE-ALU-03'})
 MERGE (c)-[:PREVOIT_PRODUIT]->(p);
