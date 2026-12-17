@@ -32,6 +32,13 @@
   font-size: 1.2rem;
 }
 
+.quote-line-note {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
 .quote-line > .product-sketch {
   width: 70px;
   height: 70px;
