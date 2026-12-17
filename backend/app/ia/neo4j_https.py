@@ -3,6 +3,7 @@ import base64
 import json
 import os
 from urllib.parse import urlparse
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 
@@ -47,8 +48,17 @@ class Neo4jHTTPS:
     def run(self, statement, parameters=None):
         body = json.dumps({"statement": statement, "parameters": parameters or {}}).encode()
         req = Request(self.url, data=body, headers=self.headers, method="POST")
-        with urlopen(req, timeout=self.timeout) as r:
-            payload = json.load(r)
+        try:
+            with urlopen(req, timeout=self.timeout) as r:
+                payload = json.load(r)
+        except HTTPError as e:
+            # Le corps d'erreur Neo4j (code + message de requête) ne contient pas de secret.
+            try:
+                errs = json.loads(e.read().decode("utf-8", "replace")).get("errors") or []
+                detail = "; ".join(f"{x.get('code')}: {x.get('message')}" for x in errs)[:400]
+            except (ValueError, AttributeError):
+                detail = ""
+            raise Neo4jError(f"Neo4j HTTP {e.code} {detail}".strip()) from None
         if payload.get("errors"):
             raise Neo4jError("Erreur Neo4j")
         data = _unwrap(payload.get("data", {}))

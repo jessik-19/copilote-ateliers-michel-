@@ -73,6 +73,44 @@ def test_reponse_sourcee():
     assert "Art. 278-0 bis A CGI" in r.sources[0].reference
 
 
+DEVIS_FACT = [
+    {"code": "D2026-099", "libelle": "Devis D2026-099 (Mme Bertrand-Lemoine)", "reference": None,
+     "contenu": "Devis D2026-099 ; client Mme Bertrand-Lemoine ; taux tva appliqué=5.5; "
+                "attestation tva=non fournie; ",
+     "fichier": "devis_Bertrand_3.pdf", "onglet": "devis", "ligne": 1},
+    {"code": "FA5369", "libelle": "Facture FA5369 (MenuiZ'Ouest)", "reference": None,
+     "contenu": "Facture fournisseur FA5369 ; fournisseur MenuiZ'Ouest ; montant ht=1548.72; "
+                "remarques=voir avoir; ",
+     "fichier": "scan_DOC_20260452.jpg", "onglet": "facture", "ligne": 1},
+]
+
+
+def test_devis_attestation_non_fournie_retrouve():
+    r = engine(DEVIS_FACT).repondre("Le devis D2026-099 a-t-il une attestation TVA ?")
+    assert r.trouve and r.sources[0].code == "D2026-099"
+    assert "devis_Bertrand_3.pdf" in r.sources[0].reference
+
+
+def test_facture_voir_avoir_retrouvee():
+    r = engine(DEVIS_FACT).repondre("La facture FA5369 mentionne-t-elle un avoir ?")
+    assert r.trouve and r.sources[0].code == "FA5369"
+
+
+def test_cypher_couvre_devis_et_factures():
+    assert ":Devis" in g.CYPHER and ":FactureFournisseur" in g.CYPHER
+    assert ":A_RECU_DEVIS" in g.CYPHER and ":A_EMIS" in g.CYPHER and ":Chantier" in g.CYPHER
+
+
+def test_pluriel_et_accords():
+    assert g._mots("Où en sont nos accords-cadres fournisseurs et quelles remises ?") == \
+        ["accord", "cadre", "fournisseur", "remise"]
+
+
+def test_accords_pluriel_retrouve_les_accords():
+    r = engine().repondre("Quels sont les accords fournisseurs ?")
+    assert r.trouve and r.sources[0].code == "ACC-MILLET"
+
+
 def test_accord_millet_retrouve():
     r = engine().repondre("Quel est l'accord de Millet ?")
     assert r.trouve and r.sources[0].code == "ACC-MILLET"
@@ -107,7 +145,7 @@ def test_panne_neo4j_controlee_sans_fuite():
 
 def test_max_passages():
     rows = [dict(ROWS[1], code=f"A{i}") for i in range(12)]
-    assert len(g.Neo4jSearch(FakeClient(rows)).search("millet")) == g.MAX_PASSAGES
+    assert len(g.Neo4jSearch(FakeClient(rows)).search("millet")) == g.MAX_PAR_TYPE
 
 
 def _passages(n):
@@ -223,7 +261,7 @@ def test_live_cypher_provenance_complete():
     rows = Neo4jHTTPS.from_env().run(g.CYPHER)
     assert rows, "Graphe vide : exécuter graph/load_graph.py"
     for r in rows:
-        assert r["fichier"] and r["onglet"] and r["ligne"] is not None
+        assert r["fichier"]  # onglet/ligne absents sur Devis et FactureFournisseur (PDF/scans)
 
 
 @skip_live
@@ -251,3 +289,13 @@ def test_live_bout_en_bout():
     assert r.trouve and r.sources
     r = e.repondre("Quelle est la couleur du bureau de Bruno ?")
     assert r.trouve is False and r.reponse == g.REFUS
+
+
+def test_facture_sans_onglet_ni_ligne_et_doublons():
+    row = {"code": "F-1123", "libelle": "Facture F-1123 (MenuiZ'Ouest)", "reference": None,
+           "contenu": "Facture fournisseur F-1123 ; fournisseur MenuiZ'Ouest ; prix unitaire ht=1548.72; "
+                      "anomalie=Écart de prix unitaire BAIE ALU 240; ",
+           "fichier": "F-1123.pdf", "onglet": None, "ligne": None}
+    r = engine([row, dict(row)]).repondre("Quel prix MenuiZ'Ouest pour la baie alu 240 (F-1123) ?")
+    assert r.trouve and len(r.sources) == 1
+    assert r.sources[0].reference == "F-1123.pdf"
