@@ -32,3 +32,14 @@ def client():
     app.dependency_overrides[get_today] = lambda: AUJOURD_HUI
     yield TestClient(app, raise_server_exceptions=False)
     app.dependency_overrides.clear()
+
+
+@pytest.fixture(autouse=True)
+def sans_base(monkeypatch):
+    """Les tests ne dépendent jamais de Supabase : on lit data/clean/devis.csv."""
+    from app.services import activite
+
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    activite._charger_devis.cache_clear()
+    yield
+    activite._charger_devis.cache_clear()

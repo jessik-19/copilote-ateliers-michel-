@@ -1,7 +1,12 @@
 # Scripts
 
-- `clean_devis.py` : nettoie le suivi des devis -> `data/clean/devis.csv`
-- `clean_compta.py` : lit l'export compta (latin-1, `;`) -> `data/clean/compta.csv`
-- `load_sql.py` : charge `data/clean/` dans PostgreSQL
+- `clean_data.py` : nettoie les fichiers bruts de `data/raw/` -> `data/clean/*.csv`
+- `test_clean_data.py` : tests du nettoyage (`pytest scripts/`)
+- `load_sql.py` : recrée les tables (`sql/schema.sql`) et charge `data/clean/` dans PostgreSQL.
+  Lit `DATABASE_URL` dans le fichier `.env` à la racine (jamais committé).
 
+Ordre : `python scripts/clean_data.py` puis `python scripts/load_sql.py`.
 Chaque script se relance sans risque (idempotent).
+
+> Supabase : si le mot de passe contient `@`, `#`, `/`, `:` ou `?`, il faut l'encoder dans
+> `DATABASE_URL` (`@` devient `%40`, `#` devient `%23`).

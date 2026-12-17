@@ -18,10 +18,10 @@ interroge PostgreSQL (P1), le graphe Neo4j (P2) et le LLM (P3).
 | Route | Écran du front | État | Source actuelle | Qui branche la vraie source |
 | --- | --- | --- | --- | --- |
 | `GET /health` | — | Réel | — | — |
-| `GET /kpis` | Tableau de bord | Factice (`origine: "mock"`) | Valeurs fixes | P1 : `services/activite.py`, `get_kpis` |
+| `GET /kpis` | Tableau de bord | Réel (`origine: "sql"`, secours `"csv"`) | PostgreSQL (Supabase) | Fait (P1) |
 | `POST /ask` | Chat | Provisoire (accords seulement) | Excel du référentiel | P3 + P2 : `services/assistant.py`, `repondre` |
 | `POST /quotes/preview` | Formulaire de devis | Réel | Excel du référentiel | P2 : `services/referentiel.py` (Neo4j) |
-| `GET /alerts` | Bandeau d'alertes | Partiel (accords réels) | Excel du référentiel | P1 : `services/activite.py`, `get_devis_sans_reponse` |
+| `GET /alerts` | Bandeau d'alertes | Réel | Excel (accords) + PostgreSQL (devis sans réponse) | Fait (P1) |
 | `GET /morning-brief` | Résumé du matin | Réel (règles) | /kpis + /alerts | P3 peut reformuler par LLM |
 
 ## Pour brancher votre partie (P1, P2, P3)

@@ -8,7 +8,7 @@ Documentation interactive, avec des exemples à tester : `http://localhost:8000/
 | Route | Rôle | État au 14/12 | Qui branche la vraie source |
 | --- | --- | --- | --- |
 | `GET /health` | API en ligne, référentiel chargé | réel | — |
-| `GET /kpis` | Indicateurs du tableau de bord | réel, sur les devis nettoyés (`origine: "csv"`) | P1 : passer `_charger_devis` sur Supabase |
+| `GET /kpis` | Indicateurs du tableau de bord | réel : base Supabase (`origine: "sql"`), secours sur les devis nettoyés (`"csv"`) | — |
 | `POST /ask` | Question au référentiel, réponse + sources | provisoire (accords seulement, sinon `trouve: false`) | P3 + P2 : `services/assistant.py`, `repondre` |
 | `POST /quotes/preview` | Pré-devis chiffré, statut `a_valider` | réel, sur le référentiel Excel | P2 : `services/referentiel.py` passe sur Neo4j |
 | `GET /alerts` | Accords qui expirent, devis sans réponse | réel (accords + devis en attente > 10 jours) | — |
@@ -55,10 +55,11 @@ Chaque ligne liste ses `sources` et les `mentions_obligatoires` à reprendre sur
 - Arrondi au centime, au demi supérieur, sur chaque montant de ligne.
 - Les hypothèses retenues sont renvoyées dans le champ `hypotheses` et doivent figurer dans les limites du README.
 
-## Définitions des indicateurs (à confirmer par P1)
+## Définitions des indicateurs (validées par P1)
 
 - **Devis en cours** : statut « en attente ».
-- **Taux de transformation** : signés ÷ (signés + perdus). Les devis « en attente », « à refaire » et
-  « inconnu » ne sont pas encore tranchés et n'entrent pas dans le calcul. Sur les données nettoyées : 30 ÷ 37 = 81,1 %.
+- **Taux de transformation** : signés ÷ (signés + perdus + en attente). Un devis en attente n'est pas signé :
+  l'exclure gonflerait le taux. Les devis « à refaire » et « inconnu » sont exclus.
+  Sur les données nettoyées : 30 ÷ 67 = 44,8 %.
 - **Devis sans réponse** : statut « en attente » et date du devis antérieure de plus de 10 jours
   (pas de date d'envoi distincte dans les données).

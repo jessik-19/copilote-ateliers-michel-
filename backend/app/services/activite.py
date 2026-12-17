@@ -1,13 +1,14 @@
 """Activité de Bruno : devis et indicateurs (rôle P1).
 
-Source actuelle : les devis nettoyés par P1, dans data/clean/devis.csv.
-Quand la base Supabase sera remplie, P1 remplace le corps de `_charger_devis` par une
-requête SQL : les fonctions publiques, les routes et le front ne changent pas.
+Source : la base PostgreSQL (Supabase) chargée par scripts/load_sql.py.
+Sans DATABASE_URL (tests, CI) ou si la base ne répond pas, on lit les devis nettoyés
+de data/clean/devis.csv : les chiffres sont les mêmes, seule `origine` change.
 
-Définitions des indicateurs (à confirmer par P1) :
+Définitions des indicateurs (validées par P1) :
 - devis en cours        = statut « en attente »
-- taux de transformation = signés / (signés + perdus) ; les devis en attente,
-  « à refaire » ou « inconnu » ne sont pas encore tranchés et n'entrent pas dans le calcul
+- taux de transformation = signés / (signés + perdus + en attente). Un devis en attente
+  n'est pas encore signé : l'exclure gonflerait le taux (81,1 % au lieu de 44,8 %).
+  Les devis « à refaire » et « inconnu » sont exclus : on ne sait pas comment ils ont fini.
 - devis sans réponse    = statut « en attente » et date du devis antérieure de plus de 10 jours
   (la table n'a pas de date d'envoi distincte : on prend la date du devis)
 """
@@ -17,9 +18,14 @@ from decimal import ROUND_HALF_UP, Decimal
 from functools import lru_cache
 from pathlib import Path
 
-import pandas as pd
+import logging
 
-from app import schemas
+import pandas as pd
+import psycopg
+
+from app import db, schemas
+
+logger = logging.getLogger("copilote")
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEVIS_CSV = REPO_ROOT / "data" / "clean" / "devis.csv"
@@ -29,14 +35,60 @@ class DonneesIndisponibles(Exception):
     """Le fichier des devis est introuvable ou illisible."""
 
 
-@lru_cache(maxsize=1)
-def _charger_devis() -> pd.DataFrame:
+SQL_DEVIS = """
+SELECT d.numero, c.nom AS client, d.ville, d.date_devis, d.montant_ht, d.taux_tva,
+       d.statut, d.nb_relances, d.remarque
+FROM devis d JOIN client c ON c.id = d.client_id;
+"""
+
+
+def _lire_sql() -> pd.DataFrame:
+    """Devis lus dans PostgreSQL, avec les mêmes colonnes que data/clean/devis.csv."""
+    with db.curseur() as cur:
+        cur.execute(SQL_DEVIS)
+        colonnes = [col.name for col in cur.description]
+        devis = pd.DataFrame(cur.fetchall(), columns=colonnes)
+    devis["date_devis"] = pd.to_datetime(devis["date_devis"])
+    devis["montant_ht"] = devis["montant_ht"].astype(float)
+    return devis
+
+
+def _lire_csv() -> pd.DataFrame:
+    """Devis lus dans le fichier nettoyé (secours sans base)."""
     chemin = Path(os.getenv("DEVIS_PATH", DEVIS_CSV))
     if not chemin.exists():
         raise DonneesIndisponibles(f"Devis introuvables : {chemin}")
-    devis = pd.read_csv(chemin, parse_dates=["date_devis"])
+    return pd.read_csv(chemin, parse_dates=["date_devis"])
+
+
+@lru_cache(maxsize=1)
+def _charger_devis() -> tuple[pd.DataFrame, str]:
+    """Renvoie (devis, origine) : origine vaut "sql" ou "csv".
+
+    Les données de Bruno ne changent pas pendant que l'API tourne : on les lit une fois.
+    """
+    devis, origine = None, "csv"
+    if db.est_configuree():
+        try:
+            devis, origine = _lire_sql(), "sql"
+        except psycopg.Error:
+            logger.exception("Base SQL injoignable : lecture de data/clean/devis.csv")
+    if devis is None:
+        devis = _lire_csv()
     devis["statut"] = devis["statut"].fillna("inconnu")
-    return devis
+    return devis, origine
+
+
+def taux_transformation(nb_signes: int, nb_decides: int) -> Decimal:
+    """Pourcentage de signés parmi les devis signés, perdus ou en attente (1 décimale).
+
+    >>> taux_transformation(30, 67)
+    Decimal('44.8')
+    """
+    if nb_decides == 0:
+        return Decimal(0)
+    return (Decimal(100 * nb_signes) / Decimal(nb_decides)).quantize(
+        Decimal("0.1"), rounding=ROUND_HALF_UP)
 
 
 def _montant(serie: pd.Series) -> Decimal:
@@ -44,13 +96,11 @@ def _montant(serie: pd.Series) -> Decimal:
 
 
 def get_kpis() -> schemas.KpisResponse:
-    devis = _charger_devis()
+    devis, origine = _charger_devis()
     en_attente = devis[devis["statut"] == "en attente"]
     signes = devis[devis["statut"] == "signé"]
     perdus = devis[devis["statut"] == "perdu"]
-    tranches = len(signes) + len(perdus)
-    taux = Decimal(0) if tranches == 0 else (
-        Decimal(100 * len(signes)) / Decimal(tranches)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+    taux = taux_transformation(len(signes), len(signes) + len(perdus) + len(en_attente))
     annees = sorted(devis["date_devis"].dt.year.dropna().astype(int).unique())
     return schemas.KpisResponse(
         devis_en_cours=len(en_attente),
@@ -59,7 +109,7 @@ def get_kpis() -> schemas.KpisResponse:
         ca_signe_ht=_montant(signes["montant_ht"]),
         nb_devis=len(devis),
         periode="-".join(str(a) for a in (annees[:1] + annees[-1:] if len(annees) > 1 else annees)) or "—",
-        origine="csv",
+        origine=origine,
     )
 
 
@@ -68,7 +118,7 @@ def get_devis_sans_reponse(aujourd_hui: date, jours: int = 10) -> list[dict]:
 
     Format : [{"numero": "D2026-002", "client": "...", "date_envoi": date}].
     """
-    devis = _charger_devis()
+    devis, _ = _charger_devis()
     limite = pd.Timestamp(aujourd_hui - timedelta(days=jours))
     anciens = devis[(devis["statut"] == "en attente") & (devis["date_devis"] < limite)]
     anciens = anciens.sort_values("date_devis")
