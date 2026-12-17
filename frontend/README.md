@@ -35,7 +35,7 @@ Les tests sont dans `tests/`. Ils remplacent l'API par de fausses réponses : pa
 | `/question` | Référentiel : `POST /ask`, réponse avec ses sources | #18 |
 | `/pre-devis` | Pré-devis : formulaire, aperçu calculé par `POST /quotes/preview`, validation par Bruno | #19 |
 | `/alertes` | Alertes lues dans `GET /alerts`, de la plus urgente à la moins urgente | #19 |
-| `/brief` | Brief du matin : `GET /morning-brief`, à la demande | #19 |
+| `/brief` | Brief du matin : `GET /morning-brief`, à la demande, avec les chantiers de la semaine choisie | #19 |
 
 ### Comportement des écrans
 
@@ -46,6 +46,7 @@ Les tests sont dans `tests/`. Ils remplacent l'API par de fausses réponses : pa
 - **Pré-devis** : le front ne calcule aucun montant. Modifier le formulaire efface l'aperçu, pour ne jamais valider un prix périmé. L'impression n'est possible qu'après le clic sur « Valider ».
 - **Validation du pré-devis** : elle reste à l'écran. Rien n'est envoyé au client ni enregistré, car l'API n'a pas de route pour cela.
 - **Liste des produits** : `src/data/products.js` reprend les références et désignations du référentiel, sans les prix. Elle est à mettre à jour à la main si le référentiel change.
+- **Chantiers de la semaine** : le brief liste les poses de la semaine (`semaine`, `chantiers`). Sans choix, l'API prend la semaine en cours ; une fois le brief affiché, changer de semaine le régénère.
 - **Brief du matin** : il affiche aussi le bandeau « Chiffres d'exemple », d'après le champ `origine` de `GET /kpis`.
 - **Filtres du tableau de bord** : pas encore disponibles, `GET /kpis` n'accepte aucun paramètre.
 
