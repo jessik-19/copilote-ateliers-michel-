@@ -1,0 +1,191 @@
+.quote-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quote-site,
+.quote-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.quote-site legend,
+.quote-line legend {
+  padding: 0 0.4rem;
+  font-weight: 700;
+}
+
+.field {
+  display: grid;
+  flex: 1 1 180px;
+  gap: 0.3rem;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field-wide {
+  flex-basis: 320px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #9fb3c8;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+}
+
+.quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.button-secondary {
+  border: 1px solid #1b3a57;
+  background: #fff;
+  color: #1b3a57;
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: #e6edf4;
+}
+
+.quote-preview {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.quote-preview h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.quote-preview h3 {
+  font-size: 1rem;
+}
+
+.quote-status {
+  font-weight: 700;
+  color: #94500c;
+}
+
+.quote-validated {
+  color: #147d64;
+}
+
+.quote-warnings {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #cb6e17;
+  border-radius: 6px;
+  background: #fff8e6;
+}
+
+.quote-warnings ul {
+  margin: 0.25rem 0 0;
+}
+
+.quote-table {
+  overflow-x: auto;
+}
+
+.quote-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.quote-table th,
+.quote-table td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid #d9e2ec;
+  text-align: right;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.quote-table th:first-child {
+  min-width: 200px;
+  text-align: left;
+  white-space: normal;
+}
+
+.quote-table small {
+  display: block;
+  font-weight: 400;
+  color: #616e7c;
+}
+
+.quote-totals {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: end;
+  gap: 0.25rem 1.5rem;
+}
+
+.quote-totals dd {
+  margin: 0;
+  text-align: right;
+}
+
+.quote-totals dt:last-of-type,
+.quote-totals dd:last-of-type {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.quote-hint {
+  margin: 0;
+  color: #616e7c;
+}
+
+/* À l'impression, seul le pré-devis reste visible. */
+@media print {
+  .header,
+  .no-print {
+    display: none;
+  }
+
+  .content {
+    max-width: none;
+    padding: 0;
+  }
+
+  .quote-preview {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .quote-table {
+    overflow: visible;
+    font-size: 0.8rem;
+  }
+}

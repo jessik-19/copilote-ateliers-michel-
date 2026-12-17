@@ -1,4 +1,5 @@
 import { ErrorMessage, Loading } from '../components/RequestStates.jsx'
+import SampleDataNotice from '../components/SampleDataNotice.jsx'
 import { useApi } from '../hooks/useApi.js'
 import './Dashboard.css'
 
@@ -31,12 +32,7 @@ function KpiGrid({ kpis }) {
       <p className="period">
         Période : {kpis.periode} · {numberFormat.format(kpis.nb_devis)} devis au total
       </p>
-      {/* 'mock' : l'API renvoie des valeurs d'exemple tant que la base SQL n'est pas branchée. */}
-      {kpis.origine === 'mock' && (
-        <p className="notice" role="note">
-          Chiffres d’exemple : la base des devis n’est pas encore branchée.
-        </p>
-      )}
+      <SampleDataNotice source={kpis.origine} />
       <div className="kpi-grid">
         <KpiCard
           title="Devis en cours"

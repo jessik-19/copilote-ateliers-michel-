@@ -13,6 +13,14 @@ npm run dev                  # http://localhost:5173
 
 Autres commandes : `npm run build` (dossier `dist/`), `npm run preview`, `npm run lint`.
 
+## Tests unitaires
+
+```bash
+npm test
+```
+
+Les tests sont dans `tests/`. Ils remplacent l'API par de fausses réponses : pas besoin de lancer le backend.
+
 ## API
 
 - L'URL vient de `VITE_API_URL` (en ligne : https://copilote-michel-api.onrender.com).
@@ -25,9 +33,9 @@ Autres commandes : `npm run build` (dossier `dist/`), `npm run preview`, `npm ru
 | --- | --- | --- |
 | `/` | Tableau de bord : 4 indicateurs lus dans `GET /kpis` | #18 |
 | `/question` | Question au référentiel : `POST /ask`, réponse avec ses sources | #18 |
-| `/pre-devis` | Pré-devis (validation par Bruno) | #19 |
-| `/alertes` | Alertes | #19 |
-| `/brief` | Brief du matin | #19 |
+| `/pre-devis` | Pré-devis : formulaire, aperçu calculé par `POST /quotes/preview`, validation par Bruno | #19 |
+| `/alertes` | Alertes lues dans `GET /alerts`, de la plus urgente à la moins urgente | #19 |
+| `/brief` | Brief du matin : `GET /morning-brief`, à la demande | #19 |
 
 ### Comportement des écrans
 
@@ -35,6 +43,10 @@ Autres commandes : `npm run build` (dossier `dist/`), `npm run preview`, `npm ru
 - **Écrans en lecture seule** : le hook `src/hooks/useApi.js` appelle une route GET et renvoie `status`, `data`, `error` et `reload`.
 - **Tableau de bord** : un bandeau « Chiffres d'exemple » s'affiche tant que l'API renvoie `origine: "mock"`. Il disparaît avec les données SQL (`origine: "sql"`).
 - **Question** : si l'API renvoie `trouve: false`, l'écran affiche « Information absente du référentiel ». Une question doit faire entre 3 et 500 caractères.
+- **Pré-devis** : le front ne calcule aucun montant. Modifier le formulaire efface l'aperçu, pour ne jamais valider un prix périmé. L'impression n'est possible qu'après le clic sur « Valider ».
+- **Validation du pré-devis** : elle reste à l'écran. Rien n'est envoyé au client ni enregistré, car l'API n'a pas de route pour cela.
+- **Liste des produits** : `src/data/products.js` reprend les références et désignations du référentiel, sans les prix. Elle est à mettre à jour à la main si le référentiel change.
+- **Brief du matin** : il affiche aussi le bandeau « Chiffres d'exemple », d'après le champ `origine` de `GET /kpis`.
 - **Filtres du tableau de bord** : pas encore disponibles, `GET /kpis` n'accepte aucun paramètre.
 
 ## Déploiement Vercel
