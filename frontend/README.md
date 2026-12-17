@@ -25,7 +25,6 @@ Les tests sont dans `tests/`. Ils remplacent l'API par de fausses réponses : pa
 
 - L'URL vient de `VITE_API_URL` (en ligne : https://copilote-michel-api.onrender.com).
 - Tous les appels passent par `src/api/client.js` : il lit le format d'erreur `{"error": {"code", "message"}}` et attend jusqu'à 90 s, car l'API gratuite sur Render peut mettre ~1 min à se réveiller.
-- L'en-tête affiche l'état de `GET /health`.
 
 ## Écrans
 
