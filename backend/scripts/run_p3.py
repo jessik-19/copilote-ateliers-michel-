@@ -174,13 +174,53 @@ def cmd_questions(argv):
           f"{len(lignes) - nb_trouve} refusée(s).")
 
 
+def cmd_agent(argv):
+    """P3-03 : pose des messages à l'agent (choix d'outil, exécution, réponse). Prix, KPI et alertes : services de P4 (--simule pour les simuler)."""
+    ap = argparse.ArgumentParser(prog="run_p3.py agent")
+    ap.add_argument("message", nargs="*", help="un ou plusieurs messages entre guillemets")
+    ap.add_argument("--interactif", action="store_true", help="saisir les messages un à un")
+    ap.add_argument("--pause", type=float, default=0, help="secondes entre deux messages (limite Groq)")
+    ap.add_argument("--simule", action="store_true", help="prix, KPI et alertes simulés (par défaut : services de P4)")
+    a = ap.parse_args(argv)
+    if not (os.getenv("GROQ_API_KEY") or os.getenv("LLM_API_KEY")):
+        sys.exit("Variable manquante : GROQ_API_KEY (ou LLM_API_KEY)")
+    from app.ia.orchestrateur import get_orchestrateur
+
+    agent = get_orchestrateur(simule=a.simule)
+
+    def traiter(msg):
+        r = agent.repondre(msg)
+        print(f"\n> {msg}\n  outil={r.outil} statut={r.statut}" + (f" code={r.code}" if r.code else ""))
+        print(f"  {r.reponse}")
+        for src in r.sources:
+            print("  source : " + " | ".join(x for x in (src.get("code"), src.get("libelle"), src.get("reference")) if x))
+
+    if a.interactif or not a.message:
+        try:
+            while True:
+                m = input("\nMessage (q = quitter)\n> ").strip()
+                if m.lower() in ("q", "quit", "exit"):
+                    break
+                if m:
+                    traiter(m)
+        except (KeyboardInterrupt, EOFError):
+            print()
+        return
+    for i, m in enumerate(a.message):
+        if i and a.pause:
+            time.sleep(a.pause)
+        traiter(m)
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if not argv or argv[0] in ("-h", "--help") or argv[0] not in ("questions", "notes"):
+    if not argv or argv[0] in ("-h", "--help") or argv[0] not in ("questions", "notes", "agent"):
         print(__doc__)
         return
     if argv[0] == "questions":
         cmd_questions(argv[1:])
+    elif argv[0] == "agent":
+        cmd_agent(argv[1:])
     else:
         import check_extraction_live
         check_extraction_live.main(argv[1:])

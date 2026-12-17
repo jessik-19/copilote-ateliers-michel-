@@ -31,7 +31,9 @@ Règles qui ne bougent pas :
 | `agent.py` | Classe mère `Agent` : configuration par env, chargement du prompt, appel chat/completions, erreurs lisibles, `temperature=0` |
 | `llm.py` | `GroqLLM(Agent)` : agent GraphRAG, ne contient que sa méthode `answer` |
 | `extraction.py` | P3-02 : `extract_chantier_note(note)` (note libre -> fiche structurée), validation par le code, `to_quote_request(fiche)` vers le contrat `/quotes/preview` |
-| `prompts/` | Prompts des agents en fichiers `.txt` (`graphrag.txt`, `extraction_notes.txt`), chargés par `load_prompt(nom)` |
+| `prompts/` | Prompts des agents en fichiers `.txt` (`graphrag.txt`, `extraction_notes.txt`, `agent_outils.txt`), chargés par `load_prompt(nom)` |
+| `outils.py` | P3-03 : les 4 outils (`search_graph`, `calculate_price`, `get_kpis`, `get_alerts`), validation des arguments, adaptateurs simulés V1 ; `outils_par_defaut(...)` |
+| `orchestrateur.py` | P3-03 : `Orchestrateur.repondre(message)` : le LLM choisit un outil, le code l'exécute et rédige la réponse ; `get_orchestrateur()` |
 | `graphrag.py` | Requête Cypher fixe, recherche lexicale pondérée, appel du LLM, construction de `AskResponse` ; point d'entrée `get_engine().repondre(question)` |
 | `../../scripts/check_graphrag_live.py` | Vérification manuelle sur la vraie base |
 | `../../tests/test_p3_graphrag.py` | Tests hors ligne et tests live |
@@ -103,6 +105,21 @@ Questions de contrôle :
 - `Quel taux TVA indique RGE-FEN-01 ?` : réponse sourcée sur `Regles_RGE_2026`
 - `Quelle est la couleur du bureau de Bruno ?` : refus (`trouve: false`)
 
+## Agent et outils (P3-03)
+
+```
+message -> SelecteurOutil (LLM, JSON, température 0) -> validation par le code -> outil -> réponse rédigée en code
+```
+
+- Le LLM choisit seulement un outil. Le message de l'utilisateur est transmis par le code, tel quel : le LLM ne peut pas le réécrire. Aucun prix, taux ou total ne passe par le LLM.
+- Choix illisible ou outil inventé : repli sur `search_graph`, qui refuse sans source. Choix `aucun` : refus hors périmètre.
+- `calculate_price` enchaîne l'extraction de la note (P3-02), `to_quote_request` puis le calcul. S'il manque une valeur obligatoire (âge du logement, produit chiffrable...), aucun prix n'est calculé : statut `needs_info`.
+- Statuts renvoyés : `answered`, `no_source`, `needs_info`, `refused`, `error` (avec `code` : `LLM_UNAVAILABLE`, `TOOL_FAILED`, `NO_TOOL`...).
+- `get_orchestrateur()` branche les services de P4 : `pricing.chiffrer` (prix), `tableau.get_kpis` (KPI, périodes `2026`, `2026-T4`, `2026-11`) et `alerts.lister` (alertes). `get_orchestrateur(simule=True)` et `outils_par_defaut()` utilisent des adaptateurs simulés (`origine: "simule"`), pour les tests hors ligne.
+- Autre source : `Orchestrateur(SelecteurOutil(), outils_par_defaut(prix=..., kpis=..., alertes=...))` ; chaque fonction renvoie un dict ou un modèle Pydantic.
+
+Essai manuel : `python scripts/run_p3.py agent "Quelles alertes en cours ?"` ou `--interactif` (`--simule` pour des données simulées).
+
 ## Avancement
 
 | Tâche | État |
@@ -110,11 +127,12 @@ Questions de contrôle :
 | P3-01 GraphRAG : questions au référentiel | Fonctionne sur la base P2 réelle (42 fiches citables, 0 sans provenance) ; à brancher dans `assistant.py` après revue |
 | Passage des 10 questions de Bruno (avec P2) | À faire |
 | P3-02 Extraction des notes de chantier | Code et tests hors ligne écrits ; à vérifier en live sur les 4 notes (`scripts/check_extraction_live.py`) et à valider par Ange Muriel |
-| P3-03 Agent : appels d'outils | À faire |
+| P3-03 Agent : appels d'outils | Orchestrateur branché sur pricing, tableau et alerts de P4 ; tests hors ligne écrits ; à vérifier en live (voir « Agent et outils ») |
 | P3-04 Brief du matin reformulé par LLM | À faire |
 
 ## Limites connues
 
+- Agent : un seul outil par message (pas d'enchaînement de plusieurs outils) ; le calcul de prix n'est lancé que si l'extraction de la note est complète.
 - La recherche est lexicale (mots de la question retrouvés dans les fiches), pas sémantique : une question formulée avec des mots absents du référentiel peut ne rien retrouver et être refusée.
 - La requête parcourt au plus 100 fiches : adapté à ce petit référentiel, à remplacer par des requêtes indexées si le volume grandit.
 - Aucune relation `S_APPLIQUE_A` n'est exploitée : le module ne déduit pas qu'une règle s'applique à un chantier précis ; il restitue ce que contiennent les fiches.
