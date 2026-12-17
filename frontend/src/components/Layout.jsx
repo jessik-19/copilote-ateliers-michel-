@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet } from 'react-router-dom'
 import ApiStatus from './ApiStatus.jsx'
 import './Layout.css'
 
@@ -36,9 +36,6 @@ function Layout() {
           ))}
         </nav>
         <ApiStatus />
-        <Link className="button header-action" to="/pre-devis">
-          Nouveau pré-devis
-        </Link>
       </header>
       <div className="ruler no-print" aria-hidden="true" />
       <main className="content">
