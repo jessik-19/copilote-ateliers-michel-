@@ -3,6 +3,27 @@
   font-size: 1.2rem;
 }
 
+.dashboard-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.8rem 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.dashboard-filters label {
+  display: grid;
+  flex: 0 1 260px;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+/* Les anciennes valeurs restent visibles, estompées, le temps que les nouvelles arrivent. */
+.is-updating {
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
 .dashboard-period {
   color: var(--muted);
 }
@@ -35,6 +56,12 @@
 
 .quick-question .button {
   margin-top: 0.8rem;
+}
+
+@media (max-width: 700px) {
+  .dashboard-filters label {
+    flex-basis: 100%;
+  }
 }
 
 @media (max-width: 900px) {

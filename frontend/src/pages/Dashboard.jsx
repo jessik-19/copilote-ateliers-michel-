@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import AlertItem from '../components/AlertItem.jsx'
+import DashboardFilters from '../components/DashboardFilters.jsx'
 import KpiWindow from '../components/KpiWindow.jsx'
 import { ErrorMessage, Loading } from '../components/RequestStates.jsx'
 import SampleDataNotice from '../components/SampleDataNotice.jsx'
 import { useApi } from '../hooks/useApi.js'
 import { isQuoteAlert, sortAlerts } from '../utils/alerts.js'
+import { withQuery } from '../utils/period.js'
 import { QUESTION_MAX_LENGTH, QUESTION_MIN_LENGTH } from '../utils/question.js'
 import './Dashboard.css'
 
@@ -23,9 +25,9 @@ function getPendingText(count) {
 }
 
 // Les noms des champs de `kpis` sont ceux renvoyés par GET /kpis.
-function KpiSection({ kpis }) {
+function KpiSection({ kpis, isUpdating }) {
   return (
-    <>
+    <div className={isUpdating ? 'is-updating' : undefined} aria-busy={isUpdating}>
       <p className="dashboard-summary">{getPendingText(kpis.devis_en_cours)}</p>
       <SampleDataNotice source={kpis.origine} />
       <KpiWindow
@@ -46,7 +48,7 @@ function KpiSection({ kpis }) {
       <p className="dashboard-period">
         Période : {kpis.periode} · {numberFormat.format(kpis.nb_devis)} devis au total
       </p>
-    </>
+    </div>
   )
 }
 
@@ -119,13 +121,16 @@ function QuickQuestion() {
 }
 
 function Dashboard() {
-  const { status, data, error, reload } = useApi('/kpis')
+  const [filters, setFilters] = useState({ period: '', client: '' })
+  const kpisPath = withQuery('/kpis', { periode: filters.period, client: filters.client })
+  const { status, data, error, isUpdating, reload } = useApi(kpisPath)
   return (
     <>
       <h1>Bonjour Bruno</h1>
+      <DashboardFilters period={filters.period} client={filters.client} onChange={setFilters} />
       {status === 'loading' && <Loading text="Chargement des indicateurs…" />}
       {status === 'error' && <ErrorMessage error={error} onRetry={reload} />}
-      {status === 'success' && <KpiSection kpis={data} />}
+      {status === 'success' && <KpiSection kpis={data} isUpdating={isUpdating} />}
       <div className="dashboard-panels">
         <AlertsPreview />
         <QuickQuestion />
