@@ -141,6 +141,7 @@ UNWIND [
   {num: 'DV31', client: 'M. Rouxel', montant: 17055.0, tva: 10.0, att: true, anom: 'Forfait pose oublié (Pose incluse ?)', src: 'devis_Tilleuls_2.pdf'}
 ] AS d
 MERGE (cl:Client {nom: d.client})
+ON CREATE SET cl.source_fichier = d.src
 MERGE (dev:Devis {num_devis: d.num})
 SET dev.montant_ht = d.montant,
     dev.taux_tva = d.tva,
