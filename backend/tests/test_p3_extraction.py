@@ -116,7 +116,8 @@ def test_informations_manquantes_completees_par_le_code():
 # ---------- garde-fous : rien d'inventé ----------
 def test_client_invente_rejete():
     brut = dict(BRUT["note_04"], client="Dupont")
-    f = extracteur(brut).extraire(NOTES["note_04"])
+    note = NOTES["note_04"].replace("Rouxel", "mémo")  # aucun client connu dans la note
+    f = extracteur(brut).extraire(note)
     assert f["client"] is None and "nom du client" in f["informations_manquantes"]
 
 
@@ -302,3 +303,49 @@ def test_to_quote_request_usage_mixte_bloque():
 def test_to_quote_request_note_04_bloquee_age():
     r = ex.to_quote_request(extracteur(BRUT["note_04"]).extraire(NOTES["note_04"]))
     assert not r["pret"] and r["bloquants"] == ["âge du logement"]
+
+
+# ---------- garde-fous ajoutés après les essais en live (le LLM varie d'un essai à l'autre)
+def _brut(**kw):
+    base = {"client": None, "annee_construction": None, "age_logement_ans": None, "usage": "logement",
+            "etage": None, "ascenseur": None, "hyper_centre": None, "date_visite": None, "ville_chantier": None,
+            "lignes": [], "informations_manquantes": [], "remarques": None}
+    base.update(kw)
+    return base
+
+
+def test_maison_vaut_etage_zero_meme_si_le_llm_oublie():
+    f = ex.normaliser(_brut(), NOTES["note_01"], CATALOGUE, CLIENTS)
+    assert f["etage"] == 0
+    f = ex.normaliser(_brut(), "appart 2e étage, maison voisine", CATALOGUE, CLIENTS)
+    assert f["etage"] is None  # un étage est écrit : pas de supposition
+
+
+def test_client_oublie_par_le_llm_retrouve_dans_la_base():
+    f = ex.normaliser(_brut(client=None), NOTES["note_04"], CATALOGUE, CLIENTS)
+    assert f["client"] == "M. Rouxel"
+
+
+def test_client_oublie_mais_ambigu_reste_vide():
+    f = ex.normaliser(_brut(client=None), "visite Gaudin 14/10", CATALOGUE, ["M. Gaudin", "M. et Mme Gaudin"])
+    assert f["client"] is None
+
+
+def test_volets_a_garder_ne_sont_pas_une_ligne():
+    brut = _brut(lignes=[
+        {"ref_produit": "KL-PORTE-ALU-03", "quantite": 1, "depose_totale": None, "description": None},
+        {"ref_produit": None, "quantite": None, "depose_totale": None, "description": "volet battant en bois"}])
+    f = ex.normaliser(brut, NOTES["note_04"], CATALOGUE, CLIENTS)
+    assert [l["ref_produit"] for l in f["lignes"]] == ["KL-PORTE-ALU-03"]
+    assert any("à conserver" in i and "volet battant" in i for i in f["informations_manquantes"])
+
+
+def test_ligne_sans_quantite_non_conservee_reste_une_ligne():
+    brut = _brut(lignes=[{"ref_produit": None, "quantite": None, "depose_totale": None,
+                          "description": "volet battant en bois"}])
+    f = ex.normaliser(brut, "mémo : refaire les volets battants en bois", CATALOGUE, CLIENTS)
+    assert len(f["lignes"]) == 1
+
+
+def test_prompt_exige_le_materiau_pour_l_exception():
+    assert "matériau doit être écrit dans la note" in load_prompt("extraction_notes")
