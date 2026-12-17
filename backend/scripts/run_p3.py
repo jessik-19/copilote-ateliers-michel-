@@ -17,6 +17,7 @@ Fichier de questions : une question par ligne, optionnellement suivie de « || r
 les lignes vides et celles qui commencent par # sont ignorées.
 """
 import argparse
+import re
 import os
 import sys
 import time
@@ -47,6 +48,16 @@ def lire_questions(chemin):
     for ligne in texte.splitlines():
         ligne = ligne.strip()
         if not ligne or ligne.startswith("#"):
+            continue
+        if ligne.startswith("|"):  # ligne d'un tableau markdown : | n | question | attendu | source | ...
+            cases = [c.strip() for c in re.split(r"(?<!\\)\|", ligne.strip("|"))]
+            if len(cases) < 2 or not cases[0].isdigit():
+                continue  # en-tête et séparateur ignorés
+            attendu = cases[2].replace("\\|", "|") if len(cases) > 2 else ""
+            source = cases[3].replace("\\|", "|") if len(cases) > 3 else ""
+            if attendu and source:
+                attendu += f" [source attendue : {source}]"
+            questions.append((cases[1].replace("\\|", "|"), attendu))
             continue
         question, _, attendu = ligne.partition("||")
         questions.append((question.strip(), attendu.strip()))
@@ -96,6 +107,7 @@ def cmd_questions(argv):
     ap.add_argument("--fichier", help="fichier de questions (une par ligne, « || attendu » facultatif)")
     ap.add_argument("--interactif", action="store_true", help="saisir les questions une à une")
     ap.add_argument("--pause", type=float, default=0, help="secondes entre deux questions (limite Groq)")
+    ap.add_argument("--debug", action="store_true", help="affiche les passages envoyés au LLM")
     ap.add_argument("--out", help="écrit un tableau Markdown (par exemple ../docs/questions-test.md)")
     a = ap.parse_args(argv)
 
@@ -125,6 +137,13 @@ def cmd_questions(argv):
             print(f"\n(pause {a.pause:g} s)")
             time.sleep(a.pause)
         n += 1
+        if a.debug:
+            try:
+                from app.ia import graphrag
+                for n, p in enumerate(graphrag.get_engine().search.search(question), 1):
+                    print(f"    [{n}] ({p.type}) {p.code} : {p.contenu[:110]}")
+            except Exception as e:  # le debug ne doit jamais bloquer le test
+                print(f"    (debug indisponible : {type(e).__name__})")
         reponse, trouve, sources = poser(question, assistant)
         afficher(n, question, attendu, reponse, trouve, sources)
         if "indisponible" in reponse.lower():
