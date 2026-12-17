@@ -31,7 +31,7 @@ Les tests sont dans `tests/`. Ils remplacent l'API par de fausses réponses : pa
 
 | Route | Écran | Issue |
 | --- | --- | --- |
-| `/` | Tableau de bord : 4 indicateurs (`GET /kpis`), aperçu des alertes et question rapide | #18 |
+| `/` | Tableau de bord : 4 indicateurs (`GET /kpis`), filtres période et client (`GET /clients`), aperçu des alertes et question rapide | #18 |
 | `/question` | Référentiel : `POST /ask`, réponse avec ses sources | #18 |
 | `/pre-devis` | Pré-devis : formulaire, aperçu calculé par `POST /quotes/preview`, validation par Bruno | #19 |
 | `/alertes` | Alertes lues dans `GET /alerts`, de la plus urgente à la moins urgente | #19 |
@@ -40,14 +40,14 @@ Les tests sont dans `tests/`. Ils remplacent l'API par de fausses réponses : pa
 ### Comportement des écrans
 
 - **Chargement et erreurs** : `src/components/RequestStates.jsx` affiche l'attente, puis un message clair avec un bouton « Réessayer » si l'appel échoue.
-- **Écrans en lecture seule** : le hook `src/hooks/useApi.js` appelle une route GET et renvoie `status`, `data`, `error` et `reload`.
+- **Écrans en lecture seule** : le hook `src/hooks/useApi.js` appelle une route GET et renvoie `status`, `data`, `error`, `isUpdating` et `reload`. Quand un filtre change, les anciennes valeurs restent affichées, estompées, jusqu'à l'arrivée des nouvelles.
 - **Tableau de bord** : un bandeau « Chiffres d'exemple » s'affiche tant que l'API renvoie `origine: "mock"`. Il disparaît avec les données SQL (`origine: "sql"`).
 - **Question** : si l'API renvoie `trouve: false`, l'écran affiche « Information absente du référentiel ». Une question doit faire entre 3 et 500 caractères.
 - **Pré-devis** : le front ne calcule aucun montant. Modifier le formulaire efface l'aperçu, pour ne jamais valider un prix périmé. L'impression n'est possible qu'après le clic sur « Valider ».
 - **Validation du pré-devis** : elle reste à l'écran. Rien n'est envoyé au client ni enregistré, car l'API n'a pas de route pour cela.
 - **Liste des produits** : `src/data/products.js` reprend les références et désignations du référentiel, sans les prix. Elle est à mettre à jour à la main si le référentiel change.
 - **Brief du matin** : il affiche aussi le bandeau « Chiffres d'exemple », d'après le champ `origine` de `GET /kpis`.
-- **Filtres du tableau de bord** : pas encore disponibles, `GET /kpis` n'accepte aucun paramètre.
+- **Filtres du tableau de bord** : la période (année, trimestre ou mois, tirés de `GET /kpis/monthly`) et le client (`GET /clients`) sont envoyés à `GET /kpis` en `periode` et `client`. « Effacer les filtres » revient à toutes les données.
 
 ### Style
 

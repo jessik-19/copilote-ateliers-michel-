@@ -16,6 +16,13 @@ const KPIS = {
   periode: '2026',
   origine: 'sql',
 }
+const MONTHLY = [
+  { mois: '2026-10', signe_ht: 12000, en_attente_ht: 8000 },
+  { mois: '2026-11', signe_ht: 9000, en_attente_ht: 15000 },
+]
+const CLIENTS = ['M. Hamon', 'Mme Pasquier']
+// Routes lues par les filtres du tableau de bord.
+const FILTER_ROUTES = { '/kpis/monthly': { body: MONTHLY }, '/clients': { body: CLIENTS } }
 const NO_ALERTS = { date_reference: '2026-12-16', alertes: [] }
 const ANSWER = {
   trouve: true,
@@ -39,7 +46,7 @@ function renderApp() {
 
 describe('tableau de bord', () => {
   it("affiche les quatre indicateurs de l'API", async () => {
-    mockApi({ '/kpis': { body: KPIS }, '/alerts': { body: NO_ALERTS } })
+    mockApi({ ...FILTER_ROUTES, '/kpis': { body: KPIS }, '/alerts': { body: NO_ALERTS } })
     renderApp()
     const getValue = (label) =>
       normalizeSpaces(screen.getByRole('heading', { name: label }).nextSibling.textContent)
@@ -52,7 +59,7 @@ describe('tableau de bord', () => {
   })
 
   it('garde les indicateurs visibles si les alertes échouent', async () => {
-    mockApi({ '/kpis': { body: KPIS }, '/alerts': SERVER_ERROR })
+    mockApi({ ...FILTER_ROUTES, '/kpis': { body: KPIS }, '/alerts': SERVER_ERROR })
     renderApp()
     expect(await screen.findByRole('alert')).toHaveTextContent('Les devis sont indisponibles.')
     expect(await screen.findByText('30 devis attendent une réponse.')).toBeInTheDocument()
@@ -60,6 +67,7 @@ describe('tableau de bord', () => {
 
   it("envoie la question rapide une seule fois et affiche la réponse avec sa source", async () => {
     const fetchMock = mockApi({
+      ...FILTER_ROUTES,
       '/kpis': { body: KPIS },
       '/alerts': { body: NO_ALERTS },
       '/ask': { body: ANSWER },
@@ -73,5 +81,48 @@ describe('tableau de bord', () => {
     expect(screen.getByText('Quel accord ?')).toBeInTheDocument()
     expect(screen.getByText('Accords_Fournisseurs')).toBeInTheDocument()
     expect(countCalls(fetchMock, '/ask')).toBe(1)
+  })
+
+  it('recharge les indicateurs avec la période et le client choisis', async () => {
+    const fetchMock = mockApi({
+      ...FILTER_ROUTES,
+      '/kpis': [{ body: KPIS }, { body: { ...KPIS, periode: '2026-T4', nb_devis: 8 } }],
+      '/alerts': { body: NO_ALERTS },
+    })
+    renderApp()
+    const periodSelect = screen.getByLabelText('Période')
+    const clientSelect = screen.getByLabelText('Client')
+    await screen.findByRole('option', { name: 'Trimestre 4 2026' })
+    expect(screen.getByRole('option', { name: 'novembre 2026' })).toBeInTheDocument()
+    await screen.findByRole('option', { name: 'Mme Pasquier' })
+
+    await userEvent.selectOptions(periodSelect, '2026-T4')
+    await userEvent.selectOptions(clientSelect, 'Mme Pasquier')
+    expect(await screen.findByText(/8 devis au total/)).toBeInTheDocument()
+    const kpiUrls = fetchMock.mock.calls
+      .map(([url]) => new URL(url))
+      .filter((url) => url.pathname === '/kpis')
+    const lastUrl = kpiUrls.at(-1)
+    expect(lastUrl.searchParams.get('periode')).toBe('2026-T4')
+    expect(lastUrl.searchParams.get('client')).toBe('Mme Pasquier')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Effacer les filtres' }))
+    expect(periodSelect).toHaveValue('')
+    expect(clientSelect).toHaveValue('')
+  })
+
+  it('affiche une erreur claire si la période est refusée', async () => {
+    mockApi({
+      ...FILTER_ROUTES,
+      '/kpis': [
+        { body: KPIS },
+        { status: 422, body: { error: { code: 'INVALID_INPUT', message: 'Période invalide.' } } },
+      ],
+      '/alerts': { body: NO_ALERTS },
+    })
+    renderApp()
+    await screen.findByRole('option', { name: 'Année 2026' })
+    await userEvent.selectOptions(screen.getByLabelText('Période'), '2026')
+    expect(await screen.findByText('Période invalide.')).toBeInTheDocument()
   })
 })
