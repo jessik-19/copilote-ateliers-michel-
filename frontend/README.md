@@ -49,7 +49,7 @@ Les tests sont dans `tests/`. Ils remplacent l'API par de fausses réponses : pa
 - **Liste des produits** : `src/data/products.js` reprend les références et désignations du référentiel, sans les prix. Elle est à mettre à jour à la main si le référentiel change.
 - **Chantiers de la semaine** : le brief liste les poses de la semaine (`semaine`, `chantiers`). Sans choix, l'API prend la semaine en cours ; une fois le brief affiché, changer de semaine le régénère.
 - **Brief du matin** : il affiche aussi le bandeau « Chiffres d'exemple », d'après le champ `origine` de `GET /kpis`.
-- **Filtres du tableau de bord** : la période (année, trimestre ou mois, tirés de `GET /kpis/monthly`) et le client (`GET /clients`) sont envoyés à `GET /kpis` en `periode` et `client`. « Effacer les filtres » revient à toutes les données.
+- **Filtres du tableau de bord** : la période se choisit en trois listes, Année, puis Trimestre ou Mois (un trimestre et un mois s'excluent), tirées de `GET /kpis/monthly`. Avec le client (`GET /clients`), elle est envoyée à `GET /kpis` en `periode` et `client`. « Effacer les filtres » revient à toutes les données.
 - **Montants par mois** : barres empilées, signé HT en noyer et en attente HT en chêne clair, total en k€ au-dessus. Le graphique suit le filtre client ; les mois hors de la période choisie sont estompés. Un tableau masqué reprend les montants pour les lecteurs d'écran.
 
 ### Style
