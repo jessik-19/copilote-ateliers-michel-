@@ -92,10 +92,27 @@ def taux_transformation(nb_signes: int, nb_decides: int) -> Decimal:
 
 
 def _montant(serie: pd.Series) -> Decimal:
+    """Somme une colonne de montants et l'arrondit au centime.
+
+    Args:
+        serie: colonne de montants HT (pandas).
+
+    Returns:
+        La somme en Decimal, avec deux décimales.
+    """
     return Decimal(str(round(float(serie.sum()), 2))).quantize(Decimal("0.01"))
 
 
 def get_kpis() -> schemas.KpisResponse:
+    """Calcule les indicateurs du tableau de bord (route GET /kpis).
+
+    Les devis sont lus dans Supabase, ou dans data/clean/devis.csv si la base
+    ne répond pas. Taux de transformation = signés / (signés + perdus + en attente).
+
+    Returns:
+        Les KPI : devis en cours, montant en cours HT, taux de transformation,
+        CA signé HT, nombre de devis et origine des données (« sql » ou « csv »).
+    """
     devis, origine = _charger_devis()
     en_attente = devis[devis["statut"] == "en attente"]
     signes = devis[devis["statut"] == "signé"]

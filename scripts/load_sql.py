@@ -21,6 +21,14 @@ SCHEMA = ROOT / "sql" / "schema.sql"
 
 
 def lire_csv(nom: str) -> list[dict]:
+    """Lit un CSV de data/clean et remplace les cases vides par None (NULL en base).
+
+    Args:
+        nom: nom du fichier dans data/clean, par exemple « devis.csv ».
+
+    Returns:
+        Une liste de dictionnaires, une entrée par ligne du CSV.
+    """
     with open(CLEAN / nom, encoding="utf-8", newline="") as f:
         # une case vide du CSV devient NULL en base
         return [{k: (v if v != "" else None) for k, v in ligne.items()} for ligne in csv.DictReader(f)]
@@ -37,6 +45,14 @@ def charger_env() -> None:
 
 
 def main() -> None:
+    """Recrée les tables (sql/schema.sql) et y charge les 6 CSV de data/clean.
+
+    La connexion vient de DATABASE_URL (fichier .env). Ordre de chargement :
+    clients, référentiel, devis et lignes, poses, écritures comptables.
+
+    Raises:
+        SystemExit: si DATABASE_URL est absente.
+    """
     charger_env()
     url = os.environ.get("DATABASE_URL")
     if not url:
