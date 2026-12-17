@@ -18,7 +18,7 @@ from app.routers import devis, pilotage, referentiel as referentiel_router
 from app.services import activite, referentiel
 from app.services.pricing import ProduitInconnu
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 
 # Logs lisibles dans Render : une ligne par requête (méthode, chemin, statut, durée).
 # Jamais le contenu des requêtes ni les variables d'environnement : pas de données ni de secrets.
@@ -53,7 +53,12 @@ async def journaliser(request: Request, call_next):
         logger.error("%s %s 500 %.0f ms", request.method, request.url.path, duree)
         raise
     duree = (time.perf_counter() - debut) * 1000
-    niveau = logging.WARNING if response.status_code >= 400 else logging.INFO
+    if response.status_code >= 400:
+        niveau = logging.WARNING
+    elif request.url.path == "/health":
+        niveau = logging.DEBUG  # contrôle de santé de Render toutes les 5 s : hors des logs par défaut
+    else:
+        niveau = logging.INFO
     logger.log(niveau, "%s %s %s %.0f ms", request.method, request.url.path,
                response.status_code, duree)
     return response
