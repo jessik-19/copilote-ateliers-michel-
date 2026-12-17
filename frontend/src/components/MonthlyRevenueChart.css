@@ -1,0 +1,112 @@
+/* Noyer pour le signé, chêne clair pour l'attente : deux teintes de bois bien distinctes. */
+.revenue-chart {
+  --signed-color: #8a4a1c;
+  --pending-color: #d9963a;
+  margin-top: 1.6rem;
+}
+
+.revenue-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  list-style: none;
+}
+
+.revenue-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.revenue-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.revenue-signed {
+  background: var(--signed-color);
+}
+
+/* Fin liseré brun : le chêne clair ressort sur le fond blanc. */
+.revenue-pending {
+  background: var(--pending-color);
+  box-shadow: inset 0 0 0 1px #8a4a1c66;
+}
+
+/* Les barres reposent sur le mètre pliant, comme des planches posées sur l'établi. */
+.revenue-bars {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  height: 240px;
+  margin: 0;
+  padding: 0 0 50px;
+  list-style: none;
+  background: var(--ruler);
+  /* Le mètre occupe la bande juste sous les barres, les mois s'écrivent dessous. */
+  background-position: 0 calc(100% - 24px);
+}
+
+.revenue-month {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+}
+
+.revenue-month.is-outside {
+  opacity: 0.3;
+}
+
+.revenue-total {
+  margin-bottom: 0.2rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.revenue-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  max-width: 44px;
+}
+
+.revenue-stack > span {
+  min-height: 2px;
+  flex-basis: 0;
+}
+
+.revenue-stack > span:first-child {
+  border-radius: 4px 4px 0 0;
+}
+
+.revenue-label {
+  position: absolute;
+  bottom: -48px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .revenue-bars {
+    gap: 3px;
+  }
+
+  .revenue-total {
+    font-size: 0.62rem;
+  }
+
+  .revenue-label {
+    font-size: 0.62rem;
+  }
+}

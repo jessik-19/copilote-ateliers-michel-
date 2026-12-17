@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import AlertItem from '../components/AlertItem.jsx'
 import DashboardFilters from '../components/DashboardFilters.jsx'
 import KpiWindow from '../components/KpiWindow.jsx'
+import MonthlyRevenueChart from '../components/MonthlyRevenueChart.jsx'
 import { ErrorMessage, Loading } from '../components/RequestStates.jsx'
 import SampleDataNotice from '../components/SampleDataNotice.jsx'
 import { useApi } from '../hooks/useApi.js'
@@ -131,6 +132,7 @@ function Dashboard() {
       {status === 'loading' && <Loading text="Chargement des indicateurs…" />}
       {status === 'error' && <ErrorMessage error={error} onRetry={reload} />}
       {status === 'success' && <KpiSection kpis={data} isUpdating={isUpdating} />}
+      <MonthlyRevenueChart period={filters.period} client={filters.client} />
       <div className="dashboard-panels">
         <AlertsPreview />
         <QuickQuestion />
