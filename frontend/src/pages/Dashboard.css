@@ -13,9 +13,18 @@
 
 .dashboard-filters label {
   display: grid;
-  flex: 0 1 260px;
+  flex: 0 1 190px;
   gap: 0.3rem;
   font-weight: 600;
+}
+
+/* L'année tient en quatre chiffres ; le nom du client a besoin de plus de place. */
+.dashboard-filters label:first-child {
+  flex-basis: 170px;
+}
+
+.dashboard-filters label:nth-last-of-type(1) {
+  flex-basis: 260px;
 }
 
 /* Les anciennes valeurs restent visibles, estompées, le temps que les nouvelles arrivent. */
@@ -59,7 +68,9 @@
 }
 
 @media (max-width: 700px) {
-  .dashboard-filters label {
+  .dashboard-filters label,
+  .dashboard-filters label:first-child,
+  .dashboard-filters label:nth-last-of-type(1) {
     flex-basis: 100%;
   }
 }
