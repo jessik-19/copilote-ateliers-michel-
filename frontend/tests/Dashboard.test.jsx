@@ -90,24 +90,33 @@ describe('tableau de bord', () => {
       '/alerts': { body: NO_ALERTS },
     })
     renderApp()
-    const periodSelect = screen.getByLabelText('Période')
+    const yearSelect = screen.getByLabelText('Année')
+    const quarterSelect = screen.getByLabelText('Trimestre')
+    const monthSelect = screen.getByLabelText('Mois')
     const clientSelect = screen.getByLabelText('Client')
-    await screen.findByRole('option', { name: 'Trimestre 4 2026' })
-    expect(screen.getByRole('option', { name: 'novembre 2026' })).toBeInTheDocument()
+    expect(quarterSelect).toBeDisabled()
+    await screen.findByRole('option', { name: '2026' })
     await screen.findByRole('option', { name: 'Mme Pasquier' })
 
-    await userEvent.selectOptions(periodSelect, '2026-T4')
+    await userEvent.selectOptions(yearSelect, '2026')
+    expect(screen.getByRole('option', { name: 'T4 (oct. – déc.)' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'novembre' })).toBeInTheDocument()
+    await userEvent.selectOptions(monthSelect, '2026-11')
+    // Un trimestre et un mois s'excluent : choisir le trimestre vide le mois.
+    await userEvent.selectOptions(quarterSelect, '4')
+    expect(monthSelect).toHaveValue('')
     await userEvent.selectOptions(clientSelect, 'Mme Pasquier')
     expect(await screen.findByText(/8 devis au total/)).toBeInTheDocument()
-    const kpiUrls = fetchMock.mock.calls
+    const lastUrl = fetchMock.mock.calls
       .map(([url]) => new URL(url))
       .filter((url) => url.pathname === '/kpis')
-    const lastUrl = kpiUrls.at(-1)
+      .at(-1)
     expect(lastUrl.searchParams.get('periode')).toBe('2026-T4')
     expect(lastUrl.searchParams.get('client')).toBe('Mme Pasquier')
 
     await userEvent.click(screen.getByRole('button', { name: 'Effacer les filtres' }))
-    expect(periodSelect).toHaveValue('')
+    expect(yearSelect).toHaveValue('')
+    expect(quarterSelect).toHaveValue('')
     expect(clientSelect).toHaveValue('')
   })
 
@@ -121,8 +130,8 @@ describe('tableau de bord', () => {
       '/alerts': { body: NO_ALERTS },
     })
     renderApp()
-    await screen.findByRole('option', { name: 'Année 2026' })
-    await userEvent.selectOptions(screen.getByLabelText('Période'), '2026')
+    await screen.findByRole('option', { name: '2026' })
+    await userEvent.selectOptions(screen.getByLabelText('Année'), '2026')
     expect(await screen.findByText('Période invalide.')).toBeInTheDocument()
   })
 })
