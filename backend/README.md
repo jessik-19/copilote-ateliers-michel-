@@ -23,6 +23,7 @@ interroge PostgreSQL (P1), le graphe Neo4j (P2) et le LLM (P3).
 | `POST /quotes/preview` | Formulaire de devis | Réel | Excel du référentiel | P2 : `services/referentiel.py` (Neo4j) |
 | `GET /alerts` | Bandeau d'alertes | Réel | Excel (accords) + PostgreSQL (devis sans réponse) | Fait (P1) |
 | `GET /morning-brief` | Résumé du matin | Réel (règles) | /kpis + /alerts | P3 peut reformuler par LLM |
+| `POST /notes/extract` | Formulaire de devis (« Coller ma note ») | Réel si `GRAPHRAG_ACTIF=1` | Note → fiche (LLM, P3) | P3 : `app/ia/extraction.py` |
 
 ## Pour brancher votre partie (P1, P2, P3)
 

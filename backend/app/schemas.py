@@ -164,3 +164,42 @@ class MorningBriefResponse(BaseModel):
     semaine: str = Field(examples=["S49"], description="Semaine des chantiers listés")
     chantiers: list[Chantier] = Field(default_factory=list, description="Poses prévues cette semaine-là")
     genere_par: Literal["regles", "llm"]
+
+
+# ---------- POST /notes/extract ----------
+
+class NoteExtractRequest(BaseModel):
+    note: str = Field(min_length=1, max_length=5000,
+                      examples=["Chez les Gaudin, maison de 1978, 2 fenêtres alu à changer avec dépose."])
+
+
+class LigneExtraite(BaseModel):
+    ref_produit: str | None = Field(description="Référence du catalogue, null si hors catalogue")
+    quantite: int | None
+    depose_totale: bool | None
+    description: str | None = None
+
+
+class FicheChantier(BaseModel):
+    """Ce que l'IA a lu dans la note. null = absent de la note : rien n'est inventé."""
+    client: str | None
+    age_logement_ans: int | None
+    usage: str | None
+    etage: int | None
+    ascenseur: bool | None
+    hyper_centre: bool | None
+    ville_chantier: str | None = None
+    date_visite: str | None = None
+    lignes: list[LigneExtraite]
+    informations_manquantes: list[str]
+    remarques: str | None = None
+
+
+class NoteExtractResponse(BaseModel):
+    statut: Literal["a_valider"] = "a_valider"
+    fiche: FicheChantier
+    pret: bool = Field(description="True : `requete` peut être envoyée telle quelle à POST /quotes/preview")
+    requete: QuotePreviewRequest | None
+    bloquants: list[str] = Field(description="Ce qu'il faut compléter avant de chiffrer")
+    a_confirmer: list[str] = Field(description="Valeurs par défaut retenues, à faire confirmer par Bruno")
+    lignes_exclues: list[str]
