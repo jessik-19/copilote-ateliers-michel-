@@ -2,7 +2,7 @@
 from datetime import date, timedelta
 
 from app import schemas
-from app.services import activite, referentiel
+from app.services import activite, referentiel, tableau
 
 DELAI_ACCORD_JOURS = 30
 SOURCE_ACCORDS = schemas.Source(
@@ -26,12 +26,15 @@ def lister(aujourd_hui: date) -> schemas.AlertsResponse:
                 echeance=accord.date_fin, source=SOURCE_ACCORDS,
                 message=f"Accord {accord.fournisseur} : fin dans {jours} jours, à renégocier."))
 
+    infos = tableau.get_infos_devis()
     for devis in activite.get_devis_sans_reponse(aujourd_hui):
+        info = infos.get(devis["numero"], {})
         alertes.append(schemas.Alert(
             type="devis_sans_reponse", niveau="attention", objet=devis["numero"],
             echeance=devis["date_envoi"],
             source=schemas.Source(code=devis["numero"], libelle="Suivi des devis"),
-            message=f"Devis {devis['numero']} ({devis['client']}) sans réponse depuis plus de 10 jours."))
+            message=f"Devis {devis['numero']} ({devis['client']}) sans réponse depuis plus de 10 jours.",
+            montant_ht=info.get("montant_ht"), nb_relances=info.get("nb_relances")))
 
     ordre = {"critique": 0, "attention": 1, "info": 2}
     alertes.sort(key=lambda a: (ordre[a.niveau], a.echeance or date.max))
