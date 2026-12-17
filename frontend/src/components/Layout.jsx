@@ -1,5 +1,4 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import ApiStatus from './ApiStatus.jsx'
 import './Layout.css'
 
 const NAV_LINKS = [
@@ -35,7 +34,6 @@ function Layout() {
             </NavLink>
           ))}
         </nav>
-        <ApiStatus />
       </header>
       <div className="ruler no-print" aria-hidden="true" />
       <main className="content">

@@ -63,36 +63,6 @@
   box-shadow: 0 2px 5px #0003;
 }
 
-.api-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-left: auto;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.status-dot {
-  flex: none;
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 50%;
-  background: #7b868c;
-  box-shadow: 0 0 0 2px #fff;
-}
-
-.api-status-online .status-dot {
-  background: #2fa36b;
-}
-
-.api-status-waking .status-dot {
-  background: #f0b429;
-}
-
-.api-status-offline .status-dot {
-  background: #e0413a;
-}
-
 @media (max-width: 1230px) {
   .header {
     flex-wrap: wrap;
