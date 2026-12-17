@@ -108,3 +108,76 @@ def test_modele_et_url_par_env(env, capture, monkeypatch):
     GroqLLM().answer("Q ?", [])
     assert capture["body"]["model"] == "openai/gpt-oss-120b"
     assert capture["url"] == "https://exemple.test/v1/chat/completions"
+
+
+# ---------- limite de débit (429) : nouvelle tentative
+def _agent_429(monkeypatch, reponses):
+    import io
+    import json
+    from urllib.error import HTTPError
+
+    from app.ia import agent as mod
+
+    attentes, appels = [], []
+    monkeypatch.setenv("GROQ_API_KEY", "k")
+    monkeypatch.setattr(mod, "_attendre", attentes.append)
+
+    class Rep:
+        def __init__(self, texte):
+            self.texte = texte
+
+        def __enter__(self):
+            return io.BytesIO(json.dumps({"choices": [{"message": {"content": self.texte}}]}).encode())
+
+        def __exit__(self, *a):
+            return False
+
+    def faux(req, timeout=None):
+        appels.append(1)
+        r = reponses.pop(0)
+        if isinstance(r, int):
+            msg = '{"error":{"message":"Rate limit. Please try again in 5.8125s."}}'
+            raise HTTPError("u", r, "x", {}, io.BytesIO(msg.encode()))
+        return Rep(r)
+
+    monkeypatch.setattr(mod, "urlopen", faux)
+    return mod, attentes, appels
+
+
+def test_429_puis_succes(monkeypatch):
+    mod, attentes, appels = _agent_429(monkeypatch, [429, "ok"])
+    from app.ia.llm import GroqLLM
+    assert GroqLLM().chat("q") == "ok" and len(appels) == 2
+    assert attentes == [pytest.approx(6.3125)]
+
+
+def test_429_persistant_apres_deux_reprises(monkeypatch):
+    mod, attentes, appels = _agent_429(monkeypatch, [429, 429, 429])
+    from app.ia.llm import GroqLLM, LLMError
+    with pytest.raises(LLMError, match="429"):
+        GroqLLM().chat("q")
+    assert len(appels) == 3 and len(attentes) == 2
+
+
+def test_autre_erreur_http_sans_reprise(monkeypatch):
+    mod, attentes, appels = _agent_429(monkeypatch, [401])
+    from app.ia.llm import GroqLLM, LLMError
+    with pytest.raises(LLMError, match="401"):
+        GroqLLM().chat("q")
+    assert len(appels) == 1 and attentes == []
+
+
+def test_delai_429_plafonne():
+    from app.ia.agent import _delai_429
+    assert _delai_429("try again in 1m2.5s") == 30 and _delai_429("rien") == 10
+
+
+def test_graine_groq_par_defaut_et_desactivable(monkeypatch):
+    monkeypatch.delenv("LLM_SEED", raising=False)
+    monkeypatch.setenv("LLM_BASE_URL", "https://api.groq.com/openai/v1")
+    assert GroqLLM()._graine() == {"seed": 0}
+    monkeypatch.setenv("LLM_SEED", "-")
+    assert GroqLLM()._graine() == {}
+    monkeypatch.setenv("LLM_BASE_URL", "https://autre.exemple/v1")
+    monkeypatch.delenv("LLM_SEED")
+    assert GroqLLM()._graine() == {}
