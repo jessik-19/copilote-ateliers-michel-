@@ -31,7 +31,7 @@ Les tests sont dans `tests/`. Ils remplacent l'API par de fausses réponses : pa
 
 | Route | Écran | Issue |
 | --- | --- | --- |
-| `/` | Tableau de bord : 4 indicateurs (`GET /kpis`), filtres période et client (`GET /clients`), aperçu des alertes et question rapide | #18 |
+| `/` | Tableau de bord : 4 indicateurs (`GET /kpis`), filtres période et client (`GET /clients`), montants par mois (`GET /kpis/monthly`), aperçu des alertes et question rapide | #18 |
 | `/question` | Référentiel : `POST /ask`, réponse avec ses sources | #18 |
 | `/pre-devis` | Pré-devis : formulaire, aperçu calculé par `POST /quotes/preview`, validation par Bruno | #19 |
 | `/alertes` | Alertes lues dans `GET /alerts`, de la plus urgente à la moins urgente | #19 |
@@ -48,6 +48,7 @@ Les tests sont dans `tests/`. Ils remplacent l'API par de fausses réponses : pa
 - **Liste des produits** : `src/data/products.js` reprend les références et désignations du référentiel, sans les prix. Elle est à mettre à jour à la main si le référentiel change.
 - **Brief du matin** : il affiche aussi le bandeau « Chiffres d'exemple », d'après le champ `origine` de `GET /kpis`.
 - **Filtres du tableau de bord** : la période (année, trimestre ou mois, tirés de `GET /kpis/monthly`) et le client (`GET /clients`) sont envoyés à `GET /kpis` en `periode` et `client`. « Effacer les filtres » revient à toutes les données.
+- **Montants par mois** : barres empilées, signé HT en noyer et en attente HT en chêne clair, total en k€ au-dessus. Le graphique suit le filtre client ; les mois hors de la période choisie sont estompés. Un tableau masqué reprend les montants pour les lecteurs d'écran.
 
 ### Style
 
