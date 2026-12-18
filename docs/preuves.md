@@ -32,7 +32,7 @@ Lancés sur `main` le 18/12.
 
 | Partie | Commande | Résultat |
 | --- | --- | --- |
-| API | `cd backend && pytest` | 241 tests réussis, 6 ignorés (ils demandent l'accès à Neo4j ou une clé LLM) |
+| API | `cd backend && pytest` | 264 tests réussis, 6 ignorés (ils demandent l'accès à Neo4j ou une clé LLM) |
 | Front | `cd frontend && npm test` | 69 tests réussis |
 
 ### Recette sur la version en ligne
