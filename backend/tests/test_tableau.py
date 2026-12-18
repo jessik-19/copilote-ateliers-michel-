@@ -127,7 +127,7 @@ def test_brief_chantiers_de_la_semaine(client):
     assert mardi == {"jour": "mardi", "equipe": "Bruno", "client": "Mme Pasquier",
                      "adresse": "Saint-Barthélemy-d'Anjou", "ouvrage": "Baie coulissante alu 240",
                      "heures_prevues": 6.0}
-    assert "2 chantier(s) prévu(s) en S49." in brief["points"]
+    assert "2 chantiers prévus en S49." in brief["points"]
 
 
 def test_brief_semaine_en_cours_par_defaut(client):
@@ -155,3 +155,32 @@ def test_planning_absent_503(client, monkeypatch):
     finally:
         monkeypatch.delenv("POSES_PATH")
         chantiers._charger_poses.cache_clear()
+
+
+# ---------- GET /morning-brief : texte en français correct (#81) ----------
+
+def test_brief_nombres_au_format_francais(client):
+    points = client.get("/morning-brief").json()["points"]
+    assert "30 devis en attente de réponse, pour 210 450,00 € HT." in points
+    assert any(p.startswith("Taux de transformation : ") and "." not in p[:-1] and "," in p for p in points)
+
+
+def test_brief_pluriels_sans_parentheses(client):
+    brief = client.get("/morning-brief", params={"semaine": "S49"}).json()
+    texte = " ".join([brief["resume"], *brief["points"]])
+    assert "(s)" not in texte
+    assert brief["resume"].startswith(f"{len(client.get('/alerts').json()['alertes'])} alertes dont 1 critique,")
+
+
+@pytest.mark.parametrize("valeur, decimales, attendu", [
+    (210450, 2, "210 450,00"), (44.8, 1, "44,8"), (81.1, 1, "81,1"), (0, 2, "0,00"), (1234567.891, 2, "1 234 567,89"),
+])
+def test_format_nombre_francais(valeur, decimales, attendu):
+    from app.services.brief import _nombre
+    assert _nombre(valeur, decimales) == attendu
+
+
+@pytest.mark.parametrize("n, attendu", [(0, "0 chantier prévu"), (1, "1 chantier prévu"), (2, "2 chantiers prévus")])
+def test_accord_singulier_pluriel(n, attendu):
+    from app.services.brief import _accord
+    assert _accord(n, "chantier prévu", "chantiers prévus") == attendu
