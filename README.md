@@ -141,7 +141,7 @@ Conventions de travail (branches, commits, pull requests) : voir [CONTRIBUTING.m
 « Une affirmation sans preuve ne compte pas. »
 
 - **Gain de temps chronométré** : un devis fait à la main (référence 75 min) contre le même avec le copilote : _à compléter_ (`docs/preuves.md`)
-- **10 questions de Bruno** : réponses du copilote dans [docs/questions-test_r.md](docs/questions-test_r.md) (9 réponses sourcées, 1 refus attendu). Verdicts et comparaison avec un LLM qui reçoit le tableur : _à compléter_
+- **10 questions de Bruno** : [docs/questions-test_r.md](docs/questions-test_r.md). 9 réponses correctes et 1 partielle, avec une source juste à chaque fois ; la question sans réponse dans les données est refusée proprement. Un LLM qui reçoit seulement le tableur couvre environ 6 questions sur 10 : les devis, factures et notes n'y sont pas.
 - **Tests automatiques** (17/12) : 241 tests de l'API réussis (6 ignorés, ils demandent Neo4j ou une clé LLM), 65 tests du front réussis
 
 ### Matrice de tests
@@ -154,7 +154,7 @@ Recette jouée le 17/12 sur la version en ligne, sur ordinateur et téléphone. 
 | T02 | Filtres période et client cohérents | ✅ |
 | T03 | Question TVA/RGE : bonne règle et source affichée | ✅ |
 | T04 | Question inconnue : rien d'inventé, absence signalée | ✅ |
-| T05 | 10 questions métier consignées et analysées | 🟡 Verdicts à remplir |
+| T05 | 10 questions métier consignées et analysées | ✅ (une réponse partielle, notée en limite) |
 | T06 | Pré-devis standard : totaux, TVA et arrondis justes | ✅ |
 | T07 | Pré-devis incomplet : bloqué, aucun montant fabriqué | ✅ |
 | T08 | Validation humaine : aucun envoi automatique | ✅ |
@@ -165,7 +165,7 @@ Recette jouée le 17/12 sur la version en ligne, sur ordinateur et téléphone. 
 | T13 | Secrets absents de Git, entrées contrôlées, accès limité | ✅ |
 | T14 | Parcours complet sans échec | ✅ |
 
-Bilan : 13 tests conformes sur 14, aucun bug bloquant. Un défaut mineur : le texte du brief écrit les nombres au format anglais (« 44.8 % ») et les pluriels entre parenthèses (« alerte(s) »).
+Bilan : 14 tests conformes sur 14, aucun bug bloquant. Un défaut mineur : le texte du brief écrit les nombres au format anglais (« 44.8 % ») et les pluriels entre parenthèses (« alerte(s) »).
 
 ## Limites connues
 

@@ -20,7 +20,7 @@ Méthode :
 | T02 | Filtres du tableau de bord | 4 périodes et 3 clients testés : tous identiques au calcul. Client inconnu : tout à 0. Période mal écrite : refusée (422) | ✅ Conforme |
 | T03 | Question TVA/RGE | « TVA d'une baie vitrée, maison de 1978 » : 5,5 %, source RGE-BAIE-02 affichée | ✅ Conforme |
 | T04 | Question inconnue | « Téléphone du syndic » : « Information absente du référentiel », aucune source inventée | ✅ Conforme |
-| T05 | 10 questions métier | Résultats consignés par P3 dans `docs/questions-test_r.md` : 9 réponses sourcées, 1 refus attendu (question 10) | 🟡 Partiel : verdicts et comparaison avec le tableur à remplir |
+| T05 | 10 questions métier | Réponses consignées par P3, verdicts et comparaison avec le tableur faits par P2 et P1 dans `docs/questions-test_r.md` : 9 correctes, 1 partielle (question 1), source juste à chaque fois | ✅ Conforme, une limite notée (question 1) |
 | T06 | Pré-devis standard | Baie K-Line avec dépose : 1 779,38 € HT, 97,87 € de TVA, 1 877,25 € TTC. Montants recalculés à la main : justes | ✅ Conforme |
 | T07 | Pré-devis incomplet | Formulaire vide : bloqué, aucun calcul demandé. Âge absent, quantité 0, client vide, aucune ligne : refusés (422). Produit inconnu : refusé, aucun montant | ✅ Conforme |
 | T08 | Validation humaine | Aucun bouton d'envoi. Statut « Brouillon à valider par Bruno », puis « Validé par Bruno » après le clic, sans aucun appel à l'API | ✅ Conforme |
@@ -31,7 +31,7 @@ Méthode :
 | T13 | Sécurité minimale | Aucune clé dans l'historique Git, `.env` ignorés, entrées contrôlées (422), API fermée aux autres sites (CORS) | ✅ Conforme |
 | T14 | Parcours complet | Tableau de bord → question → pré-devis → alertes → brief, sans échec ni erreur, sur ordinateur et téléphone | ✅ Conforme |
 
-**Bilan : 13 tests conformes sur 14, 1 partiel (T05). Aucun bug bloquant.**
+**Bilan : 14 tests conformes sur 14. Aucun bug bloquant.**
 
 Tests automatiques, lancés sur `main` le même jour :
 
@@ -61,6 +61,15 @@ Autres contrôles :
 
 - La somme des montants signés du graphique par mois (157 238 €) est égale au CA signé.
 - La liste des clients (12 noms) est la même que dans les données.
+
+### T05 : les 10 questions de Bruno
+
+Détail dans `docs/questions-test_r.md`.
+
+- **Questions 2 à 9 : correctes**, source juste. Petites omissions sur la 7 (dates de fin des accords) et la 8 (écart de prix entre les deux factures non signalé).
+- **Question 1 : partielle.** Le taux est juste (5,5 %, source RGE-BAIE-02), mais la réponse ne rappelle pas les conditions : seuil Uw et attestation TVA réduite.
+- **Question 10 : refus propre**, aucune source inventée.
+- **Comparaison avec un LLM qui reçoit le tableur** : le tableur seul couvre environ 6 questions sur 10. Les devis PDF, les factures et les notes n'y sont pas.
 
 ### T03 et T04 : questions au référentiel
 
@@ -141,7 +150,6 @@ Avec un LLM indisponible (erreur 503 simulée), l'écran Référentiel affiche l
 | --- | --- | --- |
 | Le texte du brief affiche les nombres au format anglais (« 210450.00 € HT », « 44.8 % ») et des pluriels entre parenthèses (« alerte(s) », « chantier(s) prévu(s) ») | Mineure, non bloquante | P4 backend (`app/services/brief.py`) |
 
-## Points à compléter par les autres pôles
+## Point à compléter par un autre pôle
 
-- **T05** : la colonne « Verdict » de `docs/questions-test_r.md` et la comparaison avec un LLM qui reçoit le tableur.
-- **Chrono du gain de temps** (`docs/preuves.md`).
+- **Chrono du gain de temps** (`docs/preuves.md`, ticket #10).
