@@ -4,16 +4,14 @@ import { apiFetch } from '../api/client.js'
 import { ErrorMessage, Loading } from '../components/RequestStates.jsx'
 import SampleDataNotice from '../components/SampleDataNotice.jsx'
 import { formatDate, formatDecimal } from '../utils/format.js'
+import { formatWeek, getIsoWeek, getWeekCount } from '../utils/week.js'
 import './MorningBrief.css'
 
-// Semaines acceptées par GET /morning-brief?semaine= (S1 à S53).
-const WEEKS = Array.from({ length: 53 }, (_, index) => `S${index + 1}`)
-
 // Poses de la semaine, dans l'ordre renvoyé par l'API (du lundi au vendredi).
-function SiteList({ week, sites }) {
+function SiteList({ weekLabel, sites }) {
   return (
     <section className="brief-sites">
-      <h3>Chantiers de la semaine {week}</h3>
+      <h3>Chantiers {weekLabel}</h3>
       {sites.length === 0 ? (
         <p>Aucune pose prévue cette semaine.</p>
       ) : (
@@ -41,10 +39,62 @@ function SiteList({ week, sites }) {
   )
 }
 
+// Choix de la semaine : flèches précédente et suivante, la semaine écrite en dates.
+// Le numéro (S49) reste affiché en petit, c'est celui des plannings de pose.
+function WeekPicker({ year, week, currentWeek, disabled, onChange }) {
+  const weekCount = getWeekCount(year)
+  const label = formatWeek(year, week)
+  return (
+    <div className="week-picker" role="group" aria-labelledby="week-picker-title">
+      <span id="week-picker-title" className="week-picker-title">
+        Semaine des chantiers
+      </span>
+      <div className="week-picker-row">
+        <button
+          type="button"
+          className="button button-secondary week-picker-arrow"
+          aria-label="Semaine précédente"
+          disabled={disabled || week <= 1}
+          onClick={() => onChange(week - 1)}
+        >
+          ‹
+        </button>
+        <p className="week-picker-dates" aria-live="polite">
+          {label.charAt(0).toUpperCase() + label.slice(1)}
+          <span className="week-picker-number">
+            S{week}
+            {week === currentWeek && ' · semaine en cours'}
+          </span>
+        </p>
+        <button
+          type="button"
+          className="button button-secondary week-picker-arrow"
+          aria-label="Semaine suivante"
+          disabled={disabled || week >= weekCount}
+          onClick={() => onChange(week + 1)}
+        >
+          ›
+        </button>
+      </div>
+      {week !== currentWeek && (
+        <button
+          type="button"
+          className="week-picker-reset"
+          disabled={disabled}
+          onClick={() => onChange(currentWeek)}
+        >
+          Revenir à la semaine en cours
+        </button>
+      )}
+    </div>
+  )
+}
+
 function MorningBrief() {
   const [state, setState] = useState({ status: 'idle' })
-  // Vide : l'API prend la semaine en cours.
-  const [week, setWeek] = useState('')
+  // La semaine en cours est calculée une fois, à l'ouverture de l'écran.
+  const [today] = useState(() => getIsoWeek(new Date()))
+  const [week, setWeek] = useState(today.week)
 
   // Le brief est généré seulement quand Bruno le demande.
   async function generateBrief(selectedWeek = week) {
@@ -53,7 +103,7 @@ function MorningBrief() {
       // GET /morning-brief ne dit pas si ses chiffres sont des exemples : on le lit dans /kpis.
       // Si /kpis échoue, le brief s'affiche quand même, sans le bandeau.
       const [brief, kpis] = await Promise.all([
-        apiFetch(selectedWeek ? `/morning-brief?semaine=${selectedWeek}` : '/morning-brief'),
+        apiFetch(`/morning-brief?semaine=S${selectedWeek}`),
         apiFetch('/kpis').catch(() => null),
       ])
       setState({ status: 'success', brief, dataSource: kpis?.origine })
@@ -63,9 +113,9 @@ function MorningBrief() {
   }
 
   // Une fois le brief affiché, changer de semaine le régénère directement.
-  function handleWeekChange(event) {
-    setWeek(event.target.value)
-    if (state.status === 'success') generateBrief(event.target.value)
+  function changeWeek(selectedWeek) {
+    setWeek(selectedWeek)
+    if (state.status === 'success') generateBrief(selectedWeek)
   }
 
   const { status, brief } = state
@@ -74,22 +124,13 @@ function MorningBrief() {
       <h1>Brief du matin</h1>
       <p>Les devis en attente, les alertes et les indicateurs du jour en un coup d’œil.</p>
       <div className="brief-controls">
-        <label>
-          Semaine des chantiers
-          <select
-            className="text-input"
-            value={week}
-            disabled={status === 'loading'}
-            onChange={handleWeekChange}
-          >
-            <option value="">Semaine en cours</option>
-            {WEEKS.map((weekNumber) => (
-              <option key={weekNumber} value={weekNumber}>
-                {weekNumber}
-              </option>
-            ))}
-          </select>
-        </label>
+        <WeekPicker
+          year={today.year}
+          week={week}
+          currentWeek={today.week}
+          disabled={status === 'loading'}
+          onChange={changeWeek}
+        />
         {status !== 'error' && (
           <button
             type="button"
@@ -115,7 +156,10 @@ function MorningBrief() {
               <li key={point}>{point}</li>
             ))}
           </ul>
-          <SiteList week={brief.semaine} sites={brief.chantiers} />
+          <SiteList
+            weekLabel={formatWeek(today.year, Number(brief.semaine.slice(1)))}
+            sites={brief.chantiers}
+          />
           <div className="button-row">
             <Link className="button button-secondary" to="/alertes">
               Voir les alertes
