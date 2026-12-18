@@ -1,3 +1,4 @@
+"""Charge le graphe Neo4j Aura à partir de queries.cypher et des fichiers CSV de devis."""
 import csv
 import os
 from pathlib import Path
@@ -15,6 +16,13 @@ if not NEO4J_URI or not NEO4J_PASSWORD:
 
 
 def load_devis_csv(session) -> None:
+    """Charge les devis 2026 et leurs lignes d'ouvrages depuis les CSV vers Neo4j.
+
+    Lit data/clean/devis.csv (95 devis) et data/clean/lignes_devis.csv
+    (175 lignes), convertit les champs vides (taux_tva, remarque) en null, puis
+    crée les nœuds Devis/OuvrageReleve et les relations COMPORTE_LIGNE avec
+    MERGE pour éviter les doublons. Ne renvoie rien.
+    """
     base_dir = Path(__file__).parent.parent / "data" / "clean"
     devis_path = base_dir / "devis.csv"
     lignes_path = base_dir / "lignes_devis.csv"
@@ -55,6 +63,12 @@ def load_devis_csv(session) -> None:
 
 
 def load_cypher_file(filepath: Path) -> None:
+    """Exécute le script queries.cypher vers l'instance Neo4j Aura.
+
+    Lit les instructions Cypher en ignorant les commentaires, les découpe par
+    point-virgule puis les exécute une par une via la session Neo4j active.
+    Ne renvoie rien.
+    """
     raw_script = filepath.read_text(encoding="utf-8")
     lines = [
         line for line in raw_script.splitlines()
