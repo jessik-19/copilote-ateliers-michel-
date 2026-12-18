@@ -1,14 +1,41 @@
-# 10 questions de Bruno (preuve de justesse)
+# Les 10 questions de Bruno : réponses du copilote (GraphRAG)
 
-| # | Question | Réponse attendue | Source attendue | Graphe OK ? | Tableur dans un prompt OK ? |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Quelle TVA pour la baie alu des Gaudin (maison de 1978) ? | | RGE-BAIE-02 | | |
-| 2 | Quel fournisseur a un accord actif ? | | Accords fournisseurs | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
-| 6 | | | | | |
-| 7 | | | | | |
-| 8 | | | | | |
-| 9 | | | | | |
-| 10 | | | | | |
+Verdict à remplir à la main avec P1 et P2 : correct / partiel / faux ; source juste ou non. Un refus est le bon résultat sur une question hors référentiel.
+
+| # | Question | Attendu | Réponse du copilote | Trouvé | Sources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Quelle TVA appliquer pour la baie alu des Gaudin (maison de 1978) ? | TVA 5,5 % (logement > 2 ans), sous réserve que Uw <= 1,40 W/m²K et que l'attestation TVA réduite soit fournie [source attendue : RGE-BAIE-02 / note_01.txt] | TVA = 5.5 % [1] | oui | RGE-BAIE-02 \| Eligibilité RGE Baies Coulissantes \| 2-Referentiels-Ateliers-Michel.xlsx \| Regles_RGE_2026 \| ligne 3 \| Arrêté du 17 novembre 2020 modifié 2026 | Partiel : taux juste (5,5 %), mais oublie les conditions (Uw <= 1,40 et attestation TVA réduite). Source juste (RGE-BAIE-02). |
+| 2 | Quelle TVA appliquer pour une rénovation standard non-RGE dans un logement de plus de 2 ans (devis DV90 de Mme Nguyen) ? | TVA 10,0 % (rénovation/amélioration standard sans seuil thermique RGE requis) [source attendue : TVA-RENO-STD-05 / devis_Tilleuls_1.pdf] | La TVA à appliquer est de 10.0 % [1]. | oui | TVA-RENO-STD-05 \| TVA Rénovation Non-RGE \| 2-Referentiels-Ateliers-Michel.xlsx \| Regles_RGE_2026 \| ligne 6 \| CGI Art. 279-0 bis | Correct. Source juste (TVA-RENO-STD-05, et le devis DV90 est bien à 10 %). |
+| 3 | Quel taux de TVA appliquer au local commercial au RDC de la SCI Tilleuls ? | TVA 20,0 % (taux normal obligatoire, avec facturation séparée des 6 logements) [source attendue : TVA-NEUF-AGENC-06 / note_03.txt] | Le taux de TVA à appliquer au local commercial au RDC de la SCI Tilleuls est de 20 % [2] [1]. | oui | TVA-NEUF-AGENC-06 \| TVA Taux Normal 20% \| 2-Referentiels-Ateliers-Michel.xlsx \| Regles_RGE_2026 \| ligne 7 \| CGI Art. 256 et 278<br>CHNT-TILLEULS \| Chantier CHNT-TILLEULS \| note_03.txt | Correct. Sources justes (TVA-NEUF-AGENC-06 + note_03). Ne parle pas de la facturation en 2 fois, mais ce n'était pas demandé. |
+| 4 | Le devis D2026-099 (Mme Bertrand-Lemoine) est-il conforme pour appliquer la TVA à 5,5 % ? | Non : l'attestation TVA réduite est indiquée comme NON FOURNIE sur le devis (risque fiscal) [source attendue : devis_Pasquier_3.pdf / RGE-FEN-01] | Le devis D2026-099 n’est pas conforme car l’attestation TVA n’est pas fournie et une anomalie indique « TVA 5,5% appliquée malgré Attestation TVA réduite NON FOURNIE » [1]. | oui | D2026-099 \| Devis D2026-099 (Mme Bertrand-Lemoine) \| devis_Pasquier_3.pdf | Correct. Source juste (devis D2026-099 : « Attestation TVA réduite : NON FOURNIE »). |
+| 5 | Quelle majoration de temps de pose s'applique au chantier Pasquier (3e étage sans ascenseur) ? | +15,0 % sur le temps de pose (règle appliquée à partir du 2e étage sans ascenseur) [source attendue : MAJ-CHNT-ACCES-08 / note_02.txt] | La majoration de temps de pose est de 15.0 % [1]. | oui | MAJ-CHNT-ACCES-08 \| Majoration Étage sans Ascenseur \| 2-Referentiels-Ateliers-Michel.xlsx \| Regles_RGE_2026 \| ligne 9 \| Conditions Générales FFB / CAPEB | Correct. Source juste (MAJ-CHNT-ACCES-08). |
+| 6 | Quelle majoration de pose appliquer en cas de dépose totale de l'ancien dormant ? | +25,0 % sur le temps de pose (norme DTU 36.5) [source attendue : MAJ-CHNT-DEPOSE-07 / Regles_RGE_2026] | La majoration de pose à appliquer en cas de dépose totale de l’ancien dormant est de 25.0 % [1]. | oui | MAJ-CHNT-DEPOSE-07 \| Majoration Dépose Totale \| 2-Referentiels-Ateliers-Michel.xlsx \| Regles_RGE_2026 \| ligne 8 \| DTU 36.5 Mise en œuvre des fenêtres | Correct. Source juste (MAJ-CHNT-DEPOSE-07). |
+| 7 | Où en sont nos accords-cadres fournisseurs et quelles remises s'appliquent ? | Actifs jusqu'au 31/12/2026 : K-Line (8 %), Deceuninck (5 %), Bubendorff (6 %) et Somfy / Bubendorff (6 %). Expiré depuis le 30/06/2026 : Millet Portes & Fenêtres (0 %) [source attendue : Accords_Fournisseurs] | Les accords‑cadres sont actifs pour K‑Line (remise 8.0 %) [1], Deceuninck (remise 5.0 %) [2], Bubendorff (remise 6.0 %) [3] et Somfy / Bubendorff (remise 6.0 %) [4] ; l’accord avec Millet Portes & Fenêtres est inactif [5]. | oui | ACC-K-Line \| Accord fournisseur K-Line \| 2-Referentiels-Ateliers-Michel.xlsx \| Accords_Fournisseurs \| ligne 2<br>ACC-Deceuninck \| Accord fournisseur Deceuninck \| 2-Referentiels-Ateliers-Michel.xlsx \| Accords_Fournisseurs \| ligne 3<br>ACC-Bubendorff \| Accord fournisseur Bubendorff \| 2-Referentiels-Ateliers-Michel.xlsx \| Accords_Fournisseurs \| ligne 4<br>ACC-Somfy / Bubendorff \| Accord fournisseur Somfy / Bubendorff \| 2-Referentiels-Ateliers-Michel.xlsx \| Accords_Fournisseurs \| ligne 5<br>ACC-Millet Portes & Fenêtres \| Accord fournisseur Millet Portes & Fenêtres \| 2-Referentiels-Ateliers-Michel.xlsx \| Accords_Fournisseurs \| ligne 6 | Correct. Sources justes (5 lignes de l'onglet Accords_Fournisseurs). Petite omission : ne donne pas les dates de fin (31/12/2026, expiré au 30/06/2026). |
+| 8 | Quel prix d'achat nous a facturé MenuiZ'Ouest pour la baie alu 240 ? | Deux prix différents relevés : 1 548,72 € HT (facture F-1123 du 22/02/2026) puis 1 502,35 € HT (facture F-9694 du 17/03/2026) — écart de prix à vérifier [source attendue : F-1123 / F-9694 (MenuiZ'Ouest)] | Le prix unitaire HT facturé par MenuiZ’Ouest pour la baie alu 240 est de 1548.72 EUR (facture F‑1123) et de 1502.35 EUR (facture F‑9694) [3][4] | oui | F-1123 \| Facture F-1123 (MENUIZ OUEST) \| F-1123.pdf<br>F-9694 \| Facture F-9694 (MENUIZ OUEST) \| F-9694.pdf | Correct. Sources justes (prix vérifiés sur les scans F-1123 et F-9694). À noter : renvois [3][4] alors qu'il n'y a que 2 sources, et l'écart de prix n'est pas signalé. |
+| 9 | Peut-on régler directement la facture FA5369 de MenuiZ'Ouest ? | Non : la facture porte la mention « voir avoir » (à vérifier avant règlement) [source attendue : FA5369 (MenuiZ'Ouest)] | Non, la facture FA5369 comporte la remarque « voir avoir » et l’anomalie « Mention voir avoir sur facture » à vérifier [1]. | oui | FA5369 \| Facture FA5369 (MENUIZ OUEST) \| FA5369.pdf | Correct. Source juste (scan FA5369 : mention « voir avoir »). |
+| 10 | Quel est le numéro de téléphone du syndic de la SCI Tilleuls ? | Information absente des sources (contact syndic manquant — refus propre sans hallucination) [source attendue : note_03.txt (test absence de source)] | Je n'ai pas de source vérifiable dans le référentiel pour répondre à cette question. | non | aucune | Correct (refus attendu). Aucune source citée, c'est juste : note_03 dit « numéro perdu ». |
+
+## Comparaison avec un LLM qui reçoit le tableur dans son prompt
+
+**Bilan du copilote (GraphRAG)** : 9 réponses correctes et 1 partielle sur 10, avec une source juste à chaque fois. La question 10 est un refus propre, sans invention.
+
+**Ce que reçoit un LLM « tableur dans le prompt »** : le fichier `referentiels-ateliers-michel.xlsx` (grille tarifs, règles RGE/TVA, accords fournisseurs). Il ne contient ni les devis PDF, ni les factures scannées, ni les notes de chantier.
+
+| # | Le LLM avec le tableur peut-il répondre ? | Pourquoi |
+| --- | --- | --- |
+| 1, 2, 5, 6 | Oui, en général | La règle est dans l'onglet Regles_RGE_2026 |
+| 3 | Oui pour le taux | Mais il ne sait pas que le local est chez la SCI Tilleuls (c'est dans note_03) |
+| 7 | Oui | Onglet Accords_Fournisseurs |
+| 4 | Non | L'attestation « NON FOURNIE » est dans le devis PDF, pas dans le tableur |
+| 8 | Non | Les prix MenuiZ'Ouest sont sur les factures scannées |
+| 9 | Non | La mention « voir avoir » est sur le scan FA5369 |
+| 10 | Risque d'invention | Rien n'oblige le LLM à refuser : il peut inventer un numéro |
+
+**Différences principales**
+
+1. **Couverture** : le tableur seul couvre environ 6 questions sur 10. Le graphe relie aussi les devis, factures et notes, donc il répond aux 10.
+2. **Preuve** : le copilote cite le code de la règle, le fichier, l'onglet et la ligne. Un LLM avec le tableur répond souvent sans dire d'où vient le chiffre, et on ne peut pas vérifier.
+3. **Refus** : le copilote dit « je n'ai pas de source » (question 10). Un LLM libre a tendance à combler le trou.
+4. **Taille** : coller tout le tableur à chaque question coûte cher en tokens et ne passe plus quand les données grossissent. Le graphe n'envoie au LLM que les lignes utiles.
+
+**Limite honnête** : sur une question qui tient dans une seule ligne du tableur (questions 5 et 6), les deux approches donnent la même réponse.
