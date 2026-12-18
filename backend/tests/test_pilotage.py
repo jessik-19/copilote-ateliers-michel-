@@ -19,7 +19,7 @@ def test_alertes_accords(client):
 def test_brief_coherent_avec_alertes(client):
     brief = client.get("/morning-brief").json()
     nb_alertes = len(client.get("/alerts").json()["alertes"])
-    assert brief["resume"].startswith(f"{nb_alertes} alerte(s)")
+    assert brief["resume"].startswith(f"{nb_alertes} alerte")
     assert brief["date"] == "2026-12-14"
 
 
