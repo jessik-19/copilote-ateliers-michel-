@@ -46,7 +46,7 @@ API FastAPI (Render) ──► PostgreSQL (Supabase) : devis, clients, chantiers
 
 Sources utilisées par la version en ligne le 17/12 :
 
-- **Indicateurs, alertes sur les devis** : `data/clean/devis.csv`. L'API lit PostgreSQL quand la base répond, sinon ce fichier ; les chiffres sont les mêmes, le champ `origine` dit lequel est utilisé.
+- **Indicateurs, alertes sur les devis** : PostgreSQL (Supabase). Si la base ne répond pas, l'API lit `data/clean/devis.csv` à la place : les chiffres sont les mêmes, et le champ `origine` (`sql` ou `csv`) dit lequel est utilisé.
 - **Prix et règles du pré-devis** : le référentiel Excel (`data/raw/referentiels-ateliers-michel.xlsx`).
 - **Questions et notes de chantier** : graphe Neo4j et LLM (GraphRAG).
 
@@ -165,14 +165,17 @@ Recette jouée le 17/12 sur la version en ligne, sur ordinateur et téléphone. 
 | T13 | Secrets absents de Git, entrées contrôlées, accès limité | ✅ |
 | T14 | Parcours complet sans échec | ✅ |
 
-Bilan : 14 tests conformes sur 14, aucun bug bloquant. Un défaut mineur : le texte du brief écrit les nombres au format anglais (« 44.8 % ») et les pluriels entre parenthèses (« alerte(s) »).
+Bilan : 14 tests conformes sur 14, aucun bug bloquant. Un défaut mineur : le texte du brief écrit les nombres au format anglais (« 44.8 % ») et les pluriels entre parenthèses (« alerte(s) ») ; correction proposée dans la PR #87.
 
 ## Limites connues
 
 - **Référentiel en lecture seule** : les produits, règles et accords ne se modifient pas depuis le site. L'API est publique et sans connexion : n'importe qui pourrait changer les prix.
 - **Pré-devis** : le calcul repose sur 5 hypothèses, renvoyées avec chaque pré-devis (par exemple : facteur solaire supposé conforme, majorations additionnées). Elles restent à confirmer par un professionnel.
 - **Validation** : « Valider » reste à l'écran et permet d'imprimer. Rien n'est enregistré ni envoyé au client.
-- **LLM gratuit** : les réponses aux questions et la lecture des notes dépendent d'un LLM gratuit. Il peut être lent, limité en nombre d'appels, et lire deux fois la même note un peu différemment. Le prix, lui, est toujours calculé par le code.
+- **LLM gratuit** : les réponses aux questions et la lecture des notes dépendent d'un LLM gratuit (Groq). Il peut être lent, limité en nombre d'appels, et lire deux fois la même note un peu différemment. Le prix, lui, est toujours calculé par le code.
+- **Modèle du LLM** : Groq a retiré le modèle prévu par défaut dans le code (`llama-3.3-70b-versatile`). La production utilise `openai/gpt-oss-120b`, réglé par la variable `GROQ_MODEL` : il faut la renseigner.
+- **Lecture des notes** : elle échoue parfois avec le message « La réponse du modèle n'est pas un JSON ». Cliquer sur « Réessayer » suffit.
+- **Réponses courtes** : le copilote donne parfois le bon chiffre sans ses conditions. Par exemple, la TVA à 5,5 % sans rappeler le seuil Uw ni l'attestation (question 1).
 - **Brief du matin** : il est écrit par des règles fixes, pas par le LLM. Les semaines sont numérotées sans année : les dates affichées sont celles de l'année en cours.
 - **Hébergement gratuit** : l'API s'endort sans visite ; le premier appel peut prendre jusqu'à une minute.
 - **Données** : toutes fictives, sur l'année 2026 seulement.

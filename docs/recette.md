@@ -61,6 +61,7 @@ Autres contrôles :
 
 - La somme des montants signés du graphique par mois (157 238 €) est égale au CA signé.
 - La liste des clients (12 noms) est la même que dans les données.
+- Le 17/12, l'API lisait le fichier de secours (`origine: "csv"`). Le 18/12, elle lit PostgreSQL (`origine: "sql"`). Tests T01, T02 et T09 rejoués le 18/12 : mêmes chiffres.
 
 ### T05 : les 10 questions de Bruno
 
@@ -146,9 +147,10 @@ Avec un LLM indisponible (erreur 503 simulée), l'écran Référentiel affiche l
 
 ## Problèmes trouvés
 
-| Problème | Gravité | Pôle |
-| --- | --- | --- |
-| Le texte du brief affiche les nombres au format anglais (« 210450.00 € HT », « 44.8 % ») et des pluriels entre parenthèses (« alerte(s) », « chantier(s) prévu(s) ») | Mineure, non bloquante | P4 backend (`app/services/brief.py`) |
+| Problème | Gravité | Pôle | Suivi |
+| --- | --- | --- | --- |
+| Le texte du brief affiche les nombres au format anglais (« 210450.00 € HT », « 44.8 % ») et des pluriels entre parenthèses (« alerte(s) », « chantier(s) prévu(s) ») | Mineure, non bloquante | P4 backend (`app/services/brief.py`) | Ticket #81, correction proposée dans la PR #87 |
+| Question 1 : le bon taux de TVA, mais sans ses conditions (seuil Uw, attestation) | Mineure | P3 IA | Notée comme limite |
 
 ## Point à compléter par un autre pôle
 
