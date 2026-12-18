@@ -181,3 +181,28 @@ def test_graine_groq_par_defaut_et_desactivable(monkeypatch):
     monkeypatch.setenv("LLM_BASE_URL", "https://autre.exemple/v1")
     monkeypatch.delenv("LLM_SEED")
     assert GroqLLM()._graine() == {}
+
+
+def test_reponse_tronquee_par_max_tokens_est_une_erreur(monkeypatch):
+    import io
+    import json
+
+    mod, _, _ = _agent_429(monkeypatch, ["ok"])
+
+    class Rep:
+        def __enter__(self):
+            corps = {"choices": [{"message": {"content": "Le fournisseur Millet Portes"}, "finish_reason": "length"}]}
+            return io.BytesIO(json.dumps(corps).encode())
+
+        def __exit__(self, *a):
+            return False
+
+    monkeypatch.setattr(mod, "urlopen", lambda req, timeout=None: Rep())
+    from app.ia.llm import GroqLLM, LLMError
+    with pytest.raises(LLMError, match="tronquée"):
+        GroqLLM().chat("q")
+
+
+def test_graphrag_laisse_assez_de_tokens_au_raisonnement():
+    from app.ia.llm import GroqLLM
+    assert GroqLLM.max_tokens >= 1200

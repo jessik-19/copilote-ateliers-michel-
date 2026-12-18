@@ -92,7 +92,11 @@ class Agent:
         for essai in range(retries + 1):
             try:
                 with urlopen(req, timeout=self.timeout) as r:
-                    content = json.load(r)["choices"][0]["message"]["content"]
+                    choix = json.load(r)["choices"][0]
+                content = choix["message"]["content"]
+                if choix.get("finish_reason") == "length":
+                    # Le modèle de raisonnement consomme max_tokens avant la fin de la réponse : texte coupé.
+                    raise LLMError(f"Réponse tronquée (max_tokens={self.max_tokens}) : augmenter max_tokens")
                 break
             except HTTPError as e:
                 try:

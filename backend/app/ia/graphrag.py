@@ -13,6 +13,7 @@ log = logging.getLogger(__name__)
 
 REFUS = "Je n'ai pas de source vérifiable dans le référentiel pour répondre à cette question."
 INDISPONIBLE = "Le service de recherche est indisponible. Réessayez plus tard."
+MAX_LIGNES = 2000  # doit rester égal au LIMIT de CYPHER ; 100 devis (devis.csv) saturaient l'ancienne limite de 100
 MAX_PASSAGES = 10  # les sources affichées sont uniquement les passages cités par le LLM
 RELATIVE_MIN = 0.5  # un passage doit atteindre 50 % du meilleur score de son type
 TYPE_MIN = 0.1  # un type dont le meilleur score est < 10 % du meilleur global n'est que du bruit générique
@@ -34,7 +35,10 @@ CALL {
     '; Uw max='+coalesce(toString(r.seuil_uw_max),'non renseigné')+
     '; Delta R min='+coalesce(toString(r.delta_r_min),'non renseigné')+
     '; TVA='+coalesce(toString(r.taux_tva_applicable),'non renseigné')+
-    '; majoration pose='+coalesce(toString(r.majoration_temps_pose_pct),'non renseigné') AS contenu,
+    '; majoration pose='+coalesce(toString(r.majoration_temps_pose_pct),'non renseigné')+'; '+
+    reduce(s = '', k IN [k IN keys(r) WHERE NOT k STARTS WITH 'source_' AND NOT k IN ['code_regle',
+        'categorie_regle', 'seuil_uw_max', 'delta_r_min', 'taux_tva_applicable', 'majoration_temps_pose_pct']] |
+      s + replace(k, '_', ' ') + '=' + toString(r[k]) + '; ') AS contenu,
     r.source_fichier AS fichier, r.source_onglet AS onglet, r.source_ligne AS ligne
   UNION ALL
   MATCH (f:Fournisseur)-[:A_NEGOCIE]->(a:AccordCadre)
@@ -81,7 +85,7 @@ CALL {
 }
 WITH type, code, libelle, reference, contenu, fichier, onglet, ligne
 WHERE fichier IS NOT NULL
-RETURN DISTINCT type, code, libelle, reference, contenu, fichier, onglet, ligne LIMIT 100
+RETURN DISTINCT type, code, libelle, reference, contenu, fichier, onglet, ligne LIMIT 2000
 """
 
 
@@ -129,7 +133,10 @@ class Neo4jSearch:
             return []
         q = _normaliser(question)
         docs = []
-        for row in self.client.run(CYPHER):
+        rows = list(self.client.run(CYPHER))
+        if len(rows) >= MAX_LIGNES:  # la requête est tronquée : les derniers types (factures, chantiers) manqueraient
+            log.warning("GraphRAG : %d lignes lues (limite atteinte), des nœuds peuvent manquer", len(rows))
+        for row in rows:
             hay = _normaliser(" ".join(str(row.get(k) or "") for k in ("code", "libelle", "contenu")))
             docs.append((row, hay))
         # Mots rares = plus de poids (« accord » présent partout compte peu, « millet » beaucoup)
@@ -187,6 +194,21 @@ def _cites(answer, passages):
     return cited or passages
 
 
+def _renumeroter(answer, passages):
+    """Renumérote les [n] du texte pour qu'ils suivent la liste des sources affichées (seuls les passages cités,
+    dans l'ordre des passages). Retourne (texte, passages cités). Sans citation valide : texte inchangé, tous les passages."""
+    cites = _cites(answer, passages)
+    if cites is passages or len(cites) == len(passages) and all(a is b for a, b in zip(cites, passages)):
+        return answer, cites
+    nouveau = {passages.index(p) + 1: i for i, p in enumerate(cites, 1)}
+
+    def remplacer(m):
+        brut = m.group(0)
+        return re.sub(r"\d+", lambda n: str(nouveau.get(int(n.group(0)), n.group(0))), brut)
+
+    return CITATION.sub(remplacer, answer), cites
+
+
 class GraphRAG:
     def __init__(self, search, llm):
         self.search, self.llm = search, llm
@@ -207,7 +229,8 @@ class GraphRAG:
             answer = self.llm.answer(question, passages)
             if not answer or answer.upper().startswith("INSUFFISANT"):
                 return resp(False, REFUS)
-            return resp(True, answer, [schemas.Source(**p.source()) for p in _cites(answer, passages)])
+            texte, cites = _renumeroter(answer, passages)
+            return resp(True, texte, [schemas.Source(**p.source()) for p in cites])
         except (RuntimeError, OSError, ValueError, KeyError) as e:
             # Pas de clé ni de détail interne exposés au front.
             log.warning("GraphRAG indisponible : %s %s", type(e).__name__,
