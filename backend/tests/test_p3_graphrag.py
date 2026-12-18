@@ -299,3 +299,48 @@ def test_facture_sans_onglet_ni_ligne_et_doublons():
     r = engine([row, dict(row)]).repondre("Quel prix MenuiZ'Ouest pour la baie alu 240 (F-1123) ?")
     assert r.trouve and len(r.sources) == 1
     assert r.sources[0].reference == "F-1123.pdf"
+
+
+@pytest.mark.parametrize("texte,attendu_texte,attendu_codes", [
+    ("Prix A [3] et prix B [4].", "Prix A [1] et prix B [2].", ["C3", "C4"]),
+    ("Réponse [2, 4].", "Réponse [1, 2].", ["C2", "C4"]),
+    ("Règle 【3】 puis [1].", "Règle 【2】 puis [1].", ["C1", "C3"]),
+    ("Réponse [1].", "Réponse [1].", ["C1"]),
+    ("sans citation", "sans citation", ["C1", "C2", "C3", "C4"]),
+    ("hors plage [9]", "hors plage [9]", ["C1", "C2", "C3", "C4"]),
+])
+def test_renumerotation_suit_les_sources_affichees(texte, attendu_texte, attendu_codes):
+    t, cites = g._renumeroter(texte, _passages(4))
+    assert t == attendu_texte and [p.code for p in cites] == attendu_codes
+
+
+def test_reponse_renumerotee_de_bout_en_bout():
+    rows = [dict(ROWS[1], code=f"F{i}", libelle=f"Facture F{i} menuiz ouest baie alu") for i in range(1, 4)]
+    r = engine(rows, FakeLLM("1548 € [2] puis 1502 € [3]")).repondre("prix menuiz ouest baie alu")
+    assert r.reponse == "1548 € [1] puis 1502 € [2]" and len(r.sources) == 2
+
+
+def test_prompt_conditions_dates_et_ecart_de_prix():
+    from app.ia.prompts import load_prompt
+
+    p = load_prompt("graphrag")
+    assert "conditions écrites dans le passage" in p and "dates de début et de fin" in p
+    assert "écart de prix à vérifier" in p
+
+
+def test_limite_cypher_couvre_les_devis_csv():
+    # Régression : 100 devis (devis.csv) saturaient « LIMIT 100 » et coupaient factures et chantiers.
+    assert f"LIMIT {g.MAX_LIGNES}" in g.CYPHER and g.MAX_LIGNES >= 1000
+
+
+def test_avertissement_si_requete_tronquee(caplog):
+    rows = [dict(ROWS[1], code=f"A{i}") for i in range(g.MAX_LIGNES)]
+    with caplog.at_level("WARNING"):
+        g.Neo4jSearch(FakeClient(rows)).search("millet")
+    assert "limite atteinte" in caplog.text
+
+
+def test_cypher_regle_expose_toutes_les_proprietes():
+    # Q1 : les conditions (attestation, ancienneté du logement...) doivent arriver au LLM, pas seulement Uw et le taux.
+    bloc = g.CYPHER.split("UNION ALL")[0]
+    assert "keys(r)" in bloc and "source_" in bloc and "seuil_uw_max" in bloc
