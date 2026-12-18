@@ -142,7 +142,7 @@ Conventions de travail (branches, commits, pull requests) : voir [CONTRIBUTING.m
 
 - **Gain de temps** : pour la note Gaudin, 75 min à la main (référence du planning, non mesurée) contre 24 s d'attente de l'application avec le copilote (médiane de 5 passages sur le site en ligne). Le temps de relecture de Bruno avant de valider n'est pas mesuré, donc le gain n'est pas chiffré. Détail dans [docs/preuves.md](docs/preuves.md).
 - **10 questions de Bruno** : [docs/questions-test_r.md](docs/questions-test_r.md). 9 réponses correctes et 1 partielle, avec une source juste à chaque fois ; la question sans réponse dans les données est refusée proprement. Un LLM qui reçoit seulement le tableur couvre environ 6 questions sur 10 : les devis, factures et notes n'y sont pas.
-- **Tests automatiques** (17/12) : 241 tests de l'API réussis (6 ignorés, ils demandent Neo4j ou une clé LLM), 65 tests du front réussis
+- **Tests automatiques** (18/12) : 264 tests de l'API réussis (6 ignorés, ils demandent Neo4j ou une clé LLM), 69 tests du front réussis
 
 ### Matrice de tests
 
