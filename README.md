@@ -6,7 +6,7 @@ Application web qui aide Bruno, menuisier RGE près d'Angers, à piloter son ate
 
 - **Application** : https://copilote-ateliers-michel-frontend.vercel.app
 - **API** : https://copilote-michel-api.onrender.com (documentation : [/docs](https://copilote-michel-api.onrender.com/docs)). Offre gratuite : le premier appel peut prendre jusqu'à une minute.
-- **Vidéo de démo (~10 min)** : [regarder sur YouTube](https://youtu.be/Vfw-nohTurQ)
+- - **Vidéo de démo (~11 min)** : [regarder sur YouTube](https://youtu.be/sWd6xIIetSk)
 - **Parcours de démo** : Tableau de bord → Question au référentiel → Pré-devis → Alertes → Brief du matin
 
 ## Équipe
